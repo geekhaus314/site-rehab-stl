@@ -5,11 +5,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Web Rehab STL — get found, get chosen, get booked",
+    default: "Web Rehab STL — software development for local businesses",
     template: "%s | Web Rehab STL",
   },
   metadataBase: new URL("https://webrehabstl.pages.dev"),
-  description: "Web design and website repair for owner-run St. Louis businesses. Get a capable website without another job on your list: one direct contact, clear scope and project pricing, and a process built around your schedule.",
+  description:
+    "Software development and custom web systems for owner-run St. Louis businesses. One direct contact, clear scope and project pricing, and a process built around your schedule.",
   alternates: {
     canonical: "/",
   },
@@ -17,15 +18,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Web Rehab STL",
-    title: "Web Rehab STL — websites handled for busy local businesses",
-    description: "A local web partner for busy St. Louis small businesses. Direct contact, clear project pricing, and a simple process built around your schedule.",
+    title: "Web Rehab STL — software development for local businesses",
+    description:
+      "Custom web development and practical systems for busy St. Louis small businesses. Direct contact, clear project pricing, and a simple process built around your schedule.",
     url: "https://webrehabstl.pages.dev/",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Web Rehab STL — a local web partner for busy St. Louis business owners" }],
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Web Rehab STL — software development for local St. Louis businesses",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Rehab STL — websites handled for busy local businesses",
-    description: "A local web partner for busy St. Louis small businesses. Direct contact, clear project pricing, and a simple process built around your schedule.",
+    title: "Web Rehab STL — software development for local businesses",
+    description:
+      "Custom web development and practical systems for busy St. Louis small businesses. Direct contact, clear project pricing, and a simple process built around your schedule.",
     images: ["/og.png"],
   },
 };

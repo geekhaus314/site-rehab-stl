@@ -6,7 +6,7 @@ export const studio = {
   site: "https://webrehabstl.pages.dev",
   price: 1200,
   description:
-    "Web design and website repair for owner-run St. Louis businesses. Get a capable website without another job on your list: one direct contact, clear scope and project pricing, and a process built around your schedule.",
+    "Software development and custom web systems for owner-run St. Louis businesses. One direct contact, clear scope and project pricing, and a process built around your schedule — so the site and the systems behind it actually work for you.",
   areas: [
     {
       name: "St. Louis County",
@@ -48,36 +48,36 @@ export const studio = {
       label: "Found",
       title: "Found when they search for you",
       body:
-        "Someone types your trade into a phone three miles from your house. The pages, titles and listings that decide whether you come up are set up properly, so you are one of the names they see.",
-      outcome: "You are on the list instead of the other way around.",
+        "Someone types your trade into a phone three miles from your house. The pages, titles, structured data and listings that decide whether you come up are built and maintained properly, so you are one of the names they see.",
+      outcome: "You show up instead of watching the work go elsewhere.",
     },
     {
       label: "Chosen",
       title: "Chosen before they call the other three",
       body:
-        "Most people get three quotes. They look at all three, and they pick the one that looks like it knows what it is doing. That is a design problem, and it is the part I am best at.",
-      outcome: "They pick you on the website, not on price alone.",
+        "Most people get a few quotes. They look at all of them and pick the one that looks like it knows what it is doing. That is a product and design problem, and it is the part I am best at.",
+      outcome: "They choose you on the site, not on price alone.",
     },
     {
       label: "Booked",
       title: "Booked while your hands are full",
       body:
-        "Enquiries that arrive in your phone the second they are sent, appointments in a calendar, cards taken. It works the hours you do not.",
+        "Enquiries that land in your phone the second they are sent, appointments in a calendar, cards taken, notifications that actually fire. The systems work the hours you do not.",
       outcome: "Work comes in without you chasing it.",
     },
     {
       label: "Yours",
       title: "Yours, with room to grow into it",
       body:
-        "Your domain, content, and accounts stay in your name. Start with what you need now and add more when the business is ready.",
-      outcome: "Keep control of your site, accounts, and next steps.",
+        "Your domain, content, code and accounts stay in your name. Start with what you need now and add more when the business is ready — without being locked into a platform or an agency account.",
+      outcome: "Keep control of the site, the systems, and the next steps.",
     },
   ],
   projects: [
     {
       title: "Hair and extensions clinic — live on its own domain",
       body:
-        "A working clinic site with service pages, a shop section and admin tooling, on myhairloss.com with the www and admin subdomains live. Built it, and I still look after it — which is the part worth saying out loud, because a site that needs an outsider to babysit it is not really fixed.",
+        "A full clinic site with service pages, a shop section and admin tooling on myhairloss.com (www and admin subdomains live). Built it, and I still look after it — because a site that needs an outsider to babysit it is not really fixed.",
       url: "https://myhairloss.com",
       link: "myhairloss.com",
       shots: [
@@ -90,7 +90,7 @@ export const studio = {
     {
       title: "Wildlife photographer — rebuilt so the work comes first",
       body:
-        "My mother photographs wildlife. This is her site — rebuilt, faster, and rearranged so the photographs land before the words do. Editorial type, dark gallery presentation, full-screen lightbox.",
+        "My mother photographs wildlife. This is her site — rebuilt for speed and rearranged so the photographs land before the words. Editorial type, dark gallery, full-screen lightbox. Performance and presentation treated as product decisions.",
       url: "https://angie-viefhaus.pages.dev",
       link: "angie-viefhaus.pages.dev",
       shots: [{ name: "angie-pages", alt: "Angie Viefhaus photography portfolio" }],
@@ -98,7 +98,7 @@ export const studio = {
     {
       title: "Wholesale distributor — store, accounts and checkout",
       body:
-        "A real store rather than a brochure: product catalogue, brand browse, accounts, card payments and email — for a distributor here in Florissant. The parts that break are accounts, money and notifications, and this one handles all three.",
+        "A real store rather than a brochure: product catalogue, brand browse, customer accounts, card payments and email notifications for a distributor in Florissant. The parts that usually break are accounts, money and notifications — this one handles all three.",
       url: "https://kananenterprises.vercel.app/united",
       link: "kananenterprises.vercel.app/united",
       shots: [

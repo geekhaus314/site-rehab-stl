@@ -31,10 +31,10 @@ const structuredData = {
   ],
   priceRange: "$1,200+",
   makesOffer: [
-    "New website build",
-    "Website repair and speed work",
-    "Local search setup",
-    "Bookings, quotes and payments",
+    "Custom website development",
+    "Website repair and performance work",
+    "Local search and structured data setup",
+    "Bookings, quotes, accounts and payments",
   ].map((name) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name },
@@ -51,23 +51,24 @@ export default function HomePage() {
             <div className="hero-copy">
               <span className="chip">
                 <span className="dot" aria-hidden="true" />
-                Web design for owner-run businesses · St. Louis
+                Software development for owner-run businesses · St. Louis
               </span>
               <h1 className="display" id="hero-heading">
                 You run the business.
-                <span className="display-accent"> I’ll take the website off your plate.</span>
+                <span className="display-accent"> I’ll build the systems that support it.</span>
               </h1>
               <p className="lede">
-                You have customers to look after—not time to chase designers or
-                wrestle with website tools. I plan, build, or fix the site, keep
-                you in the loop, and make the next steps easy.
+                Custom web development and practical systems for local businesses
+                that need the site — and the parts behind it — to actually work.
+                One direct contact, clear scope, and a process built around your
+                schedule.
               </p>
               <div className="hero-actions">
                 <a className="btn btn-lg" href="#contact">
                   Get a clear next step
                 </a>
                 <a className="btn btn-lg btn-ghost" href="#work">
-                  See how I can help
+                  See the work
                 </a>
               </div>
               <p className="form-note">
@@ -78,7 +79,7 @@ export default function HomePage() {
             <aside className="card hero-proof" aria-label="A simpler way to get your website handled">
               <p className="eyebrow">A simpler way to get it handled</p>
               <h2 className="h3">
-                A capable website, without another job on your list.
+                Capable systems, without another job on your list.
               </h2>
               <p className="muted">
                 One direct point of contact. Plain-English updates. You review
@@ -96,7 +97,7 @@ export default function HomePage() {
                   height={440}
                   priority
                 />
-                <figcaption>You stay focused. I’ll keep the web work moving.</figcaption>
+                <figcaption>You stay focused. I’ll keep the development work moving.</figcaption>
               </figure>
             </aside>
           </div>
@@ -105,9 +106,9 @@ export default function HomePage() {
         <section className="section band" id="work" aria-labelledby="work-heading">
           <div className="wrap">
             <div className="sec-head" data-reveal>
-              <span className="eyebrow">What I do</span>
+              <span className="eyebrow">What I build</span>
               <h2 className="h2" id="work-heading">
-                Four things, and you only need one of them.
+                Four outcomes. You usually need one or two of them.
               </h2>
               <p className="lede">Most people need the first or the second. I will tell you which.</p>
             </div>
@@ -140,11 +141,11 @@ export default function HomePage() {
                 Know the scope and price before we start.
               </h2>
               <p className="lede">
-                A new site is ${studio.price.toLocaleString("en-US")}. Fixing
-                one that already exists is $900–$1,600, depending on how much
-                of it is worth keeping. Bookings, quotes and payments are
-                quoted separately, because that depends on what you already
-                use.
+                A new site or system starts at ${studio.price.toLocaleString("en-US")}.
+                Repairing or modernising one that already exists is typically
+                $900–$1,600, depending on how much of it is worth keeping.
+                Bookings, accounts, quotes and payments are quoted separately
+                because that depends on what you already use.
               </p>
             </div>
             <div className="outcomes">
@@ -158,8 +159,8 @@ export default function HomePage() {
               <article className="outcome" data-reveal>
                 <b>It is yours</b>
                 <span>
-                  Your domain, content, and accounts stay in your name. If you
-                  ever want another developer, they can take it over.
+                  Your domain, content, code and accounts stay in your name. If
+                  you ever want another developer, they can take it over.
                 </span>
               </article>
               <article className="outcome" data-reveal>
@@ -199,12 +200,13 @@ export default function HomePage() {
             <div className="sec-head" data-reveal>
               <span className="eyebrow">Built and live</span>
               <h2 className="h2" id="done-heading">
-                Three things I can show you.
+                Real projects. Real systems.
               </h2>
               <p className="lede">
-                Real sites, real screenshots, and links you can open yourself.
-                Two are work for family — I would rather say that than let you
-                assume they are paying clients.
+                Live sites with the parts that usually matter: admin, payments,
+                accounts, performance, and ownership. Two are work for family —
+                I would rather say that than let you assume they are paying
+                clients.
               </p>
             </div>
             <div className="work-rows">
@@ -297,25 +299,26 @@ export default function HomePage() {
               />
               <figcaption className="about-portrait__caption">
                 <strong>Jake Viefhaus</strong>
-                <span>Independent web developer · Florissant, Missouri</span>
+                <span>Independent software developer · Florissant, Missouri</span>
               </figcaption>
               <span className="about-portrait__badge">Your direct point of contact</span>
             </figure>
             <div className="about-copy" data-reveal>
               <span className="eyebrow">About Jake</span>
               <h2 className="h2" id="about-heading">
-                A local web partner who respects how busy you are.
+                A local developer who respects how busy you are.
               </h2>
               <p className="lede">
-                I’m Jake, an independent web developer based in Florissant. I
-                work directly with small-business owners who need their website
-                to work—but don’t have spare hours to manage the process.
+                I’m Jake, an independent software developer based in Florissant.
+                I work directly with small-business owners who need their site
+                and the systems behind it to work — without having spare hours
+                to manage the process.
               </p>
               <p>
-                We agree on what matters first. I handle the design and build,
-                keep the technical details in plain English, and bring you in
-                when there’s a decision only you can make. No account-manager
-                handoff and no new platform for you to babysit.
+                We agree on what matters first. I handle the design and
+                development, keep the technical details in plain English, and
+                bring you in when there’s a decision only you can make. No
+                account-manager handoff and no new platform for you to babysit.
               </p>
               <a className="about-contact" href={`mailto:${studio.email}`}>
                 Tell me what you need help with <span aria-hidden="true">→</span>
@@ -329,7 +332,7 @@ export default function HomePage() {
             <div className="sec-head" data-reveal>
               <span className="eyebrow">Where</span>
               <h2 className="h2" id="where-heading">
-                Your local web partner, based in Florissant.
+                Your local development partner, based in Florissant.
               </h2>
               <p className="lede">
                 Both sides of the river — the counties around St. Louis, out
@@ -361,7 +364,7 @@ export default function HomePage() {
             <div className="sec-head" data-reveal>
               <span className="eyebrow">Get in touch</span>
               <h2 className="h2" id="contact-heading">
-                Let’s make the website one less thing to worry about.
+                Let’s make the systems one less thing to worry about.
               </h2>
               <p className="lede">
                 Tell me what is taking up your time, or send over your current
@@ -400,11 +403,11 @@ export default function HomePage() {
             <a href={`mailto:${studio.email}`}>{studio.email}</a>
           </div>
           <nav className="stack" aria-label="Services">
-            <strong>What I do</strong>
+            <strong>What I build</strong>
             <a href="#work">Fix a site that does not work</a>
-            <a href="#work">Build a new site</a>
+            <a href="#work">Build a new site or system</a>
             <a href="#work">Get found when people search</a>
-            <a href="#work">Bookings, quotes, payments</a>
+            <a href="#work">Bookings, accounts, payments</a>
           </nav>
           <div className="stack">
             <strong>About this page</strong>
