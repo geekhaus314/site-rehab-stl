@@ -21,7 +21,9 @@ export function SiteHeader() {
           <a className="hide-sm" href="#price">Price</a>
           <a className="hide-sm" href="#about">About</a>
           <a className="hide-sm" href="#where">Where</a>
-          <a className="btn" href={`mailto:${studio.email}`}>Email me</a>
+          <a className="hide-sm" href="/st-louis-small-business-websites">Local businesses</a>
+          <a className="btn" href="/website-audit">Website review</a>
+          <a className="hide-sm" href={`mailto:${studio.email}`}>Email me</a>
         </div>
       </nav>
     </header>

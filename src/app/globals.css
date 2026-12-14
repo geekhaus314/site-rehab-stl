@@ -2,6 +2,7 @@
 @import "./tokens.css";
 @import "./studio.css";
 @import "./studio-theme.css";
+@import "./local-lead.css";
 
 .proof-note {
   margin-top: var(--s-3);
