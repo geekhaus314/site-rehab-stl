@@ -6,6 +6,7 @@ import {
   estimatorQuestions,
   primaryEstimateLine,
   scoreEstimate,
+  studio,
   type EstimatorAnswers,
   type EstimatorLine,
 } from "@/lib/studio-data";
@@ -57,6 +58,25 @@ export function ProjectEstimator() {
           : "Depends — ask me";
   const duration = line === "launch" ? "1–2 days" : line === "rehab" ? "3–6 days" : "—";
 
+  const inquirySubject = "Website project inquiry — Web Rehab STL";
+  const inquiryBody = [
+    "Hi Jake,",
+    "",
+    "I used the project estimator on Web Rehab STL and would like to talk through the next step.",
+    "",
+    ...estimatorQuestions.map((question) => `${question.ask}\n${answers[question.id] ?? "Not answered"}`),
+    "",
+    `Suggested starting point: ${result.label}`,
+    `Indicative scope price: ${price}`,
+    "",
+    "Business name:",
+    "Current website (if any):",
+    "Best way and time to reach me:",
+    "",
+    "Thanks!",
+  ].join("\n");
+  const inquiryHref = `mailto:${studio.email}?subject=${encodeURIComponent(inquirySubject)}&body=${encodeURIComponent(inquiryBody)}`;
+
   const included = complete && line !== "none"
     ? [
         {
@@ -101,7 +121,7 @@ export function ProjectEstimator() {
         }}
       >
         <p className="est__tally" aria-live="polite">
-          {complete ? "" : `${answered} of ${estimatorQuestions.length} answered`}
+          {complete ? "All answered — your next step is ready." : `${answered} of ${estimatorQuestions.length} answered`}
         </p>
         {estimatorQuestions.map((question, index) => (
           <fieldset className="est__q" key={question.id}>
@@ -128,7 +148,7 @@ export function ProjectEstimator() {
           </fieldset>
         ))}
         <button className="btn est-go" type="submit" disabled={!complete}>
-          Show me
+          Show my next step
         </button>
       </form>
 
@@ -141,7 +161,7 @@ export function ProjectEstimator() {
         hidden={!complete}
       >
         <div className="est__head">
-          <p className="eyebrow">Where you land</p>
+          <p className="eyebrow">Your starting point</p>
           <h3 className="h3" id="est-scope">
             {result.eyebrow} — {result.label}
           </h3>
@@ -149,7 +169,7 @@ export function ProjectEstimator() {
         </div>
         <dl className="est__figures">
           <div>
-            <dt>Cost</dt>
+            <dt>Indicative project price</dt>
             <dd>
               {price}
               {totals.systems > 0 && line !== "systems" && (
@@ -158,7 +178,7 @@ export function ProjectEstimator() {
             </dd>
           </div>
           <div>
-            <dt>How long</dt>
+            <dt>Typical timeline</dt>
             <dd>{duration}</dd>
           </div>
         </dl>
@@ -174,9 +194,15 @@ export function ProjectEstimator() {
         )}
         <p className="est__caveat">
           {line === "none"
-            ? "Send me the address anyway. I would rather tell you it is fine than take money for it."
-            : `Roughly, from four answers. The real number is after I have looked at your site — and it will not go up.${hasSite ? " Longer if the old site was built somewhere that has since shut." : line === "launch" ? " Most of that is me waiting on your details, not me working." : ""}`}
+            ? "That is good news. If you still want a second opinion, send the address and I will tell you honestly if anything needs attention."
+            : `This is a starting estimate from your answers, not a final quote. I will review the actual site and confirm the scope and price before any work begins.${hasSite ? " If the old site is on a platform that has shut down, the rebuild may take longer." : line === "launch" ? " The timeline starts once I have the details and content needed to build." : ""}`}
         </p>
+        <div className="hero-actions est-result-actions">
+          <a className="btn btn-lg" href={inquiryHref}>
+            Email Jake with my answers
+          </a>
+          <p className="form-note">Your answers are added to an email draft on your device. Nothing is submitted or stored by this estimator.</p>
+        </div>
       </div>
     </div>
   );

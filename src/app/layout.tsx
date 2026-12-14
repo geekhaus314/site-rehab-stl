@@ -5,12 +5,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Web Rehab STL — software development for local businesses",
+    default: "Web Rehab STL — St. Louis website design & repairs",
     template: "%s | Web Rehab STL",
   },
-  metadataBase: new URL("https://webrehabstl.pages.dev"),
+  metadataBase: new URL("https://webrehabstl.com"),
   description:
-    "Software development and custom web systems for owner-run St. Louis businesses. One direct contact, clear scope and project pricing, and a process built around your schedule.",
+    "Website design, repairs, and local-search foundations for owner-run St. Louis businesses. Work directly with an independent developer based in Florissant.",
   alternates: {
     canonical: "/",
   },
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     siteName: "Web Rehab STL",
     title: "Web Rehab STL — software development for local businesses",
     description:
-      "Custom web development and practical systems for busy St. Louis small businesses. Direct contact, clear project pricing, and a simple process built around your schedule.",
-    url: "https://webrehabstl.pages.dev/",
+      "Practical websites and website repairs for St. Louis small businesses. Direct contact, clear project pricing, and a local developer.",
+    url: "https://webrehabstl.com/",
     images: [
       {
         url: "/og.png",

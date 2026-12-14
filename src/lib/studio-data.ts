@@ -3,7 +3,7 @@ export const studio = {
   founder: "Jake",
   city: "Florissant",
   email: "geekhaus314@proton.me",
-  site: "https://webrehabstl.pages.dev",
+  site: "https://webrehabstl.com",
   price: 1200,
   description:
     "Software development and custom web systems for owner-run St. Louis businesses. One direct contact, clear scope and project pricing, and a process built around your schedule — so the site and the systems behind it actually work for you.",
