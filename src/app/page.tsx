@@ -64,7 +64,7 @@ export default function HomePage() {
                 schedule.
               </p>
               <div className="hero-actions">
-                <a className="btn btn-lg" href="#contact">
+                <a className="btn btn-lg" href="/website-audit">
                   Get a website assessment
                 </a>
                 <a className="btn btn-lg btn-ghost" href="#work">
@@ -372,8 +372,8 @@ export default function HomePage() {
                 price before any work begins.
               </p>
               <div className="hero-actions">
-                <a className="btn btn-lg" href={`mailto:${studio.email}`}>
-                  Email {studio.email}
+                <a className="btn btn-lg" href="/website-audit">
+                  Request a website review
                 </a>
               </div>
               <p className="form-note">
