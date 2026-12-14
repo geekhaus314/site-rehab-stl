@@ -18,7 +18,7 @@
     {
       "id": "scope.current",
       "question": "What is the current implementation scope?",
-      "value": "Static public marketing website with service information, transparent project pricing, portfolio, service-area coverage, and a client-side project estimator. The estimator does not persist or submit answers; inquiry actions open the visitor's email client.",
+      "value": "Static public marketing website with service information, transparent project pricing, portfolio, service-area coverage, a client-side project estimator, a dedicated St. Louis small-business landing page, and a website-audit inquiry page. Estimator and audit forms prepare mailto drafts; visitor answers are not submitted or stored by the site.",
       "status": "confirmed",
       "source": "User approved aligning facts with the existing application; README and source inspected.",
       "required": true,
@@ -57,9 +57,9 @@
     {
       "id": "deployment.provider",
       "question": "Where is the site deployed?",
-      "value": "Cloudflare Pages project webrehabstl; user states Cloudflare Git integration is connected. Repository default branch is master; README documents Cloudflare production branch main, so branch mapping must be verified in Cloudflare before merge.",
+      "value": "Cloudflare Pages project webrehabstl; user confirms Cloudflare Git integration is connected. Repository README documents main as the Pages production branch; repository default branch is master. Release PRs must target main for the documented automatic deployment path. The Cloudflare dashboard setting itself is not directly readable through the GitHub connection.",
       "status": "confirmed",
-      "source": "User confirmed Cloudflare is connected; repository metadata and README inspected.",
+      "source": "User confirmed Cloudflare Git integration is connected; repository README and GitHub branch metadata inspected.",
       "required": true,
       "evidence": [
         "README.md",
@@ -116,6 +116,33 @@
       "evidence": [
         "src/app/page.tsx",
         "src/components/project-estimator.tsx"
+      ]
+    },
+    {
+      "id": "lead.routes",
+      "question": "Which dedicated local lead-conversion routes exist?",
+      "value": [
+        "/st-louis-small-business-websites",
+        "/website-audit"
+      ],
+      "status": "confirmed",
+      "source": "Implemented in this branch and checked by the Next.js build.",
+      "required": true,
+      "evidence": [
+        "src/app/st-louis-small-business-websites/page.tsx",
+        "src/app/website-audit/page.tsx",
+        "src/components/website-audit-form.tsx"
+      ]
+    },
+    {
+      "id": "lead.inquiry_delivery",
+      "question": "How are website review requests delivered?",
+      "value": "The visitor completes a client-side form that opens a prefilled email draft to the studio address. Nothing is transmitted or stored until the visitor chooses to send the email.",
+      "status": "confirmed",
+      "source": "Implemented in src/components/website-audit-form.tsx.",
+      "required": true,
+      "evidence": [
+        "src/components/website-audit-form.tsx"
       ]
     }
   ]

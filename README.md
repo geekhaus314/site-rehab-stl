@@ -1,37 +1,44 @@
 # Web Rehab STL
 
 This Next.js App Router application is the canonical source for the public Web
-Rehab STL studio site (`webrehabstl.pages.dev`). The older static implementation
-under `local-outreach/sites/site-rehab-stl/` is retained as a migration
-reference; do not add new public-site features there.
+Rehab STL website at [webrehabstl.com](https://webrehabstl.com). The older
+static implementation under `local-outreach/sites/site-rehab-stl/` is retained
+as a migration reference; do not add new public-site features there.
+
+## Public routes
+
+- `/` — studio overview, services, pricing, portfolio, and estimator.
+- `/st-louis-small-business-websites` — local-business landing page.
+- `/website-audit` — direct website-review inquiry flow.
 
 The homepage content and estimator inputs live in `src/lib/studio-data.ts`.
-The estimator is deliberately client-side only: it stores no answers, submits
-no data, and quotes project scope rather than speculative revenue. Portfolio
-screenshots are local assets in `public/shots/` with AVIF/WebP sources.
-The public work gallery separates live projects from illustrative, clearly
-identified design concepts. Jake's About section uses a locally sourced
-portrait and describes the direct, owner-to-developer working relationship.
+The estimator and website-review form are client-side only: they do not submit
+or store visitor data. Inquiry forms prepare an email draft that the visitor
+must review and send. Portfolio screenshots are local assets in
+`public/shots/`; the public work gallery separates live projects from
+illustrative, clearly identified design concepts.
 
-## Commands
+## Build and deployment
 
 ```bash
 npm ci
 npm run dev
 npm run lint
+npx --no-install tsc --noEmit
 npm run build
-npm run start
 ```
 
-`npm run build` creates a static Next.js export in `out/`. Deploy that output
-to the existing Cloudflare Pages project after reviewing it:
+`npm run build` creates a static Next.js export in `out/` for the existing
+Cloudflare Pages project `webrehabstl`.
 
-```bash
-npx wrangler pages deploy out --project-name webrehabstl --branch main
-```
+The Cloudflare Pages production branch is documented as `main`. The GitHub
+repository's default branch is `master`; release pull requests should target
+`main` so a merge can trigger the connected Cloudflare Pages production build.
+The Cloudflare dashboard's Git integration and production-branch setting are
+external to this repository and must remain aligned with that documented
+branch.
 
-The Cloudflare CLI must be authenticated for the account that owns the Pages
-project. Cloudflare Pages uses `main` as this project's production branch,
-independent of this repository's `master` branch; omitting `--branch main`
-creates a preview deployment instead of updating the live site. `npm run
-deploy` builds and deploys to production.
+For an intentional manual fallback only, `npm run deploy` builds and uses
+Wrangler to deploy `out/` to project `webrehabstl` on branch `main`. It
+requires Cloudflare authentication. Routine releases should use the connected
+Git workflow, not a manual deploy.
