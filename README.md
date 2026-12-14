@@ -18,6 +18,25 @@ must review and send. Portfolio screenshots are local assets in
 `public/shots/`; the public work gallery separates live projects from
 illustrative, clearly identified design concepts.
 
+
+## Project-local Slag configuration
+
+`slag.config.json`, `slag.facts.json`, and the copied JSON schemas in this
+repository describe this website only. They are maintained here and are not
+part of the public `slagtech-agent-control` npm package. The site config uses
+production delivery mode, records the active App Router/Cloudflare static
+export capabilities, and excludes the retained `boilerplate/` migration
+reference from the active application audit.
+
+Run Slag from this repository after the package is available from npm:
+
+```bash
+npx --yes slagtech-agent-control@latest brief
+npx --yes slagtech-agent-control@latest audit
+npx --yes slagtech-agent-control@latest verify
+npx --yes slagtech-agent-control@latest gate
+```
+
 ## Build and deployment
 
 ```bash
