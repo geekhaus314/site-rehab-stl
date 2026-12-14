@@ -1,11 +1,122 @@
 {
-  "delivery.mode": "production",
-  "scope.core": "Read a central business JSON profile, dynamically inject corresponding theme custom properties and content structures, compile individual client configurations, and pass build checks without hardcoded brand artifacts.",
-  "scope.out": "No database, no persistence, no real email sending, no payment processing, no user accounts beyond admin password.",
-  "stack.frontend": "Next.js 14 (Pages Router), Vanilla dependency-free CSS with CSS Modules and semantic custom properties, zero external design component libraries.",
-  "stack.backend": "Next.js API Routes (pages/api/), portable to Vercel Edge and Cloudflare Pages Workers.",
-  "stack.database": "none",
-  "auth.model": "Admin password validated via secure environment HMAC tokens (sessionStorage client-side, server-side HMAC verification).",
-  "deployment": "Cloudflare Pages with Workers / Vercel Edge Architecture, static export capable.",
-  "quality.acceptance": "100% production build pass condition, zero lingering hardcoded brand references, automated schema validation on the runtime configuration profile, error/empty/loading states on all interactive surfaces."
+  "$schema": "./slag.facts.schema.json",
+  "version": 1,
+  "generatedAt": "2026-12-14T10:30:00-06:00",
+  "facts": [
+    {
+      "id": "project.purpose",
+      "question": "What is this repository for?",
+      "value": "The canonical public Web Rehab STL website, focused on converting local small-business owners into qualified inquiries for website launches, repairs, modernization, local search improvements, and practical business systems.",
+      "status": "confirmed",
+      "source": "User-approved correction of project facts; repository README and current application inspected.",
+      "required": true,
+      "evidence": [
+        "src/app/page.tsx",
+        "src/lib/studio-data.ts"
+      ]
+    },
+    {
+      "id": "scope.current",
+      "question": "What is the current implementation scope?",
+      "value": "Static public marketing website with service information, transparent project pricing, portfolio, service-area coverage, and a client-side project estimator. The estimator does not persist or submit answers; inquiry actions open the visitor's email client.",
+      "status": "confirmed",
+      "source": "User approved aligning facts with the existing application; README and source inspected.",
+      "required": true,
+      "evidence": [
+        "src/app/page.tsx",
+        "src/components/project-estimator.tsx"
+      ]
+    },
+    {
+      "id": "stack.frontend",
+      "question": "What frontend stack is used?",
+      "value": "Next.js App Router with React, TypeScript, Tailwind CSS v4 imports, and project-owned CSS token/theme styles.",
+      "status": "confirmed",
+      "source": "User approved aligning facts with the existing application; package.json, next.config.ts, and src inspected.",
+      "required": true,
+      "evidence": [
+        "package.json",
+        "next.config.ts",
+        "src/app/layout.tsx",
+        "src/app/globals.css"
+      ]
+    },
+    {
+      "id": "stack.runtime",
+      "question": "How is the public site rendered and deployed?",
+      "value": "Next.js static export (output: export) built into out/ for Cloudflare Pages.",
+      "status": "confirmed",
+      "source": "User-approved existing deployment approach; next.config.ts, package.json, and README inspected.",
+      "required": true,
+      "evidence": [
+        "next.config.ts",
+        "package.json",
+        "README.md"
+      ]
+    },
+    {
+      "id": "deployment.provider",
+      "question": "Where is the site deployed?",
+      "value": "Cloudflare Pages project webrehabstl; user states Cloudflare Git integration is connected. Repository default branch is master; README documents Cloudflare production branch main, so branch mapping must be verified in Cloudflare before merge.",
+      "status": "confirmed",
+      "source": "User confirmed Cloudflare is connected; repository metadata and README inspected.",
+      "required": true,
+      "evidence": [
+        "README.md",
+        "package.json"
+      ]
+    },
+    {
+      "id": "domain.canonical",
+      "question": "What is the public canonical domain?",
+      "value": "https://webrehabstl.com",
+      "status": "confirmed",
+      "source": "User explicitly identified webrehabstl.com as the site to improve.",
+      "required": true,
+      "evidence": [
+        "src/lib/studio-data.ts",
+        "src/app/layout.tsx"
+      ]
+    },
+    {
+      "id": "data.persistence",
+      "question": "Does the public marketing site persist visitor data?",
+      "value": "No database or server-side inquiry persistence is part of the current public site. Estimator answers remain client-side and are not transmitted; email CTAs use mailto links.",
+      "status": "confirmed",
+      "source": "User approved alignment with existing application; README and source inspected.",
+      "required": true,
+      "evidence": [
+        "README.md",
+        "src/components/project-estimator.tsx"
+      ]
+    },
+    {
+      "id": "pricing.public",
+      "question": "What public starting prices are currently represented?",
+      "value": {
+        "new_site_starting_at_usd": 1200,
+        "repair_or_modernization_usd": "900–1600",
+        "custom_bookings_accounts_quotes_payments": "Quoted separately"
+      },
+      "status": "confirmed",
+      "source": "Existing public pricing copy in src/app/page.tsx and estimator source.",
+      "required": true,
+      "evidence": [
+        "src/app/page.tsx",
+        "src/components/project-estimator.tsx"
+      ]
+    },
+    {
+      "id": "lead_conversion.goal",
+      "question": "What is the priority for this iteration?",
+      "value": "Improve near-term local lead conversion by making the offer and next step clearer, using the real public domain consistently, and making estimator results easy to turn into a qualified inquiry without adding unapproved backend collection.",
+      "status": "confirmed",
+      "source": "User explicitly requested quickest ROI for webrehabstl.com and approved this implementation direction.",
+      "required": true,
+      "evidence": [
+        "src/app/page.tsx",
+        "src/components/project-estimator.tsx"
+      ]
+    }
+  ]
 }

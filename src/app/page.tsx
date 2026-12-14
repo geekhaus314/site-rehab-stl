@@ -51,11 +51,11 @@ export default function HomePage() {
             <div className="hero-copy">
               <span className="chip">
                 <span className="dot" aria-hidden="true" />
-                Software development for owner-run businesses · St. Louis
+                Website design, repairs & local search · St. Louis
               </span>
               <h1 className="display" id="hero-heading">
                 You run the business.
-                <span className="display-accent"> I’ll build the systems that support it.</span>
+                <span className="display-accent"> I’ll make your website bring in the next customer.</span>
               </h1>
               <p className="lede">
                 Custom web development and practical systems for local businesses
@@ -65,10 +65,10 @@ export default function HomePage() {
               </p>
               <div className="hero-actions">
                 <a className="btn btn-lg" href="#contact">
-                  Get a clear next step
+                  Get a website assessment
                 </a>
                 <a className="btn btn-lg btn-ghost" href="#work">
-                  See the work
+                  See real projects
                 </a>
               </div>
               <p className="form-note">
@@ -77,9 +77,9 @@ export default function HomePage() {
               </p>
             </div>
             <aside className="card hero-proof" aria-label="A simpler way to get your website handled">
-              <p className="eyebrow">A simpler way to get it handled</p>
+              <p className="eyebrow">A better website. A straightforward process.</p>
               <h2 className="h3">
-                Capable systems, without another job on your list.
+                A clear first impression that helps turn searches into calls.
               </h2>
               <p className="muted">
                 One direct point of contact. Plain-English updates. You review
@@ -108,9 +108,9 @@ export default function HomePage() {
             <div className="sec-head" data-reveal>
               <span className="eyebrow">What I build</span>
               <h2 className="h2" id="work-heading">
-                Four outcomes. You usually need one or two of them.
+                Get found. Build trust. Make it easy to contact you.
               </h2>
-              <p className="lede">Most people need the first or the second. I will tell you which.</p>
+              <p className="lede">Website design, repairs, local search foundations, and practical tools for owner-run businesses.</p>
             </div>
             <div className="svc-rows">
               {studio.services.map((service, index) => (
@@ -138,7 +138,7 @@ export default function HomePage() {
             <div className="sec-head" data-reveal>
               <span className="eyebrow">Price</span>
               <h2 className="h2" id="price-heading">
-                Know the scope and price before we start.
+                Straightforward project pricing. No surprises.
               </h2>
               <p className="lede">
                 A new site or system starts at ${studio.price.toLocaleString("en-US")}.
@@ -179,7 +179,7 @@ export default function HomePage() {
             <div className="sec-head" data-reveal>
               <span className="eyebrow">What would this cost you</span>
               <h2 className="h2" id="estimate-heading">
-                Four questions and I will tell you roughly where you land.
+                Not sure what your website needs? Start with four quick questions.
               </h2>
               <p className="lede">
                 No email, no phone number, nothing saved. It just tells you
@@ -364,7 +364,7 @@ export default function HomePage() {
             <div className="sec-head" data-reveal>
               <span className="eyebrow">Get in touch</span>
               <h2 className="h2" id="contact-heading">
-                Let’s make the systems one less thing to worry about.
+                Let’s make your website work harder for your business.
               </h2>
               <p className="lede">
                 Tell me what is taking up your time, or send over your current
@@ -412,7 +412,7 @@ export default function HomePage() {
           <div className="stack">
             <strong>About this page</strong>
             <p>
-              Everything on it is true or it is not there. No made-up numbers,
+              Everything on this page is written to be clear about what is live, what is a concept, and what a project includes. No made-up numbers,
               no testimonials I have not been given, no “clients” who were
               really just examples. If a figure on here is wrong, tell me and I
               will fix it.
