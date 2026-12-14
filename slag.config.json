@@ -2,24 +2,67 @@
   "$schema": "./slag.schema.json",
   "version": 1,
   "strictness": "standard",
-  "mode": "auto",
+  "mode": "production",
   "factsFile": "slag.facts.json",
   "framework": "next",
   "include": [
     "**/*"
   ],
-  "ignore": [],
+  "ignore": [
+    "boilerplate/**",
+    "tsconfig.tsbuildinfo"
+  ],
   "commands": {
     "build": "npm run build",
     "typecheck": "npx --no-install tsc --noEmit",
     "lint": "npm run lint"
   },
-  "capabilities": [],
+  "capabilities": [
+    {
+      "id": "canonical-marketing-site",
+      "description": "The canonical Web Rehab STL marketing site and its metadata are implemented in the active Next.js App Router application.",
+      "required": true,
+      "evidence": [
+        "src/app/layout.tsx",
+        "src/lib/studio-data.ts"
+      ]
+    },
+    {
+      "id": "st-louis-local-business-landing",
+      "description": "A dedicated St. Louis small-business website service landing page is present.",
+      "required": true,
+      "evidence": [
+        "src/app/st-louis-small-business-websites/page.tsx"
+      ]
+    },
+    {
+      "id": "website-audit-inquiry",
+      "description": "The website-audit page and its client-side inquiry flow are implemented.",
+      "required": true,
+      "evidence": [
+        "src/app/website-audit/page.tsx",
+        "src/components/website-audit-form.tsx"
+      ]
+    },
+    {
+      "id": "cloudflare-static-export",
+      "description": "The production site builds as a static export for the existing Cloudflare Pages project.",
+      "required": true,
+      "evidence": [
+        "next.config.ts",
+        "package.json"
+      ]
+    }
+  ],
   "limits": {},
   "verification": {
     "timeoutMs": 600000,
     "requireEvidence": true,
-    "requiredCommands": [],
+    "requiredCommands": [
+      "build",
+      "typecheck",
+      "lint"
+    ],
     "allowNoCommands": false
   }
 }
