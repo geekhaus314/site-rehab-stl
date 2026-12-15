@@ -1,0 +1,22 @@
+{
+  "name": "webrehabstl",
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^9.1.7",
+    "@types/three": "^0.187.0",
+    "astro": "^7.5.1",
+    "svelte": "^5.61.1",
+    "three": "^0.187.0",
+    "typescript": "^5.9.0"
+  }
+}

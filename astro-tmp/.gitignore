@@ -1,0 +1,14 @@
+# build
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# env
+.env
+.env.*
+
+# misc
+.DS_Store
+*.log
