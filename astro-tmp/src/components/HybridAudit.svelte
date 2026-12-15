@@ -1,5 +1,6 @@
 <script lang="ts">
   import { studio } from "../lib/studio";
+  import { AUDIT_API } from "../lib/config";
 
   let url = $state("");
   let name = $state("");
@@ -7,6 +8,8 @@
   let notes = $state("");
   let status = $state<"idle" | "checking" | "ready" | "submitting" | "done" | "error">("idle");
   let quickFindings = $state<string[]>([]);
+  let deepFindings = $state<{ category: string; level: string; message: string }[]>([]);
+  let score = $state<number | null>(null);
   let message = $state("");
 
   const debounceMs = 600;
@@ -17,8 +20,7 @@
     if (!u) return "";
     if (!/^https?:\/\//i.test(u)) u = "https://" + u;
     try {
-      const parsed = new URL(u);
-      return parsed.href;
+      return new URL(u).href;
     } catch {
       return "";
     }
@@ -37,13 +39,17 @@
     if (!normalized.startsWith("https://")) {
       findings.push("Site is not on HTTPS — browsers mark this as not secure.");
     }
-    if (normalized.includes("wixsite.com") || normalized.includes("squarespace.com") || normalized.includes("weebly.com")) {
+    if (
+      normalized.includes("wixsite.com") ||
+      normalized.includes("squarespace.com") ||
+      normalized.includes("weebly.com")
+    ) {
       findings.push("Looks like a hosted builder domain — ownership and speed often suffer.");
     }
     if (/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/.test(normalized)) {
       findings.push("Using a raw IP instead of a domain — hurts trust and local SEO.");
     }
-    findings.push("Deeper checks (speed, mobile, titles, contact paths) run when you request the full free report.");
+    findings.push("Deeper checks run when you request the full free report.");
 
     quickFindings = findings;
     status = "ready";
@@ -52,6 +58,8 @@
   function onUrlInput(e: Event) {
     const value = (e.target as HTMLInputElement).value;
     url = value;
+    deepFindings = [];
+    score = null;
     if (timer) clearTimeout(timer);
     timer = setTimeout(() => runQuickChecks(value), debounceMs);
   }
@@ -66,14 +74,50 @@
     }
     status = "submitting";
     message = "";
+    deepFindings = [];
+    score = null;
 
+    const payload = {
+      name: name.trim(),
+      email: email.trim(),
+      website: normalized,
+      notes: notes.trim() || undefined,
+    };
+
+    // Prefer edge Worker when configured
+    if (AUDIT_API) {
+      try {
+        const res = await fetch(`${AUDIT_API.replace(/\/$/, "")}/audit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error || "Audit request failed");
+        }
+        deepFindings = data.audit?.findings || [];
+        score = data.audit?.score ?? null;
+        status = "done";
+        message =
+          data.message ||
+          "Report ready. We saved your request and will follow up if needed.";
+        return;
+      } catch (err) {
+        console.error(err);
+        message = "Could not reach the audit service. Falling back to email…";
+        // fall through to mailto
+      }
+    }
+
+    // Mailto fallback (no Worker configured or request failed)
     try {
       const subject = `Free website checkup — ${normalized}`;
       const body = [
-        `Name: ${name.trim()}`,
-        `Email: ${email.trim()}`,
+        `Name: ${payload.name}`,
+        `Email: ${payload.email}`,
         `Website: ${normalized}`,
-        notes.trim() ? `Notes: ${notes.trim()}` : "",
+        payload.notes ? `Notes: ${payload.notes}` : "",
         "",
         "Quick client-side findings:",
         ...quickFindings.map((f) => `- ${f}`),
@@ -83,7 +127,8 @@
 
       window.location.href = `mailto:${studio.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       status = "done";
-      message = "Report request prepared. Send the email to receive your free plain-language checkup.";
+      message =
+        "Report request prepared. Send the email to receive your free plain-language checkup.";
     } catch {
       status = "error";
       message = "Something went wrong. Call or email us directly.";
@@ -114,7 +159,7 @@
         <p class="live">Checking basics…</p>
       {/if}
 
-      {#if quickFindings.length > 0}
+      {#if quickFindings.length > 0 && status !== "done"}
         <ul class="findings">
           {#each quickFindings as finding}
             <li>{finding}</li>
@@ -129,18 +174,43 @@
         </label>
         <label>
           <span>Email *</span>
-          <input type="email" bind:value={email} autocomplete="email" required placeholder="you@yourbusiness.com" />
+          <input
+            type="email"
+            bind:value={email}
+            autocomplete="email"
+            required
+            placeholder="you@yourbusiness.com"
+          />
         </label>
       </div>
 
       <label>
         <span>Anything we should know? <small>optional</small></span>
-        <textarea bind:value={notes} rows="3" placeholder="What the site is for, what feels broken, deadlines…"></textarea>
+        <textarea
+          bind:value={notes}
+          rows="3"
+          placeholder="What the site is for, what feels broken, deadlines…"
+        ></textarea>
       </label>
 
       <button class="btn" type="submit" disabled={status === "submitting"}>
-        {status === "submitting" ? "Preparing…" : "Request the free checkup"}
+        {status === "submitting" ? "Running free report…" : "Request the free checkup"}
       </button>
+
+      {#if score !== null}
+        <p class="score">Snapshot score: <strong>{score}</strong> / 100</p>
+      {/if}
+
+      {#if deepFindings.length > 0}
+        <ul class="findings deep">
+          {#each deepFindings as f}
+            <li class={f.level}>
+              <span class="cat">{f.category}</span>
+              {f.message}
+            </li>
+          {/each}
+        </ul>
+      {/if}
 
       {#if message}
         <p class="msg" class:error={status === "error"}>{message}</p>
@@ -194,7 +264,8 @@
     font-size: 0.85rem;
     color: var(--text-muted);
   }
-  input, textarea {
+  input,
+  textarea {
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -202,7 +273,8 @@
     color: var(--text);
     font: inherit;
   }
-  input:focus, textarea:focus {
+  input:focus,
+  textarea:focus {
     outline: 2px solid var(--accent);
     outline-offset: 1px;
   }
@@ -212,7 +284,9 @@
     gap: 0.75rem;
   }
   @media (max-width: 520px) {
-    .row { grid-template-columns: 1fr; }
+    .row {
+      grid-template-columns: 1fr;
+    }
   }
   .live {
     margin: 0;
@@ -228,11 +302,45 @@
     font-size: 0.85rem;
     color: var(--text);
   }
-  .findings li { margin-bottom: 0.25rem; }
-  .btn { align-self: flex-start; margin-top: 0.25rem; }
-  .btn:disabled { opacity: 0.6; cursor: wait; }
-  .msg { margin: 0; font-size: 0.9rem; color: var(--accent); }
-  .msg.error { color: var(--danger); }
+  .findings.deep li {
+    margin-bottom: 0.4rem;
+  }
+  .findings .cat {
+    display: inline-block;
+    min-width: 5.5rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 0.35rem;
+  }
+  .findings li.bad .cat {
+    color: var(--danger);
+  }
+  .findings li.warn .cat {
+    color: var(--warn);
+  }
+  .score {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .score strong {
+    color: var(--accent);
+  }
+  .btn {
+    align-self: flex-start;
+    margin-top: 0.25rem;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .msg {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+  .msg.error {
+    color: var(--danger);
+  }
   .privacy {
     margin: 0.25rem 0 0;
     font-size: 0.8rem;
