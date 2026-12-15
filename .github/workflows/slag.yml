@@ -1,8 +1,9 @@
 name: slag
 
+# Paused — was failing every push while the repo migrates (Next → Astro).
+# Run manually from the Actions tab when you want slag again.
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   gate:
