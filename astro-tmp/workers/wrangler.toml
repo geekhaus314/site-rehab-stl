@@ -1,0 +1,17 @@
+name = "webrehabstl-audit"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+# Uncomment after creating D1 in Cloudflare dashboard:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "webrehabstl-leads"
+# database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+# Uncomment for Workers AI pitch later:
+# [ai]
+# binding = "AI"
+
+[vars]
+NOTIFY_EMAIL = "hello@webrehabstl.com"
+SITE_ORIGIN = "https://webrehabstl.com"
