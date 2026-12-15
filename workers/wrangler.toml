@@ -1,0 +1,15 @@
+name = "webrehabstl-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+# Uncomment when D1 is created:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "webrehabstl"
+# database_id = "<your-d1-id>"
+
+[ai]
+binding = "AI"
+
+[vars]
+ADMIN_TOKEN = "change-me-in-dashboard"

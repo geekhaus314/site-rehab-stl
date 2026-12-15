@@ -1,8 +1,14 @@
 <script lang="ts">
   let url = $state('');
-  let status = $state<'idle' | 'checking' | 'ready' | 'error'>('idle');
+  let name = $state('');
+  let email = $state('');
+  let notes = $state('');
+  let status = $state<'idle' | 'checking' | 'ready' | 'submitting' | 'done' | 'error'>('idle');
   let findings = $state<{ label: string; level: 'ok' | 'warn' | 'bad' }[]>([]);
+  let message = $state('');
   let debounce: ReturnType<typeof setTimeout> | null = null;
+
+  const API = import.meta.env.PUBLIC_API_URL || 'https://webrehabstl-api.geekhaus314.workers.dev';
 
   function normalize(input: string) {
     let u = input.trim();
@@ -15,20 +21,16 @@
     }
   }
 
-  /** Lightweight client-side checks that run as soon as a valid URL is present */
   async function runLightAudit(target: string) {
     status = 'checking';
     findings = [];
-
     const results: typeof findings = [];
 
-    // HTTPS
     results.push({
       label: target.startsWith('https://') ? 'Uses HTTPS' : 'Not on HTTPS',
       level: target.startsWith('https://') ? 'ok' : 'bad',
     });
 
-    // Basic reachability + title (via no-cors limitations — best-effort)
     try {
       const controller = new AbortController();
       const t = setTimeout(() => controller.abort(), 4500);
@@ -45,7 +47,6 @@
           label: res.ok ? `Responds (${res.status})` : `Responded with ${res.status}`,
           level: res.ok ? 'ok' : 'warn',
         });
-
         const ct = res.headers.get('content-type') || '';
         if (ct.includes('text/html')) {
           const html = await res.text();
@@ -57,13 +58,11 @@
               : 'No <title> found',
             level: title ? 'ok' : 'bad',
           });
-
           const hasViewport = /name=["']viewport["']/i.test(html);
           results.push({
             label: hasViewport ? 'Mobile viewport meta present' : 'Missing viewport meta',
             level: hasViewport ? 'ok' : 'warn',
           });
-
           const hasH1 = /<h1[\s>]/i.test(html);
           results.push({
             label: hasH1 ? 'Has an H1' : 'No H1 detected',
@@ -87,35 +86,52 @@
     status = 'ready';
   }
 
-  function onInput(e: Event) {
+  function onUrlInput(e: Event) {
     const value = (e.target as HTMLInputElement).value;
     url = value;
-    status = 'idle';
+    if (status === 'done') status = 'idle';
     findings = [];
-
     if (debounce) clearTimeout(debounce);
     const normalized = normalize(value);
     if (!normalized) return;
-
-    debounce = setTimeout(() => {
-      runLightAudit(normalized);
-    }, 550);
+    debounce = setTimeout(() => runLightAudit(normalized), 550);
   }
 
-  function onSubmit(e: Event) {
+  async function onSubmit(e: Event) {
     e.preventDefault();
     const normalized = normalize(url);
-    if (!normalized) {
+    if (!normalized || !email.trim()) {
       status = 'error';
+      message = 'Website and email are required.';
       return;
     }
-    // Full free report path — will post to edge Worker later
-    // For now open mailto as fallback while Worker is wired
-    const subject = encodeURIComponent(`Free checkup — ${normalized}`);
-    const body = encodeURIComponent(
-      `Please run the full free checkup on:\n\n${normalized}\n\n(Light client findings were shown on the page.)`
-    );
-    window.location.href = `mailto:hello@webrehabstl.com?subject=${subject}&body=${body}`;
+    status = 'submitting';
+    message = '';
+    try {
+      const res = await fetch(`${API}/api/checkup`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          website: normalized,
+          name: name.trim() || undefined,
+          email: email.trim(),
+          notes: notes.trim() || undefined,
+          clientFindings: findings,
+        }),
+      });
+      if (!res.ok) throw new Error(await res.text());
+      status = 'done';
+      message = 'Checkup requested. You will get the plain-English report by email.';
+    } catch {
+      // Fallback while Worker is not yet deployed
+      const subject = encodeURIComponent(`Free checkup — ${normalized}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nWebsite: ${normalized}\nNotes: ${notes}\n\nClient findings: ${JSON.stringify(findings)}`
+      );
+      window.location.href = `mailto:hello@webrehabstl.com?subject=${subject}&body=${body}`;
+      status = 'done';
+      message = 'Opened an email draft (API offline). Send it to complete the free checkup.';
+    }
   }
 </script>
 
@@ -123,20 +139,24 @@
   <div class="audit-card">
     <p class="eyebrow">Free website checkup</p>
     <h2>Send your site</h2>
-    <p class="note">Type or paste the URL. Light checks run immediately. Full plain-English report is free on submit.</p>
+    <p class="note">Type the URL for instant light checks. Submit for the full free report.</p>
 
     <form onsubmit={onSubmit}>
       <label class="field">
-        <span>Website address</span>
-        <input
-          type="text"
-          name="website"
-          placeholder="yourbusiness.com"
-          autocomplete="url"
-          value={url}
-          oninput={onInput}
-          required
-        />
+        <span>Website address *</span>
+        <input type="text" name="website" placeholder="yourbusiness.com" autocomplete="url" value={url} oninput={onUrlInput} required />
+      </label>
+      <label class="field">
+        <span>Your name</span>
+        <input type="text" name="name" autocomplete="name" bind:value={name} placeholder="Who should we ask for?" />
+      </label>
+      <label class="field">
+        <span>Email * <small>(for the report)</small></span>
+        <input type="email" name="email" autocomplete="email" bind:value={email} placeholder="you@yourbusiness.com" required />
+      </label>
+      <label class="field">
+        <span>Anything we should know?</span>
+        <textarea name="notes" rows="3" bind:value={notes} placeholder="Optional"></textarea>
       </label>
 
       {#if status === 'checking'}
@@ -151,17 +171,20 @@
         </ul>
       {/if}
 
-      <button class="btn btn-primary" type="submit">Get the full free report</button>
-      <p class="fine">No cost. No drip campaign. Report is yours either way.</p>
+      {#if message}
+        <p class="status" class:done={status === 'done'}>{message}</p>
+      {/if}
+
+      <button class="btn btn-primary" type="submit" disabled={status === 'submitting'}>
+        {status === 'submitting' ? 'Sending…' : 'Get the full free report'}
+      </button>
+      <p class="fine">No cost. No drip. Report is yours either way.</p>
     </form>
   </div>
 </section>
 
 <style>
-  .audit {
-    padding: 2rem 0 3rem;
-  }
-
+  .audit { padding: 2rem 0 3rem; }
   .audit-card {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
@@ -169,7 +192,6 @@
     padding: 1.5rem 1.35rem 1.75rem;
     max-width: 28rem;
   }
-
   .eyebrow {
     margin: 0 0 0.35rem;
     font-size: 0.75rem;
@@ -178,18 +200,8 @@
     color: var(--accent);
     font-weight: 700;
   }
-
-  h2 {
-    margin: 0 0 0.4rem;
-    font-size: 1.35rem;
-  }
-
-  .note {
-    margin: 0 0 1.1rem;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-  }
-
+  h2 { margin: 0 0 0.4rem; font-size: 1.35rem; }
+  .note { margin: 0 0 1.1rem; color: var(--text-muted); font-size: 0.9rem; }
   .field {
     display: grid;
     gap: 0.35rem;
@@ -197,8 +209,7 @@
     font-size: 0.85rem;
     color: var(--text-muted);
   }
-
-  input {
+  input, textarea {
     width: 100%;
     padding: 0.7rem 0.8rem;
     border-radius: 0.45rem;
@@ -207,21 +218,13 @@
     color: var(--text);
     font: inherit;
   }
-
-  input:focus {
+  input:focus, textarea:focus {
     outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
     border-color: var(--accent);
   }
-
-  .status {
-    font-size: 0.85rem;
-    margin: 0 0 0.6rem;
-  }
-
-  .checking {
-    color: var(--text-muted);
-  }
-
+  .status { font-size: 0.85rem; margin: 0 0 0.6rem; }
+  .checking { color: var(--text-muted); }
+  .done { color: var(--accent); }
   .findings {
     list-style: none;
     padding: 0;
@@ -229,7 +232,6 @@
     display: grid;
     gap: 0.35rem;
   }
-
   .findings li {
     font-size: 0.85rem;
     padding: 0.4rem 0.55rem;
@@ -237,26 +239,10 @@
     background: color-mix(in srgb, var(--bg) 80%, transparent);
     border-left: 3px solid var(--border);
   }
-
-  .findings li.ok {
-    border-left-color: var(--accent);
-  }
-
-  .findings li.warn {
-    border-left-color: var(--warning);
-  }
-
-  .findings li.bad {
-    border-left-color: var(--danger);
-  }
-
-  .fine {
-    margin: 0.65rem 0 0;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-  }
-
-  .btn {
-    width: 100%;
-  }
+  .findings li.ok { border-left-color: var(--accent); }
+  .findings li.warn { border-left-color: var(--warning); }
+  .findings li.bad { border-left-color: var(--danger); }
+  .fine { margin: 0.65rem 0 0; font-size: 0.78rem; color: var(--text-muted); }
+  .btn { width: 100%; }
+  .btn:disabled { opacity: 0.7; cursor: wait; }
 </style>

@@ -1,0 +1,17 @@
+:root {
+  --bg: #0b0d12;
+  --panel: #12151c;
+  --text: #e8eaef;
+  --muted: #9aa3b5;
+  --accent: #00d4aa;
+  --border: #1e2430;
+  --warn: #ffc857;
+  --bad: #ff6b6b;
+  --font: Inter, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { font-family: var(--font); background: var(--bg); color: var(--text); }
+body { margin: 0; min-height: 100vh; }
+a { color: var(--accent); }
+.wrap { width: min(1100px, 100% - 2rem); margin-inline: auto; }

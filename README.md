@@ -1,43 +1,50 @@
-# Web Rehab STL (Astro + Svelte)
+# Web Rehab STL
 
-New engine branch: **Astro** as the site engine, **Svelte** islands for interactive UI, **Three.js** for a lightweight hero visual, Cloudflare Pages + Workers for edge logic.
+Astro + Svelte public site, separate **admin.webrehabstl.com** dashboard, Cloudflare Workers API.
 
-## Branch roles
+## Apps
 
-- `feat/astro-svelte-engine` — this scaffold (work in progress)
-- `main` — previous Next.js production target (Cloudflare Pages)
-- `master` — legacy
+| App | URL | Path |
+|-----|-----|------|
+| Public site | webrehabstl.com | `/` (this package root) |
+| Admin dashboard | **admin.webrehabstl.com** | `/admin-app` |
+| API | api.webrehabstl.com (or `*.workers.dev`) | `/workers` |
 
 ## Stack
 
-| Layer | Tech |
-|-------|------|
-| Engine | Astro 5 |
-| Islands | Svelte 5 |
-| Hero visual | Three.js (respects `prefers-reduced-motion`) |
-| Hybrid audit | Client light checks on URL input → full free report on submit (Worker TBD) |
-| Dashboard | `/admin` stub → leads + AI pitch + send/follow-up |
-| Deploy | Cloudflare Pages |
+- **Public:** Astro 5 + Svelte 5 islands + Three.js hero
+- **Admin:** Astro + Svelte on subdomain `admin.webrehabstl.com`
+- **Edge:** Cloudflare Worker (leads, deeper audit, Workers AI pitch, send/follow-up)
+- **Storage:** D1 (recommended) or KV for leads
 
-## Commands
+## Local
 
 ```bash
+# public site
 npm install
 npm run dev
-npm run build
-npm run preview
+
+# admin app
+cd admin-app && npm install && npm run dev
+
+# worker
+cd workers && npm install && npx wrangler dev
 ```
 
-Deploy (after build):
+## Deploy
 
-```bash
-npm run deploy
-```
+1. Pages project `webrehabstl` → root build → custom domain webrehabstl.com
+2. Pages project `webrehabstl-admin` → `admin-app` build → custom domain **admin.webrehabstl.com**
+3. Worker `webrehabstl-api` → routes for audit/leads/pitch (bind D1 + AI)
 
-## Roadmap on this branch
+DNS: CNAME `admin` → Pages admin project.
 
-1. Wire hybrid audit submit → Cloudflare Worker (store lead + deeper free scan)
-2. Protect `/admin` and list leads
-3. Workers AI pitch generator + email send / follow-up
-4. Port remaining marketing pages (services, work) from live site
-5. Cut over Cloudflare Pages production branch when ready
+## Roadmap
+
+- [x] Astro public shell + hybrid audit (client light checks)
+- [x] admin.webrehabstl.com app scaffold
+- [x] Worker API skeleton (leads, audit, pitch)
+- [ ] D1 schema + real persistence
+- [ ] Admin auth (password or Cloudflare Access)
+- [ ] Workers AI pitch + Resend/email send + follow-up
+- [ ] Port services/work pages; cut over production
