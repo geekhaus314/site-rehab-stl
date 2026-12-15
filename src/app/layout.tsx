@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     default: "Web Rehab STL — software development for local businesses",
     template: "%s | Web Rehab STL",
   },
-  metadataBase: new URL("https://webrehabstl.pages.dev"),
+  metadataBase: new URL("https://webrehabstl.com"),
   description:
     "Software development and custom web systems for owner-run St. Louis businesses. One direct contact, clear scope and project pricing, and a process built around your schedule.",
   alternates: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: "Web Rehab STL — software development for local businesses",
     description:
       "Custom web development and practical systems for busy St. Louis small businesses. Direct contact, clear project pricing, and a simple process built around your schedule.",
-    url: "https://webrehabstl.pages.dev/",
+    url: "https://webrehabstl.com/",
     images: [
       {
         url: "/og.png",
