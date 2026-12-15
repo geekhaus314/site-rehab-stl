@@ -1,0 +1,168 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Web Rehab STL — Website checkup & repair in St. Louis',
+  description = 'Free website checkup for St. Louis small businesses. Plain report, fixed quotes, and a phone number that reaches a person.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark">WR</span>
+          <span class="brand-text">Web Rehab STL</span>
+        </a>
+        <nav class="nav">
+          <a href="/services">Services</a>
+          <a href="/work">Work</a>
+          <a href="/#checkup">Free checkup</a>
+          <a class="phone" href="tel:+16364483574">(636) 448-3574</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <strong>Web Rehab STL</strong>
+          <p>Website audits, repairs, rebuilds, and local-search setup for St. Louis small businesses.</p>
+        </div>
+        <div>
+          <p><a href="tel:+16364483574">(636) 448-3574</a></p>
+          <p><a href="mailto:hello@webrehabstl.com">hello@webrehabstl.com</a></p>
+          <p class="muted">Florissant · St. Louis metro</p>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© {new Date().getFullYear()} Web Rehab STL</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 0;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.4rem;
+    background: var(--accent);
+    color: #04120e;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .nav a:hover {
+    color: var(--text);
+  }
+
+  .nav .phone {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+    padding: 2.5rem 0 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1.4fr 1fr;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+  }
+
+  .muted {
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 720px) {
+    .nav a:not(.phone) {
+      display: none;
+    }
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>

@@ -1,43 +1,43 @@
-# Web Rehab STL
+# Web Rehab STL (Astro + Svelte)
 
-> **Use the `main` branch.**
->
-> This repository’s production branch is **`main`**. Cloudflare Pages deploys
-> from `main`. The GitHub default branch is still `master` for historical
-> reasons — change it to `main` in Settings → General → Default branch.
->
-> Do not add new features on `master`. Open PRs against `main`.
+New engine branch: **Astro** as the site engine, **Svelte** islands for interactive UI, **Three.js** for a lightweight hero visual, Cloudflare Pages + Workers for edge logic.
 
-This Next.js App Router application is the canonical source for the public Web
-Rehab STL website at [webrehabstl.com](https://webrehabstl.com). The older static
-implementation under `local-outreach/sites/site-rehab-stl/` is retained as a
-migration reference; do not add new public-site features there.
+## Branch roles
 
-The homepage content and estimator inputs live in `src/lib/studio-data.ts`.
-The estimator is deliberately client-side only: it stores no answers, submits
-no data, and quotes project scope rather than speculative revenue. Portfolio
-screenshots are local assets in `public/shots/` with AVIF/WebP sources.
-The public work gallery separates live projects from illustrative, clearly
-identified design concepts. Jake’s About section uses a locally sourced
-portrait and describes the direct, owner-to-developer working relationship.
+- `feat/astro-svelte-engine` — this scaffold (work in progress)
+- `main` — previous Next.js production target (Cloudflare Pages)
+- `master` — legacy
+
+## Stack
+
+| Layer | Tech |
+|-------|------|
+| Engine | Astro 5 |
+| Islands | Svelte 5 |
+| Hero visual | Three.js (respects `prefers-reduced-motion`) |
+| Hybrid audit | Client light checks on URL input → full free report on submit (Worker TBD) |
+| Dashboard | `/admin` stub → leads + AI pitch + send/follow-up |
+| Deploy | Cloudflare Pages |
 
 ## Commands
 
 ```bash
-npm ci
+npm install
 npm run dev
-npm run lint
 npm run build
-npm run start
+npm run preview
 ```
 
-`npm run build` creates a static Next.js export in `out/`. Deploy that output
-to the existing Cloudflare Pages project after reviewing it:
+Deploy (after build):
 
 ```bash
-npx wrangler pages deploy out --project-name webrehabstl --branch main
+npm run deploy
 ```
 
-Cloudflare Pages uses **`main`** as this project’s production branch. Omitting
-`--branch main` creates a preview deployment instead of updating the live site.
-`npm run deploy` builds and deploys to production on `main`.
+## Roadmap on this branch
+
+1. Wire hybrid audit submit → Cloudflare Worker (store lead + deeper free scan)
+2. Protect `/admin` and list leads
+3. Workers AI pitch generator + email send / follow-up
+4. Port remaining marketing pages (services, work) from live site
+5. Cut over Cloudflare Pages production branch when ready
