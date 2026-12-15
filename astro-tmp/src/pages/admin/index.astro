@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+---
+<Base title="Leads dashboard — Web Rehab STL">
+  <Header />
+  <main class="wrap" style="padding: 3rem 0;">
+    <p class="chip"><span class="dot"></span> Admin (stub)</p>
+    <h1>Inquiries & leads</h1>
+    <p style="color: var(--text-muted); max-width: 40ch;">
+      Dashboard shell ready for lead storage, status, edge AI pitch generator, and follow-up sender.
+      Wire Cloudflare D1 + Workers AI next.
+    </p>
+    <div style="margin-top: 2rem; padding: 1.5rem; border: 1px dashed var(--border); border-radius: 12px;">
+      <p style="margin: 0; color: var(--text-muted);">No leads stored yet — hybrid audit will post here once the Worker is connected.</p>
+    </div>
+  </main>
+</Base>
