@@ -53,6 +53,19 @@ export default function HomePage() {
                 <span className="dot" aria-hidden="true" />
                 Software development for owner-run businesses · St. Louis
               </span>
+              <div className="founder-presence" data-reveal>
+                <Image
+                  className="founder-presence__photo"
+                  src="/about/jake-viefhaus.webp"
+                  alt="Jake Viefhaus, founder of Web Rehab STL"
+                  width={64}
+                  height={64}
+                />
+                <div className="founder-presence__copy">
+                  <strong>Independent studio. Direct from the founder.</strong>
+                  <span>Jake Viefhaus · Florissant, Missouri</span>
+                </div>
+              </div>
               <h1 className="display" id="hero-heading">
                 You run the business.
                 <span className="display-accent"> I’ll build the systems that support it.</span>
@@ -304,12 +317,12 @@ export default function HomePage() {
               <span className="about-portrait__badge">Your direct point of contact</span>
             </figure>
             <div className="about-copy" data-reveal>
-              <span className="eyebrow">About Jake</span>
+              <span className="eyebrow">The person behind the studio</span>
               <h2 className="h2" id="about-heading">
-                A local developer who respects how busy you are.
+                A real developer, from the first conversation to launch.
               </h2>
               <p className="lede">
-                I’m Jake, an independent software developer based in Florissant.
+                I’m Jake, founder of Web Rehab STL and an independent software developer based in Florissant.
                 I work directly with small-business owners who need their site
                 and the systems behind it to work — without having spare hours
                 to manage the process.
