@@ -60,7 +60,6 @@ export default function HomePage() {
                   alt="Jake Viefhaus, founder of Web Rehab STL"
                   width={64}
                   height={64}
-                  priority
                 />
                 <div className="founder-presence__copy">
                   <strong>Independent studio. Direct from the founder.</strong>
