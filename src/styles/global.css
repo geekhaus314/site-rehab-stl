@@ -1,3 +1,4 @@
+@import "./paper-enhanced.css";
 :root {
   --bg: #0a0c10;
   --bg-elevated: #12151c;
@@ -97,3 +98,4 @@ a:hover {
   border-radius: 50%;
   background: var(--accent);
 }
+

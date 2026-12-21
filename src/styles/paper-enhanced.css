@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Enhanced Paper Theme — Composition Notebook + Ripped Notes + Doodles
+   ========================================================================== */
+
+[data-theme="paper"] {
+  color-scheme: light;
+
+  --font-display: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Ink Free",
+    "Noteworthy", Georgia, serif;
+  --font-body: "Bradley Hand", "Segoe Print", "Ink Free", "Chalkboard SE",
+    system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Courier New", monospace;
+
+  --bg-canvas: #f0e8d2;
+  --bg-surface: #f7f1e1;
+  --bg-glass: #f7f1e1;
+  --bg-elevated: #e8dec4;
+
+  --border-subtle: #2b2620;
+  --border-strong: #171411;
+  --border-accent: #8f1d24;
+
+  --text-primary: #1a2847;
+  --text-secondary: #3b4252;
+  --text-muted: #6e6556;
+
+  --accent-primary: #1a2847;
+  --accent-hover: #8f1d24;
+  --accent-soft: rgb(250 225 90 / 0.55);
+  --accent-contrast: #f7f1e1;
+
+  --rule-blue: rgb(88 140 198 / 0.34);
+  --margin-red: rgb(196 62 62 / 0.48);
+  --tape-color: rgb(242 232 184 / 0.62);
+
+  --clip-panel: polygon(
+    0% 1.2%, 3% 0.2%, 7% 1.6%, 12% 0.4%, 17% 1.8%, 22% 0.3%,
+    28% 1.4%, 34% 0.1%, 40% 1.7%, 46% 0.4%, 52% 1.5%, 59% 0.2%,
+    65% 1.6%, 71% 0.3%, 78% 1.4%, 84% 0.2%, 90% 1.7%, 96% 0.4%,
+    100% 1.5%,
+    99.2% 14%, 100% 27%, 98.9% 41%, 100% 56%, 99.1% 71%, 100% 85%, 99.3% 98.6%,
+    95% 99.8%, 89% 98.1%, 83% 99.6%, 77% 98.3%, 70% 99.9%, 64% 98.4%,
+    57% 99.7%, 51% 98.2%, 44% 99.6%, 38% 98.0%, 31% 99.5%, 24% 98.3%,
+    18% 99.8%, 11% 98.2%, 5% 99.6%, 0.4% 98.4%,
+    0.8% 82%, 0% 68%, 1.1% 53%, 0% 38%, 0.9% 22%
+  );
+  --clip-control: polygon(
+    0% 6%, 6% 0%, 19% 4%, 38% 0%, 58% 5%, 77% 0%, 94% 4%, 100% 0%,
+    99% 45%, 100% 94%, 92% 100%, 73% 95%, 51% 100%, 30% 96%, 11% 100%, 0% 95%,
+    1% 52%
+  );
+
+  --canvas-bg-image:
+    linear-gradient(to right, #161513 0px, #22201d 14px, #11100e 18px, transparent 18px),
+    repeating-linear-gradient(
+      to bottom,
+      rgb(240 232 210 / 0.35) 0px,
+      rgb(240 232 210 / 0.35) 6px,
+      transparent 6px,
+      transparent 14px
+    ),
+    linear-gradient(to right, transparent 62px, var(--margin-red) 62px, var(--margin-red) 64px, transparent 64px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 27px,
+      var(--rule-blue) 27px,
+      var(--rule-blue) 28px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.09'/%3E%3C/svg%3E");
+  --canvas-bg-size: 100% 100%, 4px 100%, 100% 100%, 100% 28px, 220px 220px;
+}
+
+[data-theme="paper"] body {
+  background-color: var(--bg-canvas);
+  background-image: var(--canvas-bg-image);
+  background-size: var(--canvas-bg-size);
+  background-position: 0 0, 9px 0, 0 0, 0 12px, 0 0;
+  background-repeat: no-repeat, repeat-y, no-repeat, repeat, repeat;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  padding-left: 72px;
+}
+
+[data-theme="paper"]:not([data-theme-fx="off"]) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 1;
+  background:
+    radial-gradient(
+      circle at 84% 20%,
+      transparent 40px,
+      rgb(132 184 48 / 0.11) 42px,
+      rgb(92 128 32 / 0.18) 44px,
+      rgb(132 184 48 / 0.05) 47px,
+      transparent 50px
+    ),
+    radial-gradient(
+      circle at 81% 25%,
+      transparent 39px,
+      rgb(64 74 48 / 0.09) 41px,
+      rgb(64 74 48 / 0.04) 44px,
+      transparent 46px
+    ),
+    linear-gradient(
+      118deg,
+      transparent 49.4%,
+      rgb(0 0 0 / 0.06) 49.8%,
+      rgb(255 255 255 / 0.25) 50.2%,
+      transparent 50.7%
+    ),
+    radial-gradient(ellipse at 50% 50%, transparent 58%, rgb(92 70 42 / 0.22) 100%);
+}
+
+[data-theme="paper"] .panel,
+[data-theme="paper"] .card {
+  position: relative;
+  border: none;
+  clip-path: var(--clip-panel);
+  transform: rotate(-0.65deg);
+  filter:
+    drop-shadow(1px 2px 0 rgb(23 20 17 / 0.18))
+    drop-shadow(4px 9px 14px rgb(42 32 18 / 0.22));
+  background-color: var(--bg-surface);
+  background-image:
+    linear-gradient(135deg, var(--tape-color) 0%, var(--tape-color) 100%),
+    linear-gradient(
+      to bottom,
+      transparent 49.2%,
+      rgb(0 0 0 / 0.07) 49.8%,
+      rgb(255 255 255 / 0.35) 50.3%,
+      transparent 51%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 23px,
+      rgb(88 140 198 / 0.28) 23px,
+      rgb(88 140 198 / 0.28) 24px
+    );
+  background-size: 74px 22px, 100% 100%, 100% 24px;
+  background-position: 22px -6px, 0 0, 0 18px;
+  background-repeat: no-repeat, no-repeat, repeat;
+  padding: 2rem 1.75rem 1.75rem;
+}
+
+[data-theme="paper"] .panel:nth-child(even),
+[data-theme="paper"] .card:nth-child(even) {
+  transform: rotate(0.75deg);
+}
+
+[data-theme="paper"] .panel::after,
+[data-theme="paper"] .card::after {
+  content: "";
+  position: absolute;
+  bottom: 0.9rem;
+  right: 1.1rem;
+  width: 66px;
+  height: 50px;
+  pointer-events: none;
+  transform: rotate(8deg);
+  filter: drop-shadow(1px 2px 1.5px rgb(0 0 0 / 0.34));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 96'%3E%3Cdefs%3E%3ClinearGradient id='mblack' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232e3034'/%3E%3Cstop offset='48%25' stop-color='%231b1c1f'/%3E%3Cstop offset='100%25' stop-color='%2326282b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 82 Q2 52 16 24 Q24 8 44 6 Q66 4 86 10 Q106 16 104 34 Q102 48 118 52 L116 66 L10 82 Z' fill='url(%23mblack)'/%3E%3Cpath d='M18 26 Q32 10 62 9 Q82 9 96 16' fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='2'/%3E%3Cpath d='M42 20 L38 24 L43 31 L41 38 L46 46 L44 54 L49 62 L51 60 L48 52 L50 44 L46 37 L48 29 L44 21 Z' fill='%2384cc16' stroke='%23d9f99d' stroke-width='0.7'/%3E%3Cpath d='M57 18 L54 22 L59 31 L56 41 L61 52 L59 61 L63 72 L65 70 L63 59 L65 50 L61 40 L63 30 L60 19 Z' fill='%2384cc16' stroke='%23d9f99d' stroke-width='0.7'/%3E%3Cpath d='M72 19 L70 23 L74 31 L72 39 L76 47 L75 55 L78 63 L80 61 L78 54 L80 46 L76 38 L78 30 L75 20 Z' fill='%2384cc16' stroke='%23d9f99d' stroke-width='0.7'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}
+
+[data-theme="paper"] h1,
+[data-theme="paper"] .theme-heading {
+  font-family: var(--font-display);
+  background: linear-gradient(
+    104deg,
+    transparent 0%,
+    rgb(250 225 90 / 0.68) 2%,
+    rgb(250 225 90 / 0.58) 95%,
+    transparent 100%
+  );
+  border-bottom: 2px solid rgb(143 29 36 / 0.65);
+  display: inline-block;
+  padding: 0 0.25rem;
+}
+
+[data-theme="paper"]:not([data-theme-fx="off"]) .doodle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.72;
+  background-repeat: no-repeat;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 210'%3E%3Cg fill='none' stroke='%23181715' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M90 18 C48 16 26 48 28 84 C29 106 41 118 44 134 L46 164 L64 172 L116 172 L134 164 L136 134 C139 118 151 106 152 84 C154 48 132 16 90 18 Z' stroke-width='2.1'/%3E%3Cpath d='M88 22 C44 21 31 54 31 86 M149 82 C148 48 128 21 94 21 M47 132 L49 162 M132 132 L130 162' stroke-width='1.1' opacity='0.75'/%3E%3Cpath d='M52 86 C50 68 74 66 79 84 C81 98 63 106 54 96 Z' fill='%23181715' fill-opacity='0.88'/%3E%3Cpath d='M101 84 C106 66 130 68 128 86 C126 96 117 106 105 98 Z' fill='%23181715' fill-opacity='0.88'/%3E%3Cpath d='M90 102 L82 122 L90 118 L98 122 Z' fill='%23181715'/%3E%3Cpath d='M58 144 H122 M68 136 V154 M79 135 V155 M90 135 V156 M101 135 V155 M112 136 V154' stroke-width='1.6'/%3E%3Cpath d='M32 62 L46 52 M31 72 L48 58 M32 82 L44 72 M38 112 L52 102 M134 52 L148 64 M132 64 L149 76 M126 104 L144 114 M44 156 L58 148 M122 148 L134 158' stroke-width='0.95' opacity='0.7'/%3E%3C/g%3E%3Cg fill='%23181715'%3E%3Ccircle cx='50' cy='38' r='1.3'/%3E%3Ccircle cx='56' cy='43' r='0.9'/%3E%3Ccircle cx='44' cy='46' r='1.1'/%3E%3Ccircle cx='62' cy='33' r='0.8'/%3E%3Ccircle cx='40' cy='58' r='1'/%3E%3Ccircle cx='128' cy='36' r='1.2'/%3E%3Ccircle cx='136' cy='44' r='0.9'/%3E%3Ccircle cx='122' cy='42' r='1'/%3E%3Ccircle cx='140' cy='55' r='1.1'/%3E%3Ccircle cx='48' cy='116' r='1.1'/%3E%3Ccircle cx='56' cy='124' r='0.9'/%3E%3Ccircle cx='124' cy='118' r='1.2'/%3E%3Ccircle cx='132' cy='126' r='0.9'/%3E%3Ccircle cx='68' cy='179' r='1'/%3E%3Ccircle cx='82' cy='183' r='1.2'/%3E%3Ccircle cx='98' cy='181' r='0.9'/%3E%3Ccircle cx='112' cy='178' r='1.1'/%3E%3Ccircle cx='88' cy='190' r='0.8'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 120'%3E%3Cg fill='none' stroke='%23181715' stroke-linecap='round'%3E%3Cpath d='M16 62 Q105 8 194 62 Q105 112 16 62 Z' stroke-width='2.2'/%3E%3Cpath d='M22 59 Q105 18 188 60 M28 67 Q105 104 184 65' stroke-width='1.05' opacity='0.75'/%3E%3Ccircle cx='105' cy='60' r='26' stroke-width='1.9'/%3E%3Ccircle cx='105' cy='60' r='11' fill='%23181715'/%3E%3Ccircle cx='110' cy='55' r='3.2' fill='%23f0e8d2' stroke='none'/%3E%3Cpath d='M105 34 V46 M105 74 V86 M79 60 H91 M119 60 H131 M87 42 L95 50 M115 70 L123 78 M123 42 L115 50 M95 70 L87 78' stroke-width='1' opacity='0.85'/%3E%3Cpath d='M62 84 L58 104 M84 94 L82 114 M105 97 L107 116 M128 93 L132 111 M150 84 L156 100' stroke-width='1.35'/%3E%3Cpath d='M52 38 L44 22 M76 26 L70 12 M105 22 L104 6 M136 26 L142 12 M162 39 L172 24' stroke-width='1.35'/%3E%3C/g%3E%3Cg fill='%23181715'%3E%3Ccircle cx='58' cy='107' r='1.6'/%3E%3Ccircle cx='82' cy='116' r='1.3'/%3E%3Ccircle cx='107' cy='118' r='1.8'/%3E%3Ccircle cx='133' cy='113' r='1.2'/%3E%3Ccircle cx='40' cy='68' r='1'/%3E%3Ccircle cx='47' cy='73' r='0.9'/%3E%3Ccircle cx='164' cy='71' r='1.1'/%3E%3Ccircle cx='171' cy='64' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: right 28px bottom 24px, right 24px top 24px;
+  background-size: 165px auto, 175px auto;
+}
+
+[data-theme="paper"] .lyric-scribble {
+  position: fixed;
+  left: 84px;
+  bottom: 18px;
+  z-index: 3;
+  max-width: 290px;
+  padding: 0.55rem 0.8rem;
+  border-left: 2.5px solid var(--border-accent);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+  transform: rotate(-1.2deg);
+  pointer-events: none;
+  background: linear-gradient(95deg, rgb(143 29 36 / 0.1), transparent 88%);
+}
+
+[data-theme="paper"] .lyric-attrib {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: lowercase;
+}
+
+html:not([data-theme="paper"]) .doodle-layer,
+html:not([data-theme="paper"]) .lyric-scribble,
+[data-theme-fx="off"] .doodle-layer {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  [data-theme="paper"] body {
+    padding-left: 26px;
+  }
+  [data-theme="paper"] .doodle-layer {
+    opacity: 0.35;
+    background-size: 115px auto, 125px auto;
+  }
+  [data-theme="paper"] .lyric-scribble {
+    left: 28px;
+    max-width: 220px;
+    font-size: 0.78rem;
+  }
+}
