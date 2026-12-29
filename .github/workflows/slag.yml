@@ -10,10 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: geekhaus314/slagtech-agent-control
+          ref: c8b31bcdd4067eaeb0933360ea31a3e269234b8e
+          path: .slag-tool
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: corepack enable
       - run: npm ci || npm install
-      - run: npx --yes slagtech-agent-control@latest verify
-      - run: npx --yes slagtech-agent-control@latest gate
+      - run: node .slag-tool/bin/slag.js verify
+      - run: node .slag-tool/bin/slag.js gate
