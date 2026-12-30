@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://webrehabstl.com/sitemap-index.xml
+Sitemap: https://webrehabstl.com/sitemap.xml

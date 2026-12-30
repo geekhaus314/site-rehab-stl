@@ -4,14 +4,23 @@
   "strictness": "standard",
   "mode": "auto",
   "factsFile": "slag.facts.json",
-  "framework": "next",
+  "framework": "astro",
   "include": [
-    "**/*"
+    "src/**",
+    "admin-app/src/**",
+    "workers/src/**",
+    "README.md",
+    "package.json"
   ],
-  "ignore": [],
+  "ignore": [
+    "boilerplate/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.astro/**"
+  ],
   "commands": {
-    "build": "npm run build",
-    "typecheck": "npx --no-install tsc --noEmit",
+    "build": "npm run build:all",
+    "typecheck": "npm run typecheck",
     "lint": "npm run lint"
   },
   "capabilities": [],

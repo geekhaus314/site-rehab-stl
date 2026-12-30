@@ -3,15 +3,22 @@ node_modules/
 out/
 build/
 dist/
+.astro/
+.wrangler/
+.dev.vars
+.env
+.env*.local
+
+admin-app/node_modules/
+admin-app/dist/
+admin-app/.astro/
+workers/node_modules/
+workers/.wrangler/
 
 *.tsbuildinfo
 next-env.d.ts
-
-.env
-.env*.local
 
 .DS_Store
 *.log
 npm-debug.log*
 .slag/
-.

@@ -1,16 +1,54 @@
 @import "./themes.css";
+
+/* ==========================================================================
+   Semantic token bridge (modeled on pwnhaus Livewire system)
+   themes.css owns the look per [data-theme]. This file maps the short names
+   used by layouts/components onto those tokens so one attribute write
+   restyles the entire UI.
+   ========================================================================== */
+
+/* Fallbacks only apply before a theme is set. Putting these on :root would
+   override [data-theme] tokens because this file loads after themes.css. */
+html:not([data-theme]) {
+  --bg-canvas: #0b0c10;
+  --bg-surface: #14161d;
+  --bg-glass: rgb(20 22 29 / 0.8);
+  --bg-elevated: #1c1f29;
+  --border-subtle: #282d3b;
+  --border-strong: #40485e;
+  --border-accent: rgb(225 29 72 / 0.55);
+  --text-primary: #f3f4f6;
+  --text-secondary: #a1a8b8;
+  --text-muted: #697184;
+  --accent-primary: #e11d48;
+  --accent-hover: #f43f5e;
+  --accent-soft: rgb(225 29 72 / 0.14);
+  --accent-contrast: #ffffff;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Menlo, monospace;
+}
+
 :root {
-  --bg: #0a0c10;
-  --bg-elevated: #12151c;
-  --text: #e8eaef;
-  --text-muted: #9aa3b5;
-  --accent: #00d4aa;
-  --accent-dim: #00a884;
-  --border: #1e2430;
+  /* Short aliases consumed by BaseLayout, HybridAudit, index, buttons, etc. */
+  --bg: var(--bg-canvas);
+  --text: var(--text-primary);
+  --accent: var(--accent-primary);
+  --accent-dim: var(--accent-hover);
+  --border: var(--border-subtle);
   --danger: #ff6b6b;
   --warning: #ffc857;
-  --font: "Inter", system-ui, -apple-system, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --font: var(--font-body);
+  --mono: var(--font-mono);
+
+  /* pwnhaus-style structural tokens (overridden per theme in themes.css where needed) */
+  --radius: var(--radius-panel, 6px);
+  --radius-sm: var(--radius-control, 4px);
+  --border-w: var(--border-width, 1px);
+  --line: var(--border-subtle);
+  --card: var(--bg-elevated);
+  --ink: var(--text-primary);
+  --muted: var(--text-muted);
+  --page: var(--bg-canvas);
 }
 
 *,
@@ -21,10 +59,11 @@
 
 html {
   font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
+  background: var(--page);
+  color: var(--ink);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -52,17 +91,17 @@ a:hover {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
-  border-radius: 0.5rem;
-  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  border: var(--border-w) solid transparent;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s, color 0.15s;
 }
 
 .btn-primary {
   background: var(--accent);
-  color: #04120e;
+  color: var(--accent-contrast, #04120e);
 }
 
 .btn-primary:hover {
@@ -98,4 +137,3 @@ a:hover {
   border-radius: 50%;
   background: var(--accent);
 }
-

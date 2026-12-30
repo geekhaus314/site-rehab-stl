@@ -3,7 +3,7 @@ import cloudflare from '@astrojs/cloudflare';
 import svelte from '@astrojs/svelte';
 
 export default defineConfig({
-  output: 'static',
+  output: 'server',
   adapter: cloudflare(),
   integrations: [svelte()],
   site: 'https://admin.webrehabstl.com',

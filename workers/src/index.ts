@@ -1,171 +1,211 @@
-export interface Env {
-  AI: Ai;
-  DB?: D1Database;
-  ADMIN_TOKEN: string;
-  LEADS_KV?: KVNamespace;
+import { runDeepAudit } from "./audit";
+import { getLead, hitRateLimit, insertLead, listLeads, updateLeadStatus } from "./db";
+import { sendCheckupEmails } from "./email";
+import {
+  allowedOrigin,
+  clientIp,
+  corsHeaders,
+  json,
+  parseOrigins,
+  sha256Hex,
+  timingSafeEqual,
+} from "./http";
+import { generatePitch } from "./pitch";
+import { isLeadStatus, parseCheckupBody } from "./validate";
+import type { Env } from "./types";
+
+function publicOrigins(env: Env): string[] {
+  return parseOrigins(env.PUBLIC_ORIGINS);
 }
 
-type Lead = {
-  id: string;
-  website: string;
-  name?: string;
-  email: string;
-  notes?: string;
-  status: string;
-  createdAt: string;
-  clientFindings?: { label: string; level: string }[];
-};
-
-/** In-memory fallback until D1/KV is bound */
-const memoryLeads: Lead[] = [];
-
-const cors = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-};
-
-function json(data: unknown, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'content-type': 'application/json', ...cors },
-  });
+function adminOrigins(env: Env): string[] {
+  return parseOrigins(env.ADMIN_ORIGINS);
 }
 
-function unauthorized() {
-  return json({ error: 'Unauthorized' }, 401);
+function requireAdmin(request: Request, env: Env): boolean {
+  const secret = env.ADMIN_API_SECRET || "";
+  if (!secret) return false;
+  const header = request.headers.get("X-Admin-Secret") || "";
+  const bearer = request.headers.get("Authorization") || "";
+  const token = header || (bearer.startsWith("Bearer ") ? bearer.slice(7) : "");
+  return Boolean(token) && timingSafeEqual(token, secret);
 }
 
-function checkAdmin(req: Request, env: Env) {
-  const auth = req.headers.get('authorization') || '';
-  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  return token && token === env.ADMIN_TOKEN;
-}
-
-async function deeperAudit(website: string) {
-  const findings: { label: string; level: string }[] = [];
-  try {
-    const res = await fetch(website, {
-      redirect: 'follow',
-      headers: { 'user-agent': 'WebRehabSTL-Checkup/1.0' },
-    });
-    findings.push({
-      label: `HTTP ${res.status}`,
-      level: res.ok ? 'ok' : 'warn',
-    });
-    const html = await res.text();
-    if (!/<title[^>]*>[^<]+<\/title>/i.test(html)) {
-      findings.push({ label: 'Missing or empty title', level: 'bad' });
-    }
-    if (!/name=["']viewport["']/i.test(html)) {
-      findings.push({ label: 'Missing viewport meta', level: 'warn' });
-    }
-    if (!/application\/ld\+json/i.test(html)) {
-      findings.push({ label: 'No JSON-LD structured data detected', level: 'warn' });
-    }
-    if (!/tel:/i.test(html) && !/<form/i.test(html)) {
-      findings.push({ label: 'No obvious click-to-call or form', level: 'bad' });
-    }
-  } catch {
-    findings.push({ label: 'Could not fetch site from edge', level: 'warn' });
-  }
-  return findings;
+function dbReady(env: Env): boolean {
+  return Boolean(env.DB);
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    if (request.method === 'OPTIONS') {
-      return new Response(null, { headers: cors });
+    const url = new URL(request.url);
+    const publicOrigin = allowedOrigin(request, publicOrigins(env));
+    const adminOrigin = allowedOrigin(request, [...adminOrigins(env), ...publicOrigins(env)]);
+    const isAdminPath =
+      url.pathname === "/api/leads" ||
+      url.pathname.startsWith("/api/leads/") ||
+      url.pathname === "/api/pitch";
+    const origin = isAdminPath ? adminOrigin : publicOrigin;
+
+    if (request.method === "OPTIONS") {
+      if (!origin && request.headers.get("Origin")) {
+        return json({ error: "Origin not allowed" }, 403, null);
+      }
+      return new Response(null, { status: 204, headers: corsHeaders(origin) });
     }
 
-    const url = new URL(request.url);
+    if (request.headers.get("Origin") && !origin) {
+      return json({ error: "Origin not allowed" }, 403, null);
+    }
 
-    if (request.method === 'POST' && url.pathname === '/api/checkup') {
-      const body = await request.json().catch(() => null) as {
-        website?: string;
-        name?: string;
-        email?: string;
-        notes?: string;
-        clientFindings?: Lead['clientFindings'];
-      } | null;
+    if (url.pathname === "/api/health" && request.method === "GET") {
+      const ready = dbReady(env);
+      return json(
+        {
+          ok: ready,
+          service: "webrehabstl-api",
+          database: ready ? "bound" : "missing",
+          email: env.RESEND_API_KEY && env.FROM_EMAIL ? "configured" : "not_configured",
+        },
+        ready ? 200 : 503,
+        origin,
+      );
+    }
 
-      if (!body?.website || !body?.email) {
-        return json({ error: 'website and email required' }, 400);
+    if (url.pathname === "/api/checkup" && request.method === "POST") {
+      if (!dbReady(env)) {
+        return json({ error: "Lead storage is not configured. The checkup was not saved." }, 503, origin);
       }
 
-      const edgeFindings = await deeperAudit(body.website);
-      const lead: Lead = {
-        id: crypto.randomUUID(),
-        website: body.website,
-        name: body.name,
-        email: body.email,
-        notes: body.notes,
-        status: 'new',
-        createdAt: new Date().toISOString(),
-        clientFindings: [...(body.clientFindings || []), ...edgeFindings],
-      };
+      let body: unknown;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ error: "Invalid JSON body" }, 400, origin);
+      }
 
-      memoryLeads.unshift(lead);
-      // TODO: persist to D1 when bound
-      // await env.DB?.prepare('INSERT INTO leads ...').bind(...).run();
+      const parsed = parseCheckupBody(body);
+      if (!parsed.ok) return json({ error: parsed.error }, 400, origin);
 
-      return json({
-        ok: true,
-        id: lead.id,
-        findings: lead.clientFindings,
-        message: 'Checkup stored. Report email wiring comes next (Resend).',
-      });
-    }
+      if (parsed.value.company) {
+        return new Response(null, { status: 204, headers: corsHeaders(origin) });
+      }
 
-    if (request.method === 'GET' && url.pathname === '/api/leads') {
-      if (!checkAdmin(request, env)) return unauthorized();
-      return json({ leads: memoryLeads });
-    }
+      const max = Number(env.RATE_LIMIT_MAX || "5");
+      const windowSec = Number(env.RATE_LIMIT_WINDOW_SEC || "3600");
+      const ipHash = await sha256Hex(clientIp(request));
+      const limit = await hitRateLimit(env.DB, `checkup:${ipHash}`, max, windowSec);
+      if (!limit.allowed) {
+        return json({ error: "Too many checkup requests. Try again later." }, 429, origin);
+      }
 
-    if (request.method === 'POST' && url.pathname === '/api/pitch') {
-      if (!checkAdmin(request, env)) return unauthorized();
-      const body = await request.json().catch(() => null) as {
-        website?: string;
-        findings?: { label: string; level: string }[];
-      } | null;
-
-      const website = body?.website || 'the site';
-      const bullets = (body?.findings || [])
-        .slice(0, 8)
-        .map((f) => `- ${f.label}`)
-        .join('\n');
-
-      let pitch = `Hi —\n\nI took a quick look at ${website}. A few things stood out:\n${bullets || '- (basic pass only)'}\n\nIf useful, I can send a plain-English report and a fixed-scope option to fix what is costing you calls. No retainer required.\n\n— Jake\nWeb Rehab STL\n(636) 448-3574`;
+      const audit = await runDeepAudit(parsed.value.website);
+      const id = crypto.randomUUID();
 
       try {
-        if (env.AI) {
-          const result = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
-            messages: [
-              {
-                role: 'system',
-                content:
-                  'You write short, plain, non-hype sales follow-up emails for a St. Louis website repair studio called Web Rehab STL. No jargon. No fake metrics. Under 160 words.',
-              },
-              {
-                role: 'user',
-                content: `Write a follow-up email about ${website}. Findings:\n${bullets || 'general checkup'}`,
-              },
-            ],
-          });
-          const text = (result as { response?: string }).response;
-          if (text) pitch = text.trim();
-        }
-      } catch {
-        // keep template pitch
+        await insertLead(env.DB, {
+          id,
+          name: parsed.value.name,
+          email: parsed.value.email,
+          website: parsed.value.website,
+          notes: parsed.value.notes,
+          clientFindings: parsed.value.clientFindings || [],
+          deepFindings: audit.findings,
+          score: audit.score,
+          ipHash,
+        });
+      } catch (error) {
+        console.error("D1 insert failed", error);
+        return json({ error: "The checkup could not be saved. Please try again or call (636) 448-3574." }, 500, origin);
       }
 
-      return json({ pitch });
+      const findings = [...(parsed.value.clientFindings || []), ...audit.findings];
+      const emails = await sendCheckupEmails(env, {
+        id,
+        name: parsed.value.name,
+        email: parsed.value.email,
+        website: parsed.value.website,
+        notes: parsed.value.notes,
+        findings: audit.findings,
+        score: audit.score,
+      });
+
+      const emailSent = emails.visitor.sent;
+      const message = emailSent
+        ? "Checkup saved. A copy of the report is on its way to your email."
+        : "Checkup saved. The report is below. Email delivery is not configured, so keep this page or call (636) 448-3574.";
+
+      return json(
+        {
+          ok: true,
+          id,
+          score: audit.score,
+          findings,
+          emailSent,
+          message,
+        },
+        200,
+        origin,
+      );
     }
 
-    if (url.pathname === '/api/health') {
-      return json({ ok: true, service: 'webrehabstl-api' });
+    if (isAdminPath) {
+      if (!env.ADMIN_API_SECRET) {
+        return json({ error: "Admin authentication is not configured." }, 503, origin);
+      }
+      if (!requireAdmin(request, env)) {
+        return json({ error: "Unauthorized" }, 401, origin);
+      }
+      if (!dbReady(env)) {
+        return json({ error: "Database not configured" }, 503, origin);
+      }
     }
 
-    return json({ error: 'Not found' }, 404);
+    if (url.pathname === "/api/leads" && request.method === "GET") {
+      const leads = await listLeads(env.DB);
+      return json({ leads }, 200, origin);
+    }
+
+    const leadMatch = url.pathname.match(/^\/api\/leads\/([^/]+)$/);
+    if (leadMatch && request.method === "GET") {
+      const lead = await getLead(env.DB, leadMatch[1]);
+      if (!lead) return json({ error: "Lead not found" }, 404, origin);
+      return json({ lead }, 200, origin);
+    }
+
+    if (leadMatch && request.method === "PATCH") {
+      let body: unknown;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ error: "Invalid JSON body" }, 400, origin);
+      }
+      const status = body && typeof body === "object" ? (body as { status?: unknown }).status : undefined;
+      if (!isLeadStatus(status)) {
+        return json({ error: "status must be new, contacted, or closed" }, 400, origin);
+      }
+      const updated = await updateLeadStatus(env.DB, leadMatch[1], status);
+      if (!updated) return json({ error: "Lead not found" }, 404, origin);
+      const lead = await getLead(env.DB, leadMatch[1]);
+      return json({ lead }, 200, origin);
+    }
+
+    if (url.pathname === "/api/pitch" && request.method === "POST") {
+      let body: unknown;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ error: "Invalid JSON body" }, 400, origin);
+      }
+      const leadId = body && typeof body === "object" ? (body as { leadId?: unknown }).leadId : undefined;
+      if (typeof leadId !== "string" || !leadId) {
+        return json({ error: "leadId is required" }, 400, origin);
+      }
+      const lead = await getLead(env.DB, leadId);
+      if (!lead) return json({ error: "Lead not found" }, 404, origin);
+      const result = await generatePitch(env, lead);
+      return json(result, 200, origin);
+    }
+
+    return json({ error: "Not found" }, 404, origin);
   },
 };
