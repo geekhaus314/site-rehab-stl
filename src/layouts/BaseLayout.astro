@@ -85,9 +85,9 @@ const structuredData = {
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/">
-          <span class="brand-mark">WR</span>
-          <span class="brand-text">Web Rehab STL</span>
+        <a class="brand" href="/" aria-label="Web Rehab STL home">
+          <img class="brand-logo brand-logo-dark" src="/brand/web-rehab-stl-dark.svg" alt="Web Rehab STL" width="228" height="44" />
+          <img class="brand-logo brand-logo-light" src="/brand/web-rehab-stl.svg" alt="" width="228" height="44" />
         </a>
         <nav class="nav">
           <a href="/services">Services</a>
@@ -106,7 +106,8 @@ const structuredData = {
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <div>
-          <strong>Web Rehab STL</strong>
+          <img class="brand-logo brand-logo-dark" src="/brand/web-rehab-stl-dark.svg" alt="Web Rehab STL" width="228" height="44" />
+          <img class="brand-logo brand-logo-light" src="/brand/web-rehab-stl.svg" alt="" width="228" height="44" />
           <p>Website audits, repairs, rebuilds, and local-search setup for St. Louis small businesses.</p>
         </div>
         <div>
@@ -144,22 +145,30 @@ const structuredData = {
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
     color: var(--text);
-    font-weight: 700;
     text-decoration: none;
   }
 
-  .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: var(--radius-sm);
-    background: var(--accent);
-    color: var(--accent-contrast, #04120e);
-    font-size: 0.75rem;
-    font-weight: 800;
+  .brand-logo {
+    display: block;
+    width: min(228px, 58vw);
+    height: auto;
+  }
+
+  .brand-logo-light {
+    display: none;
+  }
+
+  :global([data-theme="paper"]) .brand-logo-dark {
+    display: none;
+  }
+
+  :global([data-theme="paper"]) .brand-logo-light {
+    display: block;
+  }
+
+  .site-footer .brand-logo {
+    margin-bottom: 0.7rem;
   }
 
   .nav {

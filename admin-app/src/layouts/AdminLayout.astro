@@ -15,7 +15,7 @@ const { title = 'Admin — Web Rehab STL' } = Astro.props;
   <body>
     <header class="top">
       <div class="wrap bar">
-        <strong>Web Rehab STL · Admin</strong>
+        <img src="/brand/web-rehab-stl-dark.svg" alt="Web Rehab STL" width="200" height="39" />
         <span class="host">admin.webrehabstl.com</span>
       </div>
     </header>
@@ -39,6 +39,7 @@ const { title = 'Admin — Web Rehab STL' } = Astro.props;
     font-size: 0.9rem;
   }
   .host { color: var(--muted); font-size: 0.8rem; }
+  img { display: block; width: 200px; height: auto; }
   main { padding-bottom: 3rem; }
 </style>
 <style is:global>
