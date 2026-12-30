@@ -124,6 +124,7 @@
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.ok || !data?.id) {
+        findings = [];
         throw new Error(data?.error || "The checkup could not be saved.");
       }
       findings = Array.isArray(data.findings) ? data.findings : findings;

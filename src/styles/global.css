@@ -7,8 +7,9 @@
    restyles the entire UI.
    ========================================================================== */
 
-:root {
-  /* Fallback = nocturne so first paint is never unthemed */
+/* Fallbacks only apply before a theme is set. Putting these on :root would
+   override [data-theme] tokens because this file loads after themes.css. */
+html:not([data-theme]) {
   --bg-canvas: #0b0c10;
   --bg-surface: #14161d;
   --bg-glass: rgb(20 22 29 / 0.8);
@@ -25,7 +26,9 @@
   --accent-contrast: #ffffff;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Menlo, monospace;
+}
 
+:root {
   /* Short aliases consumed by BaseLayout, HybridAudit, index, buttons, etc. */
   --bg: var(--bg-canvas);
   --text: var(--text-primary);
