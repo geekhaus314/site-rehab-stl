@@ -45,47 +45,24 @@ The public form posts to `PUBLIC_API_URL`. The admin dashboard talks to same-ori
 
 ## Owner setup (required before production use)
 
-Do not deploy from this repository change. When you are ready:
+This environment cannot reach your Cloudflare account until `CLOUDFLARE_API_TOKEN` is available. Create a token with D1 edit, Workers Scripts edit, Pages edit, and Access edit.
 
-1. Create the D1 database:
-   ```bash
-   cd workers
-   npx wrangler d1 create webrehabstl-leads
-   ```
-   Put the returned `database_id` into `workers/wrangler.toml`.
+```bash
+export CLOUDFLARE_API_TOKEN=...
+npm install
+npm run cf:setup
+```
 
-2. Apply the schema:
-   ```bash
-   npx wrangler d1 migrations apply webrehabstl-leads --remote
-   ```
+That creates D1 `webrehabstl-leads`, writes the real `database_id` into `workers/wrangler.toml`, applies migrations, and sets `ADMIN_API_SECRET`. It does **not** deploy unless you add `--deploy`.
 
-3. Set Worker secrets:
-   ```bash
-   npx wrangler secret put ADMIN_API_SECRET
-   npx wrangler secret put RESEND_API_KEY   # optional; checkup still saves without it
-   ```
-   `ADMIN_API_SECRET` must match the admin Pages secret of the same name.
+Then finish the dashboard pieces the API cannot do alone:
 
-4. Deploy the Worker:
-   ```bash
-   npx wrangler deploy
-   ```
-   Set the public site `PUBLIC_API_URL` to that Worker URL.
+1. Protect `admin.webrehabstl.com` with Cloudflare Access and allow only your email.
+2. Set admin Pages vars `WORKER_API_URL` and `ADMIN_API_SECRET` to the same values the Worker uses.
+3. Set the public Pages **build** variable `PUBLIC_API_URL` to the Worker URL. Astro inlines that value at build time.
+4. Optional: verify `webrehabstl.com` in Resend and set `RESEND_API_KEY`. Without it, checkups still save and the form shows the report on the page.
 
-5. Protect `admin.webrehabstl.com` with Cloudflare Access:
-   - Create an Access application for the admin hostname.
-   - Allow only your identity (email / one-time PIN or your IdP).
-   - The admin app rejects requests that lack a `Cf-Access-Jwt-Assertion` header.
-
-6. Set admin Pages environment variables:
-   - `WORKER_API_URL` — Worker origin, no trailing slash
-   - `ADMIN_API_SECRET` — same value as the Worker secret
-   - Do **not** set `ADMIN_DEV_OPEN` in production
-
-7. Optional transactional email:
-   - Verify `webrehabstl.com` in Resend
-   - Keep `FROM_EMAIL` on a verified domain
-   - If Resend is missing, the lead is still saved and the public form shows the report on the page instead of claiming an email was sent
+Do not set `ADMIN_DEV_OPEN` in production.
 
 ## Checks
 

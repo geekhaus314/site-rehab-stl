@@ -12,6 +12,7 @@
     "lint": "astro check",
     "test": "npm test --prefix workers",
     "build:all": "npm run build && npm run build --prefix admin-app && npm run typecheck --prefix workers",
+    "cf:setup": "node scripts/cloudflare-setup.mjs",
     "deploy": "npm run build && npx wrangler pages deploy dist --project-name webrehabstl --branch main"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "@types/three": "^0.170.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "wrangler": "^4.59.2"
   }
 }
