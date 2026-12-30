@@ -155,6 +155,20 @@ describe("worker API", () => {
     expect(body.leads[0].email).toBe("pat@example.com");
   });
 
+  it("allows the .info public origin", async () => {
+    const env = makeEnv({ DB: undefined });
+    const response = await worker.fetch(
+      jsonRequest("/api/checkup", {
+        method: "POST",
+        headers: { "content-type": "application/json", origin: "https://webrehabstl.info" },
+        body: JSON.stringify({ website: "https://example.com", email: "pat@example.com" }),
+      }),
+      env as never,
+    );
+    expect(response.status).toBe(503);
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBe("https://webrehabstl.info");
+  });
+
   it("rejects disallowed CORS origins", async () => {
     const env = makeEnv();
     const response = await worker.fetch(

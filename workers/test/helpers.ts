@@ -74,7 +74,7 @@ export function makeEnv(overrides: Record<string, unknown> = {}) {
   return {
     DB: new MemoryD1() as unknown as D1Database,
     ADMIN_API_SECRET: "test-admin-secret",
-    PUBLIC_ORIGINS: "https://webrehabstl.com,http://localhost:4321",
+    PUBLIC_ORIGINS: "https://webrehabstl.com,https://webrehabstl.info,http://localhost:4321",
     ADMIN_ORIGINS: "https://admin.webrehabstl.com,http://localhost:4322",
     NOTIFY_EMAIL: "hello@webrehabstl.com",
     FROM_EMAIL: "Web Rehab STL <hello@webrehabstl.com>",

@@ -1,14 +1,16 @@
 # Web Rehab STL
 
-Public site, admin dashboard, and Cloudflare Worker API for [webrehabstl.com](https://webrehabstl.com).
+Public site, admin dashboard, and Cloudflare Worker API for [webrehabstl.com](https://webrehabstl.com) and [webrehabstl.info](https://webrehabstl.info).
 
 ## Apps
 
 | App | URL | Path |
 |-----|-----|------|
-| Public site | webrehabstl.com | `/` |
+| Public site | webrehabstl.com and webrehabstl.info | `/` |
 | Admin dashboard | admin.webrehabstl.com | `/admin-app` |
 | API | `*.workers.dev` or api.webrehabstl.com | `/workers` |
+
+Canonical URLs, sitemap, and structured data stay on `https://webrehabstl.com`. Attach both apex domains and both `www` hosts to the same public Pages project.
 
 `boilerplate/` is a separate white-label Next.js client template. It is not part of the public site.
 
@@ -57,10 +59,11 @@ That creates D1 `webrehabstl-leads`, writes the real `database_id` into `workers
 
 Then finish the dashboard pieces the API cannot do alone:
 
-1. Protect `admin.webrehabstl.com` with Cloudflare Access and allow only your email.
-2. Set admin Pages vars `WORKER_API_URL` and `ADMIN_API_SECRET` to the same values the Worker uses.
-3. Set the public Pages **build** variable `PUBLIC_API_URL` to the Worker URL. Astro inlines that value at build time.
-4. Optional: verify `webrehabstl.com` in Resend and set `RESEND_API_KEY`. Without it, checkups still save and the form shows the report on the page.
+1. Add custom domains `webrehabstl.com`, `www.webrehabstl.com`, `webrehabstl.info`, and `www.webrehabstl.info` to the public Pages project.
+2. Protect `admin.webrehabstl.com` with Cloudflare Access and allow only your email.
+3. Set admin Pages vars `WORKER_API_URL` and `ADMIN_API_SECRET` to the same values the Worker uses.
+4. Set the public Pages **build** variable `PUBLIC_API_URL` to the Worker URL. Astro inlines that value at build time.
+5. Optional: verify `webrehabstl.com` in Resend and set `RESEND_API_KEY`. Without it, checkups still save and the form shows the report on the page.
 
 Do not set `ADMIN_DEV_OPEN` in production.
 

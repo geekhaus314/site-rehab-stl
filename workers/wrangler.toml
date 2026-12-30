@@ -12,7 +12,7 @@ migrations_dir = "migrations"
 binding = "AI"
 
 [vars]
-PUBLIC_ORIGINS = "https://webrehabstl.com,https://www.webrehabstl.com,http://localhost:4321,http://127.0.0.1:4321,http://localhost:4322,http://127.0.0.1:4322"
+PUBLIC_ORIGINS = "https://webrehabstl.com,https://www.webrehabstl.com,https://webrehabstl.info,https://www.webrehabstl.info,http://localhost:4321,http://127.0.0.1:4321,http://localhost:4322,http://127.0.0.1:4322"
 ADMIN_ORIGINS = "https://admin.webrehabstl.com,http://localhost:4322,http://127.0.0.1:4322"
 NOTIFY_EMAIL = "hello@webrehabstl.com"
 FROM_EMAIL = "Web Rehab STL <hello@webrehabstl.com>"

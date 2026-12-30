@@ -150,9 +150,10 @@ if (deploy) {
 
 console.log(`
 Next dashboard steps:
-1. Set admin Pages secrets/vars:
+1. Attach webrehabstl.com, www.webrehabstl.com, webrehabstl.info, and www.webrehabstl.info to the public Pages project.
+2. Set admin Pages secrets/vars:
    WORKER_API_URL=https://webrehabstl-api.<your-subdomain>.workers.dev
    ADMIN_API_SECRET=${adminSecret}
-2. Protect admin.webrehabstl.com with Cloudflare Access and allow only your email.
-3. Set the public site PUBLIC_API_URL to the deployed Worker URL.
+3. Protect admin.webrehabstl.com with Cloudflare Access and allow only your email.
+4. Set the public site PUBLIC_API_URL to the deployed Worker URL.
 `);
