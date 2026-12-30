@@ -4,7 +4,7 @@ compatibility_date = "2025-12-01"
 
 [[kv_namespaces]]
 binding = "SESSION"
-id = "00000000000000000000000000000000"
+id = "c0225aa3977545f5b1468aeca343aa97"
 
 [vars]
 WORKER_API_URL = "https://webrehabstl-api.geekhaus314.workers.dev"
