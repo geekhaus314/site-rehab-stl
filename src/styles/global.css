@@ -28,9 +28,7 @@
 
   /* Short aliases consumed by BaseLayout, HybridAudit, index, buttons, etc. */
   --bg: var(--bg-canvas);
-  --bg-elevated: var(--bg-elevated);
   --text: var(--text-primary);
-  --text-muted: var(--text-muted);
   --accent: var(--accent-primary);
   --accent-dim: var(--accent-hover);
   --border: var(--border-subtle);

@@ -1,12 +1,15 @@
 export const studio = {
   name: "Web Rehab STL",
-  founder: "Jake",
+  founder: "Jake Viefhaus",
+  founderShort: "Jake",
   city: "Florissant",
-  email: "geekhaus314@proton.me",
+  email: "hello@webrehabstl.com",
+  phone: "(636) 448-3574",
+  phoneHref: "tel:+16364483574",
   site: "https://webrehabstl.com",
   price: 1200,
   description:
-    "Software development and custom web systems for owner-run St. Louis businesses. One direct contact, clear scope and project pricing, and a process built around your schedule — so the site and the systems behind it actually work for you.",
+    "Website checkup, repair, and custom web systems for owner-run St. Louis businesses. Plain reports, fixed quotes, and one direct contact.",
   areas: [
     {
       name: "St. Louis County",
@@ -47,37 +50,32 @@ export const studio = {
     {
       label: "Found",
       title: "Found when they search for you",
-      body:
-        "Someone types your trade into a phone three miles from your house. The pages, titles, structured data and listings that decide whether you come up are built and maintained properly, so you are one of the names they see.",
+      body: "Someone types your trade into a phone three miles from your house. The pages, titles, structured data and listings that decide whether you come up are built and maintained properly, so you are one of the names they see.",
       outcome: "You show up instead of watching the work go elsewhere.",
     },
     {
       label: "Chosen",
       title: "Chosen before they call the other three",
-      body:
-        "Most people get a few quotes. They look at all of them and pick the one that looks like it knows what it is doing. That is a product and design problem, and it is the part I am best at.",
+      body: "Most people get a few quotes. They look at all of them and pick the one that looks like it knows what it is doing. That is a product and design problem, and it is the part I am best at.",
       outcome: "They choose you on the site, not on price alone.",
     },
     {
       label: "Booked",
       title: "Booked while your hands are full",
-      body:
-        "Enquiries that land in your phone the second they are sent, appointments in a calendar, cards taken, notifications that actually fire. The systems work the hours you do not.",
+      body: "Enquiries that land in your phone the second they are sent, appointments in a calendar, cards taken, notifications that actually fire. The systems work the hours you do not.",
       outcome: "Work comes in without you chasing it.",
     },
     {
       label: "Yours",
       title: "Yours, with room to grow into it",
-      body:
-        "Your domain, content, code and accounts stay in your name. Start with what you need now and add more when the business is ready — without being locked into a platform or an agency account.",
+      body: "Your domain, content, code and accounts stay in your name. Start with what you need now and add more when the business is ready — without being locked into a platform or an agency account.",
       outcome: "Keep control of the site, the systems, and the next steps.",
     },
   ],
   projects: [
     {
       title: "Hair and extensions clinic — live on its own domain",
-      body:
-        "A full clinic site with service pages, a shop section and admin tooling on myhairloss.com (www and admin subdomains live). Built it, and I still look after it — because a site that needs an outsider to babysit it is not really fixed.",
+      body: "A full clinic site with service pages, a shop section and admin tooling on myhairloss.com (www and admin subdomains live). Built it, and I still look after it — because a site that needs an outsider to babysit it is not really fixed.",
       url: "https://myhairloss.com",
       link: "myhairloss.com",
       shots: [
@@ -89,16 +87,14 @@ export const studio = {
     },
     {
       title: "Wildlife photographer — rebuilt so the work comes first",
-      body:
-        "My mother photographs wildlife. This is her site — rebuilt for speed and rearranged so the photographs land before the words. Editorial type, dark gallery, full-screen lightbox. Performance and presentation treated as product decisions.",
+      body: "My mother photographs wildlife. This is her site — rebuilt for speed and rearranged so the photographs land before the words. Editorial type, dark gallery, full-screen lightbox. Performance and presentation treated as product decisions.",
       url: "https://angie-viefhaus.pages.dev",
       link: "angie-viefhaus.pages.dev",
       shots: [{ name: "angie-pages", alt: "Angie Viefhaus photography portfolio" }],
     },
     {
       title: "Wholesale distributor — store, accounts and checkout",
-      body:
-        "A real store rather than a brochure: product catalogue, brand browse, customer accounts, card payments and email notifications for a distributor in Florissant. The parts that usually break are accounts, money and notifications — this one handles all three.",
+      body: "A real store rather than a brochure: product catalogue, brand browse, customer accounts, card payments and email notifications for a distributor in Florissant. The parts that usually break are accounts, money and notifications — this one handles all three.",
       url: "https://kananenterprises.vercel.app/united",
       link: "kananenterprises.vercel.app/united",
       shots: [
@@ -133,7 +129,6 @@ export const designConcepts = [
 export const estimatorQuestions = [
   {
     id: "have",
-    line: null,
     ask: "Do you have a website?",
     options: [
       { label: "Yes, and it is mine", weight: {} },
@@ -144,7 +139,6 @@ export const estimatorQuestions = [
   },
   {
     id: "working",
-    line: "rehab",
     ask: "When someone looks you up, can they do anything from the site?",
     help: "Call, book, or send you a message. Any of those count.",
     options: [
@@ -156,7 +150,6 @@ export const estimatorQuestions = [
   },
   {
     id: "found",
-    line: "visibility",
     ask: "When people search for your trade near you, do you come up?",
     options: [
       { label: "No, or I have honestly no idea", weight: { visibility: 3 } },
@@ -167,7 +160,6 @@ export const estimatorQuestions = [
   },
   {
     id: "taking-work",
-    line: "systems",
     ask: "Do you want the site to be taking work for you?",
     help: "Bookings, quotes, or card payments — while you are busy, not after.",
     options: [

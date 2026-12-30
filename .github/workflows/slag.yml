@@ -1,7 +1,6 @@
 name: slag
 
-# Paused — was failing every push while the repo migrates (Next → Astro).
-# Run manually from the Actions tab when you want slag again.
+# Optional manual Slag run. Push/PR CI lives in ci.yml.
 on:
   workflow_dispatch:
 
@@ -12,8 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: corepack enable
-      - run: npm ci || npm install
+          node-version: 22
+      - run: npm ci
       - run: npx --yes slagtech-agent-control@latest verify
       - run: npx --yes slagtech-agent-control@latest gate

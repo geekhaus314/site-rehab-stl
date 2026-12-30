@@ -1,136 +1,140 @@
 <script lang="ts">
-  let url = $state('');
-  let name = $state('');
-  let email = $state('');
-  let notes = $state('');
-  let status = $state<'idle' | 'checking' | 'ready' | 'submitting' | 'done' | 'error'>('idle');
-  let findings = $state<{ label: string; level: 'ok' | 'warn' | 'bad' }[]>([]);
-  let message = $state('');
+  let url = $state("");
+  let name = $state("");
+  let email = $state("");
+  let notes = $state("");
+  let company = $state("");
+  let status = $state<"idle" | "checking" | "ready" | "submitting" | "done" | "error">("idle");
+  let findings = $state<{ label: string; level: "ok" | "info" | "warn" | "bad" }[]>([]);
+  let message = $state("");
   let debounce: ReturnType<typeof setTimeout> | null = null;
 
-  const API = import.meta.env.PUBLIC_API_URL || 'https://webrehabstl-api.geekhaus314.workers.dev';
+  const API = import.meta.env.PUBLIC_API_URL || "https://webrehabstl-api.geekhaus314.workers.dev";
 
   function normalize(input: string) {
-    let u = input.trim();
-    if (!u) return '';
-    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    let value = input.trim();
+    if (!value) return "";
+    if (!/^https?:\/\//i.test(value)) value = "https://" + value;
     try {
-      return new URL(u).href;
+      return new URL(value).href;
     } catch {
-      return '';
+      return "";
     }
   }
 
   async function runLightAudit(target: string) {
-    status = 'checking';
+    status = "checking";
     findings = [];
     const results: typeof findings = [];
 
     results.push({
-      label: target.startsWith('https://') ? 'Uses HTTPS' : 'Not on HTTPS',
-      level: target.startsWith('https://') ? 'ok' : 'bad',
+      label: target.startsWith("https://") ? "Uses HTTPS" : "Not on HTTPS",
+      level: target.startsWith("https://") ? "ok" : "bad",
     });
 
     try {
       const controller = new AbortController();
-      const t = setTimeout(() => controller.abort(), 4500);
+      const timer = setTimeout(() => controller.abort(), 4500);
       const res = await fetch(target, {
-        method: 'GET',
-        mode: 'cors',
+        method: "GET",
+        mode: "cors",
         signal: controller.signal,
-        redirect: 'follow',
+        redirect: "follow",
       }).catch(() => null);
-      clearTimeout(t);
+      clearTimeout(timer);
 
       if (res) {
         results.push({
           label: res.ok ? `Responds (${res.status})` : `Responded with ${res.status}`,
-          level: res.ok ? 'ok' : 'warn',
+          level: res.ok ? "ok" : "warn",
         });
-        const ct = res.headers.get('content-type') || '';
-        if (ct.includes('text/html')) {
+        const ct = res.headers.get("content-type") || "";
+        if (ct.includes("text/html")) {
           const html = await res.text();
           const titleMatch = html.match(/<title[^>]*>([^<]*)<\/title>/i);
-          const title = titleMatch?.[1]?.trim() || '';
+          const title = titleMatch?.[1]?.trim() || "";
           results.push({
             label: title
-              ? `Title present (${title.slice(0, 48)}${title.length > 48 ? '…' : ''})`
-              : 'No <title> found',
-            level: title ? 'ok' : 'bad',
+              ? `Title present (${title.slice(0, 48)}${title.length > 48 ? "…" : ""})`
+              : "No <title> found",
+            level: title ? "ok" : "bad",
           });
           const hasViewport = /name=["']viewport["']/i.test(html);
           results.push({
-            label: hasViewport ? 'Mobile viewport meta present' : 'Missing viewport meta',
-            level: hasViewport ? 'ok' : 'warn',
+            label: hasViewport ? "Mobile viewport meta present" : "Missing viewport meta",
+            level: hasViewport ? "ok" : "warn",
           });
           const hasH1 = /<h1[\s>]/i.test(html);
           results.push({
-            label: hasH1 ? 'Has an H1' : 'No H1 detected',
-            level: hasH1 ? 'ok' : 'warn',
+            label: hasH1 ? "Has an H1" : "No H1 detected",
+            level: hasH1 ? "ok" : "warn",
           });
         }
       } else {
         results.push({
-          label: 'Could not fetch page (CORS or offline) — full report still free on submit',
-          level: 'warn',
+          label: "Could not fetch the page from this browser — submit for the full checkup",
+          level: "warn",
         });
       }
     } catch {
       results.push({
-        label: 'Live fetch blocked — submit for the full free edge report',
-        level: 'warn',
+        label: "Live fetch blocked — submit for the full checkup",
+        level: "warn",
       });
     }
 
     findings = results;
-    status = 'ready';
+    status = "ready";
   }
 
-  function onUrlInput(e: Event) {
-    const value = (e.target as HTMLInputElement).value;
+  function onUrlInput(event: Event) {
+    const value = (event.target as HTMLInputElement).value;
     url = value;
-    if (status === 'done') status = 'idle';
+    if (status === "done") status = "idle";
     findings = [];
+    message = "";
     if (debounce) clearTimeout(debounce);
     const normalized = normalize(value);
     if (!normalized) return;
     debounce = setTimeout(() => runLightAudit(normalized), 550);
   }
 
-  async function onSubmit(e: Event) {
-    e.preventDefault();
+  async function onSubmit(event: Event) {
+    event.preventDefault();
     const normalized = normalize(url);
     if (!normalized || !email.trim()) {
-      status = 'error';
-      message = 'Website and email are required.';
+      status = "error";
+      message = "Website and email are required.";
       return;
     }
-    status = 'submitting';
-    message = '';
+    status = "submitting";
+    message = "";
     try {
       const res = await fetch(`${API}/api/checkup`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        method: "POST",
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({
           website: normalized,
           name: name.trim() || undefined,
           email: email.trim(),
           notes: notes.trim() || undefined,
+          company: company.trim() || undefined,
           clientFindings: findings,
         }),
       });
-      if (!res.ok) throw new Error(await res.text());
-      status = 'done';
-      message = 'Checkup requested. You will get the plain-English report by email.';
-    } catch {
-      // Fallback while Worker is not yet deployed
-      const subject = encodeURIComponent(`Free checkup — ${normalized}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nWebsite: ${normalized}\nNotes: ${notes}\n\nClient findings: ${JSON.stringify(findings)}`
-      );
-      window.location.href = `mailto:hello@webrehabstl.com?subject=${subject}&body=${body}`;
-      status = 'done';
-      message = 'Opened an email draft (API offline). Send it to complete the free checkup.';
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok || !data?.id) {
+        throw new Error(data?.error || "The checkup could not be saved.");
+      }
+      findings = Array.isArray(data.findings) ? data.findings : findings;
+      status = "done";
+      message = data.message || "Checkup saved.";
+    } catch (error) {
+      status = "error";
+      message =
+        error instanceof Error
+          ? error.message
+          : "The checkup could not be saved. Call (636) 448-3574 or email hello@webrehabstl.com.";
     }
   }
 </script>
@@ -142,6 +146,10 @@
     <p class="note">Type the URL for instant light checks. Submit for the full free report.</p>
 
     <form onsubmit={onSubmit}>
+      <label class="field hp" aria-hidden="true">
+        <span>Company</span>
+        <input type="text" name="company" tabindex="-1" autocomplete="off" bind:value={company} />
+      </label>
       <label class="field">
         <span>Website address *</span>
         <input type="text" name="website" placeholder="yourbusiness.com" autocomplete="url" value={url} oninput={onUrlInput} required />
@@ -159,26 +167,26 @@
         <textarea name="notes" rows="3" bind:value={notes} placeholder="Optional"></textarea>
       </label>
 
-      {#if status === 'checking'}
+      {#if status === "checking"}
         <p class="status checking">Checking…</p>
       {/if}
 
       {#if findings.length}
         <ul class="findings">
-          {#each findings as f}
-            <li class={f.level}>{f.label}</li>
+          {#each findings as finding}
+            <li class={finding.level}>{finding.label}</li>
           {/each}
         </ul>
       {/if}
 
       {#if message}
-        <p class="status" class:done={status === 'done'}>{message}</p>
+        <p class={`status${status === "done" ? " done" : ""}${status === "error" ? " error" : ""}`} role="status">{message}</p>
       {/if}
 
-      <button class="btn btn-primary" type="submit" disabled={status === 'submitting'}>
-        {status === 'submitting' ? 'Sending…' : 'Get the full free report'}
+      <button class="btn btn-primary" type="submit" disabled={status === "submitting"}>
+        {status === "submitting" ? "Saving…" : "Get the full free report"}
       </button>
-      <p class="fine">No cost. No drip. Report is yours either way.</p>
+      <p class="fine">No cost. No drip. The report is yours either way. If this form cannot save, call (636) 448-3574.</p>
     </form>
   </div>
 </section>
@@ -209,6 +217,13 @@
     font-size: 0.85rem;
     color: var(--text-muted);
   }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
   input, textarea {
     width: 100%;
     padding: 0.7rem 0.8rem;
@@ -225,6 +240,7 @@
   .status { font-size: 0.85rem; margin: 0 0 0.6rem; }
   .checking { color: var(--text-muted); }
   .done { color: var(--accent); }
+  .error { color: var(--danger); }
   .findings {
     list-style: none;
     padding: 0;
@@ -239,7 +255,7 @@
     background: color-mix(in srgb, var(--bg) 80%, transparent);
     border-left: 3px solid var(--border);
   }
-  .findings li.ok { border-left-color: var(--accent); }
+  .findings li.ok, .findings li.info { border-left-color: var(--accent); }
   .findings li.warn { border-left-color: var(--warning); }
   .findings li.bad { border-left-color: var(--danger); }
   .fine { margin: 0.65rem 0 0; font-size: 0.78rem; color: var(--text-muted); }

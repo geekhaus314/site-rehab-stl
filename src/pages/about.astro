@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { studio } from '../lib/studio-data';
+---
+
+<BaseLayout
+  title="About — Web Rehab STL"
+  description="Jake Viefhaus is an independent software developer in Florissant, Missouri. Direct contact for St. Louis website repair and rebuilds."
+>
+  <section class="page wrap about">
+    <figure>
+      <img src="/about/jake-viefhaus.webp" alt="Jake Viefhaus in his St. Louis beanie, looking to the side." width="576" height="720" />
+      <figcaption>
+        <strong>{studio.founder}</strong>
+        <span>Independent software developer · Florissant, Missouri</span>
+      </figcaption>
+    </figure>
+    <div>
+      <p class="chip">About Jake</p>
+      <h1>A local developer who respects how busy you are.</h1>
+      <p class="lede">
+        I’m Jake, an independent software developer based in Florissant.
+        I work directly with small-business owners who need their site and the systems behind it to work — without having spare hours to manage the process.
+      </p>
+      <p>
+        We agree on what matters first. I handle the design and development, keep the technical details in plain English, and bring you in when there’s a decision only you can make.
+        No account-manager handoff and no new platform for you to babysit.
+      </p>
+      <p>
+        <a href={studio.phoneHref}>{studio.phone}</a>
+        ·
+        <a href={`mailto:${studio.email}`}>{studio.email}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="page wrap">
+    <h2>Based in Florissant. Working both sides of the river.</h2>
+    <p class="lede">
+      The counties around St. Louis, out past Warrenton, and over into Illinois.
+      If you are local I will come out and sit down and talk it through, in person, before you spend anything.
+    </p>
+    <div class="areas">
+      {studio.areas.map((area) => (
+        <div>
+          <h3>{area.name}</h3>
+          <p>{area.places.join(' · ')}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page { padding: 3rem 0 1rem; }
+  .about { display: grid; gap: 2rem; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
+  img { width: 100%; height: auto; border-radius: 0.75rem; border: 1px solid var(--border); }
+  figcaption { display: grid; gap: 0.2rem; margin-top: 0.7rem; color: var(--text-muted); }
+  h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+  .lede, p, .areas p { color: var(--text-muted); }
+  .areas { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin-top: 1.25rem; }
+  .areas div { border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; background: var(--bg-elevated); }
+  .areas h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+  @media (max-width: 820px) {
+    .about, .areas { grid-template-columns: 1fr; }
+  }
+</style>

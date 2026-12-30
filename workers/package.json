@@ -1,14 +1,20 @@
 {
   "name": "webrehabstl-api",
   "private": true,
-  "version": "0.1.0",
+  "type": "module",
+  "version": "0.2.0",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply webrehabstl-leads --local",
+    "db:migrate:remote": "wrangler d1 migrations apply webrehabstl-leads --remote"
   },
   "devDependencies": {
-    "wrangler": "^3.99.0",
     "@cloudflare/workers-types": "^4.20241205.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0",
+    "wrangler": "^3.99.0"
   }
 }

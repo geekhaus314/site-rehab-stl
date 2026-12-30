@@ -8,6 +8,25 @@ const {
   title = 'Web Rehab STL — Website checkup & repair in St. Louis',
   description = 'Free website checkup for St. Louis small businesses. Plain report, fixed quotes, and a phone number that reaches a person.',
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Web Rehab STL',
+  description,
+  url: 'https://webrehabstl.com',
+  email: 'hello@webrehabstl.com',
+  telephone: '+16364483574',
+  founder: { '@type': 'Person', name: 'Jake Viefhaus' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Florissant',
+    addressRegion: 'MO',
+    addressCountry: 'US',
+  },
+  areaServed: 'St. Louis metro',
+};
 ---
 
 <!doctype html>
@@ -17,8 +36,16 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0c10" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={canonical} />
     <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Web Rehab STL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://webrehabstl.com/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <!-- Pre-paint theme restore (pwnhaus pattern). Prevents default-theme flash. -->
     <script is:inline>
@@ -64,6 +91,7 @@ const {
         <nav class="nav">
           <a href="/services">Services</a>
           <a href="/work">Work</a>
+          <a href="/about">About</a>
           <a href="/#checkup">Free checkup</a>
           <a class="phone" href="tel:+16364483574">(636) 448-3574</a>
         </nav>
@@ -182,8 +210,13 @@ const {
   }
 
   @media (max-width: 720px) {
-    .nav a:not(.phone) {
-      display: none;
+    .header-inner {
+      flex-wrap: wrap;
+    }
+    .nav {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
     }
     .footer-inner {
       grid-template-columns: 1fr;
