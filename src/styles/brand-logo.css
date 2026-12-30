@@ -1,0 +1,119 @@
+.brand-logo {
+  display: block;
+  width: min(248px, 62vw);
+  height: auto;
+  overflow: visible;
+}
+
+.brand-logo__plate {
+  fill: var(--accent);
+  stroke: color-mix(in srgb, var(--accent) 70%, white);
+  stroke-width: 2;
+}
+
+.brand-logo__letter {
+  fill: var(--accent-contrast, #fff);
+}
+
+.brand-logo__tick {
+  fill: none;
+  stroke: var(--accent-hover, var(--accent));
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand-logo__name,
+.brand-logo__place {
+  font-family: var(--font-display, var(--font));
+  font-weight: 700;
+}
+
+.brand-logo__name {
+  fill: var(--text);
+  font-size: 31px;
+  letter-spacing: -1.2px;
+}
+
+.brand-logo__place {
+  fill: var(--accent);
+  font-size: 13px;
+  letter-spacing: 4.1px;
+}
+
+[data-theme="nocturne"] .brand-logo {
+  filter: drop-shadow(0 0 10px rgb(225 29 72 / 0.35));
+}
+
+[data-theme="nocturne"] .brand-logo__plate {
+  rx: 4;
+}
+
+[data-theme="matrix"] .brand-logo {
+  filter: drop-shadow(0 0 8px rgb(34 197 94 / 0.55));
+}
+
+[data-theme="matrix"] .brand-logo__plate {
+  rx: 0;
+  stroke: #4ade80;
+}
+
+[data-theme="matrix"] .brand-logo__name,
+[data-theme="matrix"] .brand-logo__place {
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+[data-theme="cyan"] .brand-logo {
+  filter: drop-shadow(0 0 10px rgb(14 165 233 / 0.4));
+}
+
+[data-theme="cyan"] .brand-logo__plate {
+  rx: 0;
+}
+
+[data-theme="paper"] .brand-logo__plate {
+  rx: 2;
+  fill: #1a2847;
+  stroke: #8f1d24;
+}
+
+[data-theme="paper"] .brand-logo__letter {
+  fill: #f7f1e1;
+}
+
+[data-theme="paper"] .brand-logo__tick {
+  stroke: #8f1d24;
+}
+
+[data-theme="paper"] .brand-logo__name {
+  fill: #1a2847;
+}
+
+[data-theme="paper"] .brand-logo__place {
+  fill: #8f1d24;
+}
+
+[data-theme="blueprint"] .brand-logo__plate {
+  rx: 0;
+  fill: transparent;
+  stroke: #eff6ff;
+  stroke-dasharray: 5 4;
+}
+
+[data-theme="blueprint"] .brand-logo__letter {
+  fill: #eff6ff;
+}
+
+[data-theme="blueprint"] .brand-logo__tick {
+  stroke: #93c5fd;
+}
+
+[data-theme="blueprint"] .brand-logo__name,
+[data-theme="blueprint"] .brand-logo__place {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  fill: #f0f9ff;
+}
+
+[data-theme="blueprint"] .brand-logo__place {
+  fill: #93c5fd;
+}
