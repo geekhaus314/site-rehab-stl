@@ -1,0 +1,622 @@
+---
+type LyricLine = {
+  text: string;
+  x: number;
+  y: number;
+  rot: number;
+  strike?: string;
+};
+
+type Scrap = {
+  ink: string;
+  font: "caveat" | "marker";
+  size: number;
+  x: number;
+  y: number;
+  rot: number;
+  skew: number;
+  lines: LyricLine[];
+};
+
+type Door = {
+  id: "single" | "punk" | "goth" | "emo" | "existential" | "unclaimed";
+  file: string;
+  stage: string;
+  scratch: string;
+  accent: string;
+  now?: boolean;
+  mirror?: boolean;
+  faint?: boolean;
+  scraps: Scrap[];
+};
+
+const doors: Door[] = [
+  {
+    id: "single",
+    file: "locker-single",
+    stage: "i. the crack",
+    scratch: "M16 122c24-8 30 12 48-2",
+    accent: "#d9d3c4",
+    scraps: [
+      {
+        ink: "#120e0b",
+        font: "caveat",
+        size: 15,
+        x: 318,
+        y: 328,
+        rot: 7,
+        skew: -2,
+        lines: [
+          { text: "LOST: the meaning of it all", x: 0, y: 0, rot: -1.5, strike: "meaning" },
+          { text: "if found, keep it", x: 4, y: 18, rot: 1.2 },
+          { text: "I'm only here a little while", x: 1, y: 36, rot: -0.6 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "punk",
+    file: "locker-punk",
+    stage: "ii. the fight",
+    scratch: "M14 128c22 6 30-12 50 2",
+    accent: "#e2c15a",
+    scraps: [
+      {
+        ink: "#0d0b09",
+        font: "marker",
+        size: 13.5,
+        x: 312,
+        y: 678,
+        rot: -24,
+        skew: 1,
+        lines: [
+          { text: "no answer", x: 0, y: 0, rot: -2.2 },
+          { text: "no encore", x: 6, y: 18, rot: 1.6, strike: "encore" },
+          { text: "no way out but through", x: -2, y: 36, rot: -1.1 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "goth",
+    file: "locker-goth",
+    stage: "iii. the romance",
+    scratch: "M20 130c18 4 32-10 48 2",
+    accent: "#e7d7f2",
+    scraps: [
+      {
+        ink: "#120e0b",
+        font: "caveat",
+        size: 17.5,
+        x: 226,
+        y: 390,
+        rot: -3,
+        skew: 1,
+        lines: [{ text: "everything we keep", x: 0, y: 0, rot: -1.4 }],
+      },
+      {
+        ink: "#120e0b",
+        font: "caveat",
+        size: 16,
+        x: 224,
+        y: 570,
+        rot: 2,
+        skew: -1,
+        lines: [{ text: "we keep to watch it wilt", x: 0, y: 0, rot: 1.1, strike: "wilt" }],
+      },
+    ],
+  },
+  {
+    id: "emo",
+    file: "locker-emo",
+    stage: "iv. the extras",
+    scratch: "M16 120c20-10 34 8 52-2",
+    accent: "#d9d3c4",
+    scraps: [
+      {
+        ink: "#1c1712",
+        font: "caveat",
+        size: 9.4,
+        x: 312,
+        y: 326,
+        rot: 6,
+        skew: -2,
+        lines: [
+          { text: "every face in this hallway", x: 0, y: 0, rot: -1.4 },
+          { text: "is the lead in their own film", x: 2, y: 15, rot: 0.8 },
+          { text: "I'm an extra walking past them", x: -1, y: 30, rot: -0.6 },
+          { text: "in a scene they won't recall", x: 3, y: 45, rot: 1.1 },
+          { text: "we swore we'd live forever", x: 1, y: 62, rot: -1.8, strike: "forever" },
+          { text: "then the clock above the door", x: 0, y: 77, rot: 0.5 },
+          { text: "taught us every bell that rings", x: 2, y: 92, rot: -0.9 },
+          { text: "is one less than before", x: 4, y: 107, rot: 1.3 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "existential",
+    file: "locker-existential",
+    stage: "v. the clock",
+    scratch: "M18 124c16-8 28 10 46-2",
+    accent: "#efe2c4",
+    now: true,
+    scraps: [
+      {
+        ink: "#1a1612",
+        font: "caveat",
+        size: 8.8,
+        x: 322,
+        y: 274,
+        rot: 5,
+        skew: -2,
+        lines: [
+          { text: "the kid at the next locker", x: 0, y: 0, rot: -1.2 },
+          { text: "has a whole universe", x: 3, y: 14, rot: 0.9 },
+          { text: "and a funeral someday", x: 1, y: 28, rot: -0.7 },
+          { text: "I won't be at", x: 4, y: 42, rot: 1.4 },
+        ],
+      },
+      {
+        ink: "#1a1612",
+        font: "caveat",
+        size: 8.6,
+        x: 338,
+        y: 406,
+        rot: 4,
+        skew: -1.5,
+        lines: [
+          { text: "we went looking for the answer", x: 0, y: 0, rot: -0.8 },
+          { text: "and found a question deadline", x: 2, y: 16, rot: 1.1, strike: "question" },
+        ],
+      },
+      {
+        ink: "#1a1612",
+        font: "caveat",
+        size: 9.2,
+        x: 352,
+        y: 734,
+        rot: 4,
+        skew: -1.5,
+        lines: [
+          { text: "nobody gets out of here", x: 0, y: 0, rot: -1.1 },
+          { text: "they just get older", x: 3, y: 16, rot: 0.8, strike: "older" },
+        ],
+      },
+      {
+        ink: "#241c16",
+        font: "caveat",
+        size: 8.8,
+        x: 352,
+        y: 532,
+        rot: 3.5,
+        skew: -1.5,
+        lines: [
+          { text: "I used to think the ending", x: 0, y: 0, rot: -1 },
+          { text: "happened to other people", x: 2, y: 16, rot: 0.7 },
+          { text: "then I counted the tally marks", x: -1, y: 32, rot: -0.5 },
+          { text: "and ran out of wall", x: 3, y: 48, rot: 1.2 },
+          { text: "and I'm still—", x: 1, y: 64, rot: -0.8, strike: "—" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "unclaimed",
+    file: "locker-unclaimed",
+    stage: "vi. ?",
+    scratch: "M22 126c14 6 30-8 44 2",
+    accent: "#d5d2c6",
+    faint: true,
+    scraps: [],
+  },
+  {
+    id: "unclaimed",
+    file: "locker-unclaimed",
+    stage: "",
+    scratch: "M18 130c16-6 28 8 42-2",
+    accent: "#8d9188",
+    mirror: true,
+    scraps: [],
+  },
+  {
+    id: "unclaimed",
+    file: "locker-unclaimed",
+    stage: "",
+    scratch: "M20 124c18 8 26-10 44 2",
+    accent: "#8d9188",
+    scraps: [],
+  },
+];
+
+const notes = [
+  {
+    door: "i. the crack, torn flyer scrap",
+    lines: ["LOST: the meaning of it all", "if found, keep it", "I'm only here a little while"],
+  },
+  {
+    door: "ii. the fight, marker on the duct tape",
+    lines: ["no answer", "no encore", "no way out but through"],
+  },
+  {
+    door: "iii. the romance, masking tape by the rose",
+    lines: ["everything we keep", "we keep to watch it wilt"],
+  },
+  {
+    door: "iv. the extras, taped page",
+    lines: [
+      "every face in this hallway",
+      "is the lead in their own film",
+      "I'm an extra walking past them",
+      "in a scene they won't recall",
+      "we swore we'd live forever",
+      "then the clock above the door",
+      "taught us every bell that rings",
+      "is one less than before",
+    ],
+  },
+  {
+    door: "v. the clock, index card 1",
+    lines: [
+      "the kid at the next locker",
+      "has a whole universe",
+      "and a funeral someday",
+      "I won't be at",
+    ],
+  },
+  {
+    door: "v. the clock, index card 2",
+    lines: ["we went looking for the answer", "and found a question deadline"],
+  },
+  {
+    door: "v. the clock, index card 3",
+    lines: ["nobody gets out of here", "they just get older"],
+  },
+  {
+    door: "v. the clock, lined notebook page",
+    lines: [
+      "I used to think the ending",
+      "happened to other people",
+      "then I counted the tally marks",
+      "and ran out of wall",
+      "and I'm still—",
+    ],
+  },
+];
+---
+
+<!-- MEDIA_SOURCE: /themes/locker-emo.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<!-- MEDIA_SOURCE: /themes/locker-punk.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<!-- MEDIA_SOURCE: /themes/locker-existential.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<!-- MEDIA_SOURCE: /themes/locker-goth.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<!-- MEDIA_SOURCE: /themes/locker-single.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<!-- MEDIA_SOURCE: /themes/locker-unclaimed.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<!-- MEDIA_SOURCE: /themes/locker-comic-texture.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<div class="locker-notes">
+  <h2 class="locker-notes-sr">Locker row: five stages so far, still going</h2>
+  <div class="locker-notes-sr">
+    {
+      notes.map((note) => (
+        <section>
+          <p class="note-door">{note.door}</p>
+          {note.lines.map((line) => (
+            <p>{line}</p>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+</div>
+
+<div class="locker-bank" aria-hidden="true">
+  {
+    doors.map((door, index) => (
+      <figure
+        class={`locker-unit locker-${door.id} ${door.now ? "locker-now" : ""} ${door.mirror ? "is-mirrored" : ""} ${door.faint ? "is-faint" : ""}`}
+        data-slot={index + 1}
+        data-door={door.id}
+      >
+        <picture>
+          <source type="image/webp" srcset={`/themes/${door.file}.webp`} />
+          <img src={`/themes/${door.file}.jpg`} alt="" width="540" height="960" />
+        </picture>
+        <svg class="locker-carve" viewBox="0 0 540 960" focusable="false">
+          {door.stage ? (
+            <>
+              <path d={door.scratch} fill="none" stroke={door.accent} stroke-width="2.2" stroke-linecap="round" transform="translate(36 820) scale(1.6)"></path>
+              <text class="stage-mark" x="42" y="910" fill={door.accent} transform="rotate(-4 42 910)">{door.stage}</text>
+            </>
+          ) : null}
+          {door.now ? (
+            <>
+              <path d="M78 168c28-18 46 10 74-6" fill="none" stroke="#f3ead4" stroke-width="2.4" stroke-linecap="round"></path>
+              <path d="M80 172c26-16 44 8 70-4" fill="none" stroke="#2a241c" stroke-width="0.8"></path>
+              <path d="M96 888c18 8 34-6 52 2" fill="none" stroke="#f3ead4" stroke-width="1.8" stroke-linecap="round"></path>
+            </>
+          ) : null}
+        </svg>
+        <svg class="locker-lyrics" viewBox="0 0 540 960" focusable="false">
+          {door.scraps.map((scrap) => (
+            <g transform={`translate(${scrap.x} ${scrap.y}) rotate(${scrap.rot}) skewX(${scrap.skew})`}>
+              {scrap.lines.map((line, lineIndex) => {
+                const strikeAt = line.strike ? line.text.indexOf(line.strike) : -1;
+                const before = strikeAt >= 0 ? line.text.slice(0, strikeAt) : line.text;
+                const struck = strikeAt >= 0 ? line.strike : "";
+                const after = strikeAt >= 0 ? line.text.slice(strikeAt + (line.strike?.length ?? 0)) : "";
+                return (
+                  <g class={lineIndex >= 2 ? "lyric-line lyric-more" : "lyric-line"}>
+                    <text
+                      class={`lyric-ink lyric-${scrap.font}`}
+                      x={line.x}
+                      y={line.y}
+                      fill={scrap.ink}
+                      font-size={scrap.size}
+                      transform={`rotate(${line.rot} ${line.x} ${line.y})`}
+                    >
+                      {strikeAt >= 0 ? (
+                        <>
+                          <tspan>{before}</tspan>
+                          <tspan class="lyric-struck">{struck}</tspan>
+                          <tspan>{after}</tspan>
+                        </>
+                      ) : (
+                        line.text
+                      )}
+                    </text>
+                    {strikeAt >= 0 ? (
+                      <path
+                        class="lyric-scribble-stroke"
+                        d={`M${line.x + before.length * scrap.size * 0.38} ${line.y - scrap.size * 0.35} q ${Math.max(18, (struck?.length ?? 4) * scrap.size * 0.28)} ${scrap.size * 0.15} ${Math.max(22, (struck?.length ?? 4) * scrap.size * 0.42)} ${-scrap.size * 0.05}`}
+                        fill="none"
+                        stroke={scrap.ink}
+                        stroke-width="1.1"
+                        stroke-linecap="round"
+                      />
+                    ) : null}
+                  </g>
+                );
+              })}
+            </g>
+          ))}
+        </svg>
+      </figure>
+    ))
+  }
+</div>
+
+<div class="locker-notes locker-notes-toggle-wrap">
+  <details class="locker-notes-toggle">
+    <summary>Read the locker notes</summary>
+    <div aria-hidden="true">
+      {
+        notes.map((note) => (
+          <section>
+            <p class="note-door">{note.door}</p>
+            {note.lines.map((line) => (
+              <p>{line}</p>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </details>
+</div>
+
+<style>
+  .locker-bank,
+  .locker-notes { display: none; }
+
+  :global(html[data-theme="locker"]) .locker-bank {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    justify-content: center;
+    padding: 8px 8px 0;
+    background-color: #142422;
+    background-image: url("/themes/locker-comic-texture.webp");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  :global(html[data-theme="locker"]) .locker-notes {
+    display: block;
+    position: relative;
+    z-index: 2;
+    background: #142422;
+    color: #efe6d4;
+  }
+
+  :global(html[data-theme="locker"]) .locker-notes-toggle-wrap {
+    padding: 8px 12px 0;
+  }
+
+  @media (min-width: 1024px) {
+    :global(html[data-theme="locker"]) .locker-notes-toggle-wrap {
+      padding-bottom: 5.5rem;
+    }
+  }
+
+  .locker-notes-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .locker-notes-toggle {
+    border: 1px solid #3d4a44;
+    background: #1e3836;
+    padding: 0.4rem 0.7rem 0.55rem;
+  }
+
+  .locker-notes-toggle summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.82rem;
+    color: #efe6d4;
+  }
+
+  .locker-notes-toggle .note-door {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.82rem;
+    margin: 0.7rem 0 0.25rem;
+    color: #d7c7a4;
+    max-width: none;
+  }
+
+  .locker-notes-toggle p {
+    margin: 0;
+    max-width: none;
+    font-family: "Caveat", cursive;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    color: #efe6d4;
+  }
+
+  .locker-unit {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border: 2px solid #101410;
+    background: #1b3331;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    display: none;
+  }
+
+  .locker-unit img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .locker-emo img { filter: brightness(0.98); }
+  .locker-punk img { filter: brightness(1.02); }
+  .locker-existential img { filter: brightness(1.04); }
+  .locker-goth img { filter: brightness(0.96); }
+  .locker-single img { filter: brightness(1.03); }
+  .locker-unclaimed img { filter: brightness(0.78); }
+
+  .is-mirrored img { transform: scaleX(-1); }
+
+  .locker-now {
+    border-color: #efe2c4;
+    outline: 1px solid #d8c7a2;
+    outline-offset: -5px;
+  }
+
+  .locker-carve,
+  .locker-lyrics {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .stage-mark {
+    font-family: "Caveat", cursive;
+    font-size: 28px;
+    font-weight: 500;
+    paint-order: stroke;
+    stroke: #1a1410;
+    stroke-width: 2.4;
+  }
+
+  .is-faint .stage-mark {
+    opacity: 0.72;
+    font-size: 26px;
+  }
+
+  .lyric-caveat {
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: rgb(239 230 212 / 0.45);
+    stroke-width: 0.45px;
+  }
+
+  .lyric-marker {
+    font-family: "Permanent Marker", "Caveat", cursive;
+    font-weight: 400;
+    paint-order: stroke;
+    stroke: rgb(239 230 212 / 0.4);
+    stroke-width: 0.4px;
+  }
+
+  .lyric-struck {
+    text-decoration: line-through;
+    text-decoration-thickness: 1.4px;
+  }
+
+  .locker-unit:hover { transform: translateX(1px) rotate(-0.35deg); }
+
+  .locker-unit[data-slot="4"],
+  .locker-unit[data-slot="5"] { display: block; }
+
+  @media (max-width: 1023px) {
+    .lyric-more { display: none; }
+  }
+
+  @media (orientation: landscape) and (max-width: 1023px) {
+    :global(html[data-theme="locker"]) .locker-bank {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .locker-unit { display: none; }
+    .locker-unit[data-slot="2"],
+    .locker-unit[data-slot="3"],
+    .locker-unit[data-slot="4"],
+    .locker-unit[data-slot="5"] { display: block; }
+  }
+
+  @media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
+    :global(html[data-theme="locker"]) .locker-bank {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .locker-unit { display: none; }
+    .locker-unit[data-slot="2"],
+    .locker-unit[data-slot="3"],
+    .locker-unit[data-slot="4"],
+    .locker-unit[data-slot="5"] { display: block; }
+  }
+
+  @media (min-width: 1024px) {
+    :global(html[data-theme="locker"]) .locker-bank {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .locker-unit { display: none; }
+    .locker-unit[data-slot="1"],
+    .locker-unit[data-slot="2"],
+    .locker-unit[data-slot="3"],
+    .locker-unit[data-slot="4"],
+    .locker-unit[data-slot="5"],
+    .locker-unit[data-slot="6"] { display: block; }
+    .lyric-more { display: inline; }
+  }
+
+  @media (min-width: 1280px) {
+    :global(html[data-theme="locker"]) .locker-bank {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .locker-unit { display: block; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .locker-unit,
+    .locker-unit:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

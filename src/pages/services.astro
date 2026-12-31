@@ -1,14 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PricingTiers from "../components/PricingTiers.astro";
+import ScopeEstimator from "../components/ScopeEstimator.svelte";
+import SpecAccordion from "../components/SpecAccordion.svelte";
+
+const notes = [
+  { id: "one", title: "One site on the ticket", body: "The rate covers one site, the pages named on the quote, and the accounts you already own." },
+  { id: "bills", title: "Your bills stay yours", body: "Domain, hosting, and paid booking tools stay on your invoices, not mine." },
+  { id: "honest", title: "Repair before a rebuild", body: "If a rebuild is the cheaper honest path, I will say that on the checkup." },
+];
 ---
 
 <BaseLayout
   title="Services and flat rates | Web Rehab STL"
   description="Flat-rate website repair in St. Louis, St. Charles, and Florissant. Mobile fix, speed and SEO, booking capture, and a two-week rebuild."
 >
-  <section class="wrap page-head spine">
-    <p class="page-kicker">Services</p>
+  <section class="wrap page-head spine" data-spy="Services">
+    <p class="page-kicker">Services / four tickets</p>
+    <p class="epigraph">Name the job. Name the days. Name the price.</p>
     <h1>Repair work with a written scope.</h1>
     <p class="lede">
       I take four kinds of jobs. Each one has a day count and a flat rate.
@@ -16,26 +25,21 @@ import PricingTiers from "../components/PricingTiers.astro";
     </p>
   </section>
 
-  <PricingTiers />
+  <div data-spy="Rates">
+    <PricingTiers />
+  </div>
 
-  <section class="wrap notes">
+  <section class="wrap" data-spy="Scope">
+    <ScopeEstimator client:load />
+  </section>
+
+  <section class="wrap notes" data-spy="Coverage">
     <h2>What the rates cover</h2>
-    <ul class="rule-list">
-      <li>One site, the pages named on the quote, and the accounts you already own.</li>
-      <li>Domain, hosting, and paid booking tools stay on your invoices, not mine.</li>
-      <li>If a rebuild is the cheaper honest path, I will say that on the checkup.</li>
-    </ul>
+    <SpecAccordion client:load items={notes} label="Rate coverage" />
     <p><a class="btn btn-primary" href="/contact">Send a work request</a></p>
   </section>
 </BaseLayout>
 
 <style>
-  .page-head,
-  .notes {
-    padding: 2.4rem 0 0.5rem;
-  }
-
-  .notes {
-    padding-bottom: 1rem;
-  }
+  .page-head, .notes { padding: 2.4rem 0 1rem; }
 </style>

@@ -1,15 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SpecAccordion from "../components/SpecAccordion.svelte";
+
+const items = [
+  { id: "use", title: "What I keep a submission for", body: "Checkup and contact submissions are used to send your report and to reply about repair work." },
+  { id: "sell", title: "What I do not do", body: "I do not sell the information." },
+  { id: "reach", title: "How to reach me", body: "Write hello@webrehabstl.com or call (636) 448-3574." },
+];
 ---
 
 <BaseLayout title="Privacy | Web Rehab STL">
-  <section class="wrap privacy spine">
-    <p class="page-kicker">Privacy</p>
+  <section class="wrap privacy spine" data-spy="Privacy">
+    <p class="page-kicker">Privacy / short sheet</p>
     <h1>Privacy notice</h1>
-    <p>
-      Checkup and contact submissions are used to send your report and to reply about repair work.
-      I do not sell the information.
-    </p>
+    <SpecAccordion client:load items={items} label="Privacy notice" />
     <p>
       Contact: <a href="mailto:hello@webrehabstl.com">hello@webrehabstl.com</a>
       ·
@@ -19,7 +23,5 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 </BaseLayout>
 
 <style>
-  .privacy {
-    padding: 2.4rem 0 1rem;
-  }
+  .privacy { padding: 2.4rem 0 1rem; }
 </style>

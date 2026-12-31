@@ -11,6 +11,7 @@
     cyan: { label: "Cyan", color: "#030a12" },
     paper: { label: "Paper", color: "#f0e8d2" },
     blueprint: { label: "Blueprint", color: "#08234a" },
+    locker: { label: "Locker", color: "#243028" },
   });
 
   const KEYS = Object.keys(THEMES);
@@ -70,16 +71,6 @@
       doodles.className = "doodle-layer";
       doodles.setAttribute("aria-hidden", "true");
       document.body.appendChild(doodles);
-    }
-
-    if (!document.querySelector(".lyric-scribble")) {
-      const note = document.createElement("blockquote");
-      note.className = "lyric-scribble";
-      note.setAttribute("aria-hidden", "true");
-      note.innerHTML =
-        '&ldquo;So long and goodnight&rdquo;<br />&ldquo;The taste of ink is getting old&rdquo;' +
-        '<cite class="lyric-attrib">&mdash; mcr / the used</cite>';
-      document.body.appendChild(note);
     }
 
     if (!document.querySelector(".theme-dock")) {

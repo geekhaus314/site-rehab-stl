@@ -12,6 +12,17 @@
   let companyWebsite = $state("");
   let status = $state<"idle" | "submitting" | "done" | "error">("idle");
   let notice = $state("");
+  let errors = $state<{ name?: string; email?: string; message?: string }>({});
+
+  function validate() {
+    const next: typeof errors = {};
+    if (!name.trim()) next.name = "Enter the name I should use.";
+    if (!email.trim()) next.email = "Enter an email I can reply to.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = "Enter an email with an @ and a domain.";
+    if (!message.trim()) next.message = "Say what is broken, or what you need built.";
+    errors = next;
+    return Object.keys(next).length === 0;
+  }
 
   $effect(() => {
     if (typeof window === "undefined") return;
@@ -27,9 +38,9 @@
       notice = "Request received. I will reply from hello@webrehabstl.com.";
       return;
     }
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    if (!validate()) {
       status = "error";
-      notice = "Name, email, and the job details are required.";
+      notice = "Fix the marked fields, then send again.";
       return;
     }
 
@@ -77,12 +88,14 @@
 
   <label>
     <span>Name</span>
-    <input type="text" name="name" autocomplete="name" bind:value={name} required />
+    <input type="text" name="name" autocomplete="name" bind:value={name} required aria-invalid={errors.name ? "true" : "false"} aria-describedby={errors.name ? "err-name" : undefined} />
+    {#if errors.name}<span class="field-error" id="err-name">{errors.name}</span>{/if}
   </label>
 
   <label>
     <span>Email</span>
-    <input type="email" name="email" autocomplete="email" bind:value={email} required />
+    <input type="email" name="email" autocomplete="email" bind:value={email} required aria-invalid={errors.email ? "true" : "false"} aria-describedby={errors.email ? "err-email" : undefined} />
+    {#if errors.email}<span class="field-error" id="err-email">{errors.email}</span>{/if}
   </label>
 
   <label>
@@ -107,12 +120,11 @@
 
   <label>
     <span>What is broken, or what do you need built</span>
-    <textarea name="message" rows="6" bind:value={message} required></textarea>
+    <textarea name="message" rows="6" bind:value={message} required aria-invalid={errors.message ? "true" : "false"} aria-describedby={errors.message ? "err-message" : undefined}></textarea>
+    {#if errors.message}<span class="field-error" id="err-message">{errors.message}</span>{/if}
   </label>
 
-  {#if notice}
-    <p class="notice" class:error={status === "error"} role={status === "error" ? "alert" : "status"}>{notice}</p>
-  {/if}
+  <p class="notice" class:error={status === "error"} aria-live="polite">{notice}</p>
 
   <button class="btn btn-primary" type="submit" disabled={status === "submitting"}>
     {status === "submitting" ? "Sending" : "Send the work request"}
@@ -163,8 +175,13 @@
     color: var(--text);
   }
 
-  .notice.error {
+  .notice.error,
+  .field-error {
     color: var(--signal-text);
+  }
+
+  .field-error {
+    font-size: 0.92rem;
   }
 
   .btn:disabled {

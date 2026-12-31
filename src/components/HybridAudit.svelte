@@ -6,6 +6,7 @@
   let status = $state<"idle" | "checking" | "ready" | "submitting" | "done" | "error">("idle");
   let findings = $state<{ label: string; level: "ok" | "warn" | "bad" }[]>([]);
   let message = $state("");
+  let fieldError = $state("");
   let debounce: ReturnType<typeof setTimeout> | null = null;
 
   const API = import.meta.env.PUBLIC_API_URL || "https://webrehabstl-api.geekhaus314.workers.dev";
@@ -102,9 +103,11 @@
     const normalized = normalize(url);
     if (!normalized || !email.trim()) {
       status = "error";
-      message = "Website and email are required.";
+      fieldError = !normalized ? "Enter a website address." : "Enter an email for the report.";
+      message = "Fix the marked fields, then send again.";
       return;
     }
+    fieldError = "";
     status = "submitting";
     message = "";
     try {
@@ -170,9 +173,10 @@
         </ul>
       {/if}
 
-      {#if message}
-        <p class="status" class:done={status === "done"} class:error={status === "error"}>{message}</p>
+      {#if fieldError}
+        <p class="status error" id="checkup-error">{fieldError}</p>
       {/if}
+      <p class="status" class:done={status === "done"} class:error={status === "error"} aria-live="polite">{message}</p>
 
       <button class="btn btn-primary" type="submit" disabled={status === "submitting"}>
         {status === "submitting" ? "Sending" : "Request the free report"}
