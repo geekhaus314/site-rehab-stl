@@ -1,0 +1,166 @@
+.brand-logo {
+  display: block;
+  width: min(256px, 64vw);
+  height: auto;
+  overflow: visible;
+}
+
+.brand-logo__disc {
+  fill: color-mix(in srgb, var(--accent) 14%, transparent);
+  stroke: none;
+}
+
+.brand-logo__inner {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 45%, transparent);
+  stroke-width: 1.5;
+}
+
+.brand-logo__ring,
+.brand-logo__ticks,
+.brand-logo__pulse,
+.brand-logo__stitch {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand-logo__ring {
+  stroke-width: 5;
+}
+
+.brand-logo__ticks {
+  stroke-width: 3;
+}
+
+.brand-logo__pulse {
+  stroke-width: 3.6;
+}
+
+.brand-logo__stitch {
+  stroke: var(--accent-hover, var(--accent));
+  stroke-width: 3.4;
+}
+
+.brand-logo__node {
+  fill: var(--accent-hover, var(--accent));
+}
+
+.brand-logo__name,
+.brand-logo__place {
+  font-family: var(--font-display, var(--font));
+  font-weight: 700;
+}
+
+.brand-logo__name {
+  fill: var(--text);
+  font-size: 31px;
+  letter-spacing: -1.2px;
+}
+
+.brand-logo__place {
+  fill: var(--accent);
+  font-size: 13px;
+  letter-spacing: 4.1px;
+}
+
+[data-theme="nocturne"] .brand-logo {
+  filter: drop-shadow(0 0 10px rgb(225 29 72 / 0.35));
+}
+
+[data-theme="matrix"] .brand-logo {
+  filter: drop-shadow(0 0 8px rgb(34 197 94 / 0.55));
+}
+
+[data-theme="matrix"] .brand-logo__ring {
+  stroke-dasharray: 8 5;
+}
+
+[data-theme="matrix"] .brand-logo__inner {
+  stroke-dasharray: 2 4;
+}
+
+[data-theme="matrix"] .brand-logo__name,
+[data-theme="matrix"] .brand-logo__place {
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+[data-theme="cyan"] .brand-logo {
+  filter: drop-shadow(0 0 10px rgb(14 165 233 / 0.4));
+}
+
+[data-theme="cyan"] .brand-logo__ring {
+  stroke-dasharray: 3 5;
+}
+
+[data-theme="cyan"] .brand-logo__node {
+  rx: 0;
+}
+
+[data-theme="paper"] .brand-logo__disc {
+  fill: rgb(26 40 71 / 0.05);
+}
+
+[data-theme="paper"] .brand-logo__inner {
+  stroke: rgb(26 40 71 / 0.35);
+}
+
+[data-theme="paper"] .brand-logo__ring,
+[data-theme="paper"] .brand-logo__ticks,
+[data-theme="paper"] .brand-logo__pulse {
+  stroke: #1a2847;
+}
+
+[data-theme="paper"] .brand-logo__stitch,
+[data-theme="paper"] .brand-logo__node {
+  stroke: #8f1d24;
+  fill: #8f1d24;
+}
+
+[data-theme="paper"] .brand-logo__stitch {
+  fill: none;
+}
+
+[data-theme="paper"] .brand-logo__name {
+  fill: #1a2847;
+}
+
+[data-theme="paper"] .brand-logo__place {
+  fill: #8f1d24;
+}
+
+[data-theme="blueprint"] .brand-logo__disc {
+  fill: none;
+}
+
+[data-theme="blueprint"] .brand-logo__inner {
+  stroke: #93c5fd;
+  stroke-dasharray: 3 3;
+}
+
+[data-theme="blueprint"] .brand-logo__ring,
+[data-theme="blueprint"] .brand-logo__ticks {
+  stroke: #eff6ff;
+  stroke-dasharray: 5 4;
+  stroke-linecap: butt;
+}
+
+[data-theme="blueprint"] .brand-logo__pulse,
+[data-theme="blueprint"] .brand-logo__stitch {
+  stroke: #bfdbfe;
+}
+
+[data-theme="blueprint"] .brand-logo__node {
+  fill: #eff6ff;
+}
+
+[data-theme="blueprint"] .brand-logo__name,
+[data-theme="blueprint"] .brand-logo__place {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  fill: #f0f9ff;
+}
+
+[data-theme="blueprint"] .brand-logo__place {
+  fill: #93c5fd;
+}

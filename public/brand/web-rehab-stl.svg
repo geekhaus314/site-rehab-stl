@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 88" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 88" role="img" aria-labelledby="title">
   <title id="title">Web Rehab STL</title>
-  <defs>
-    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#168f91"/>
-      <stop offset="1" stop-color="#405ce3"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="84" height="84" rx="24" fill="url(#mark)"/>
-  <path d="m18 25 11 39h9l8-24 8 24h9l11-39H63l-5 23-8-23h-8l-8 23-5-23H18Z" fill="#fffaf2"/>
-  <path d="M67 12h17v17" fill="none" stroke="#ef9a65" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
-  <text x="106" y="48" fill="#172d4b" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" letter-spacing="-1.2">WEB REHAB</text>
-  <text x="108" y="72" fill="#168f91" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="4.1">ST. LOUIS · MISSOURI</text>
+  <g transform="translate(2 2)">
+    <circle cx="42" cy="42" r="34" fill="rgb(22 143 145 / 0.12)"/>
+    <circle cx="42" cy="42" r="24" fill="none" stroke="rgb(22 143 145 / 0.4)" stroke-width="1.5"/>
+    <path d="M75.92 39.63A34 34 0 1 1 60.02 13.17" fill="none" stroke="#168f91" stroke-width="5" stroke-linecap="round"/>
+    <path d="M42 6v8M42 70v8M6 42h8" fill="none" stroke="#168f91" stroke-width="3" stroke-linecap="round"/>
+    <path d="M16 46h10l4-1 4-16 6 32 5-22 4 7h19" fill="none" stroke="#168f91" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M61.15 25.93 74.94 14.36M65.18 32.63 81.87 25.89" fill="none" stroke="#405ce3" stroke-width="3.4" stroke-linecap="round"/>
+    <rect x="13.2" y="43.2" width="5.6" height="5.6" fill="#405ce3"/>
+    <rect x="65.2" y="43.2" width="5.6" height="5.6" fill="#405ce3"/>
+  </g>
+  <text x="108" y="48" fill="#172d4b" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" letter-spacing="-1.2">WEB REHAB</text>
+  <text x="110" y="72" fill="#168f91" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="4.1">ST. LOUIS · MISSOURI</text>
 </svg>

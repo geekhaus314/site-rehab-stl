@@ -1,4 +1,6 @@
 ---
+import BrandLogo from '../components/BrandLogo.astro';
+
 interface Props {
   title?: string;
   description?: string;
@@ -36,7 +38,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0c10" />
-    <link rel="icon" href="/brand/web-rehab-stl.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/emblem.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     <title>{title}</title>
     <meta property="og:type" content="website" />
@@ -85,9 +87,8 @@ const structuredData = {
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/">
-          <span class="brand-mark">WR</span>
-          <span class="brand-text">Web Rehab STL</span>
+        <a class="brand" href="/" aria-label="Web Rehab STL home">
+          <BrandLogo />
         </a>
         <nav class="nav">
           <a href="/services">Services</a>
@@ -106,7 +107,7 @@ const structuredData = {
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <div>
-          <strong>Web Rehab STL</strong>
+          <BrandLogo />
           <p>Website audits, repairs, rebuilds, and local-search setup for St. Louis small businesses.</p>
         </div>
         <div>
@@ -144,22 +145,12 @@ const structuredData = {
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
     color: var(--text);
-    font-weight: 700;
     text-decoration: none;
   }
 
-  .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: var(--radius-sm);
-    background: var(--accent);
-    color: var(--accent-contrast, #04120e);
-    font-size: 0.75rem;
-    font-weight: 800;
+  .site-footer :global(.brand-logo) {
+    margin-bottom: 0.7rem;
   }
 
   .nav {
@@ -227,4 +218,5 @@ const structuredData = {
 
 <style is:global>
   @import '../styles/global.css';
+  @import '../styles/brand-logo.css';
 </style>

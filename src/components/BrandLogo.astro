@@ -1,0 +1,21 @@
+---
+interface Props {
+  title?: string;
+}
+const { title = 'Web Rehab STL' } = Astro.props;
+---
+
+<svg class="brand-logo" viewBox="0 0 468 88" role="img" aria-label={title}>
+  <g class="brand-logo__emblem" transform="translate(2 2)">
+    <circle class="brand-logo__disc" cx="42" cy="42" r="34" fill="none"></circle>
+    <circle class="brand-logo__inner" cx="42" cy="42" r="24" fill="none" stroke="#e11d48" stroke-opacity="0.45" stroke-width="1.5"></circle>
+    <path class="brand-logo__ring" d="M75.92 39.63A34 34 0 1 1 60.02 13.17" fill="none" stroke="#e11d48" stroke-width="5" stroke-linecap="round"></path>
+    <path class="brand-logo__ticks" d="M42 6v8M42 70v8M6 42h8" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"></path>
+    <path class="brand-logo__pulse" d="M16 46h10l4-1 4-16 6 32 5-22 4 7h19" fill="none" stroke="#e11d48" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path class="brand-logo__stitch" d="M61.15 25.93 74.94 14.36M65.18 32.63 81.87 25.89" fill="none" stroke="#f43f5e" stroke-width="3.4" stroke-linecap="round"></path>
+    <rect class="brand-logo__node" x="13.2" y="43.2" width="5.6" height="5.6" fill="#f43f5e"></rect>
+    <rect class="brand-logo__node" x="65.2" y="43.2" width="5.6" height="5.6" fill="#f43f5e"></rect>
+  </g>
+  <text class="brand-logo__name" x="108" y="48">WEB REHAB</text>
+  <text class="brand-logo__place" x="110" y="72">ST. LOUIS · MISSOURI</text>
+</svg>

@@ -76,7 +76,7 @@ export function makeEnv(overrides: Record<string, unknown> = {}) {
     ADMIN_API_SECRET: "test-admin-secret",
     PUBLIC_ORIGINS: "https://webrehabstl.com,http://localhost:4321",
     ADMIN_ORIGINS: "https://admin.webrehabstl.com,http://localhost:4322",
-    NOTIFY_EMAIL: "hello@webrehabstl.com",
+    NOTIFY_EMAIL: "geekhaus314@proton.me",
     FROM_EMAIL: "Web Rehab STL <hello@webrehabstl.com>",
     RATE_LIMIT_MAX: "5",
     RATE_LIMIT_WINDOW_SEC: "3600",

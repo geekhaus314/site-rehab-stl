@@ -5,16 +5,16 @@ compatibility_date = "2025-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "webrehabstl-leads"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "a38546ef-3b32-4458-a58f-bf433255eee8"
 migrations_dir = "migrations"
 
 [ai]
 binding = "AI"
 
 [vars]
-PUBLIC_ORIGINS = "https://webrehabstl.com,https://www.webrehabstl.com,http://localhost:4321,http://127.0.0.1:4321,http://localhost:4322,http://127.0.0.1:4322"
+PUBLIC_ORIGINS = "https://webrehabstl.com,https://www.webrehabstl.com,https://webrehabstl.info,https://www.webrehabstl.info,http://localhost:4321,http://127.0.0.1:4321,http://localhost:4322,http://127.0.0.1:4322"
 ADMIN_ORIGINS = "https://admin.webrehabstl.com,http://localhost:4322,http://127.0.0.1:4322"
-NOTIFY_EMAIL = "hello@webrehabstl.com"
+NOTIFY_EMAIL = "geekhaus314@proton.me"
 FROM_EMAIL = "Web Rehab STL <hello@webrehabstl.com>"
 RATE_LIMIT_MAX = "5"
 RATE_LIMIT_WINDOW_SEC = "3600"
