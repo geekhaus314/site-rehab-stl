@@ -23,6 +23,8 @@ Public forms post to the same Worker that serves the site. The old `webrehabstl-
 
 Leads go to the existing D1 database `webrehabstl-leads` (`a38546ef-3b32-4458-a58f-bf433255eee8`). That database already belongs to this site, is empty, and already has `leads` and `rate_limits`. Reusing `local-outreach` would mix this site with the outreach CRM, so it is not used.
 
+Worker previews use a separate database, `webrehabstl-leads-preview` (`a1505637-636b-465c-a8e2-99c876b1f91a`), so a preview form post does not write into the production leads database.
+
 A notification email goes to `geekhaus314@proton.me` through Resend when `RESEND_API_KEY` and `LEAD_FROM_EMAIL` are set. If email fails, the lead is still saved and the form returns a saved-but-not-emailed message.
 
 ## Local

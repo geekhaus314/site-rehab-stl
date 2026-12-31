@@ -21,6 +21,19 @@
   ],
   "vars": {
     "LEAD_NOTIFY_EMAIL": "geekhaus314@proton.me"
+  },
+  "previews": {
+    "vars": {
+      "LEAD_NOTIFY_EMAIL": "geekhaus314@proton.me"
+    },
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "webrehabstl-leads-preview",
+        "database_id": "a1505637-636b-465c-a8e2-99c876b1f91a",
+        "migrations_dir": "migrations"
+      }
+    ]
   }
   // Custom domains stay off until Jake approves a cutover. Do not attach these
   // while webrehabstl.com is still served by the stlouiswebmaster Pages project.
