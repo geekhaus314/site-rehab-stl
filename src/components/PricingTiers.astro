@@ -1,0 +1,132 @@
+---
+import { formatPrice, tiers } from "../lib/tiers";
+---
+
+<section class="pricing wrap" id="pricing" aria-labelledby="pricing-heading">
+  <p class="page-kicker">Shop rates</p>
+  <h2 id="pricing-heading">Flat rates. Days on the ticket.</h2>
+  <p class="lede">
+    Four jobs I take as written work orders. The price is the price unless the site needs a different scope, and I say that before I start.
+  </p>
+
+  <div class="rate-table" role="table" aria-label="Flat rate repair tiers">
+    <div class="rate-head" role="row">
+      <span role="columnheader">Job</span>
+      <span role="columnheader">Time</span>
+      <span role="columnheader">Price</span>
+      <span role="columnheader">Request</span>
+    </div>
+    {
+      tiers.map((tier) => (
+        <article class="rate-row" role="row" id={tier.id}>
+          <div class="rate-job" role="cell">
+            <h3>{tier.name}</h3>
+            {tier.callout && <p class="callout">{tier.callout}</p>}
+            <p>{tier.summary}</p>
+            <ul>
+              {tier.scope.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <p class="rate-time tabular" role="cell">{tier.turnaround}</p>
+          <p class="rate-price price" role="cell">{formatPrice(tier.price)}</p>
+          <p class="rate-action" role="cell">
+            <a class="btn btn-ghost" href={`/contact?tier=${tier.id}`}>Request {tier.name}</a>
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .pricing {
+    padding: 2.5rem 0 1rem;
+  }
+
+  .rate-table {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .rate-head,
+  .rate-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) 7.5rem 6.5rem minmax(10rem, 0.7fr);
+    gap: 1rem;
+    align-items: start;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .rate-head {
+    padding: 0.65rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .rate-row {
+    padding: 1.15rem 0 1.25rem;
+  }
+
+  .rate-job h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.25rem;
+  }
+
+  .rate-job p,
+  .rate-job li {
+    color: var(--text-muted);
+    max-width: 62ch;
+  }
+
+  .rate-job ul {
+    margin: 0.6rem 0 0;
+    padding-left: 1.1rem;
+  }
+
+  .callout {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--signal-text);
+  }
+
+  .rate-time,
+  .rate-price {
+    margin: 0.2rem 0 0;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .rate-price {
+    font-weight: 700;
+  }
+
+  .rate-action {
+    margin: 0;
+  }
+
+  .rate-action .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  @media (max-width: 860px) {
+    .rate-head {
+      display: none;
+    }
+
+    .rate-row {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .rate-job,
+    .rate-action {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

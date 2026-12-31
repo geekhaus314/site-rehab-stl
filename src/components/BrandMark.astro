@@ -1,0 +1,22 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 40 } = Astro.props;
+---
+
+<svg
+  class="brand-mark"
+  viewBox="0 0 40 40"
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect class="mark-plate" x="1.25" y="1.25" width="37.5" height="37.5" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+  <path class="mark-crop mark-crop-tl" d="M1.25 8.5V1.25H8.5" fill="none" stroke="var(--signal)" stroke-width="2"></path>
+  <path class="mark-crop mark-crop-br" d="M31.5 38.75H38.75V31.5" fill="none" stroke="var(--signal)" stroke-width="2"></path>
+  <path class="mark-lines" d="M8 12.5h18M8 20h13M8 27.5h16" fill="none" stroke="currentColor" stroke-width="1.35"></path>
+  <path class="mark-weld" d="M28.5 8v24" fill="none" stroke="var(--signal)" stroke-width="2.4"></path>
+  <circle class="mark-node" cx="28.5" cy="20" r="2.1" fill="var(--signal)"></circle>
+</svg>

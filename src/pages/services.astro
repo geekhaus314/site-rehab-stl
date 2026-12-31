@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PricingTiers from "../components/PricingTiers.astro";
+---
+
+<BaseLayout
+  title="Services and flat rates | Web Rehab STL"
+  description="Flat-rate website repair in St. Louis, St. Charles, and Florissant. Mobile fix, speed and SEO, booking capture, and a two-week rebuild."
+>
+  <section class="wrap page-head spine">
+    <p class="page-kicker">Services</p>
+    <h1>Repair work with a written scope.</h1>
+    <p class="lede">
+      I take four kinds of jobs. Each one has a day count and a flat rate.
+      If the site needs a different scope, I say so on the quote before any work starts.
+    </p>
+  </section>
+
+  <PricingTiers />
+
+  <section class="wrap notes">
+    <h2>What the rates cover</h2>
+    <ul class="rule-list">
+      <li>One site, the pages named on the quote, and the accounts you already own.</li>
+      <li>Domain, hosting, and paid booking tools stay on your invoices, not mine.</li>
+      <li>If a rebuild is the cheaper honest path, I will say that on the checkup.</li>
+    </ul>
+    <p><a class="btn btn-primary" href="/contact">Send a work request</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head,
+  .notes {
+    padding: 2.4rem 0 0.5rem;
+  }
+
+  .notes {
+    padding-bottom: 1rem;
+  }
+</style>
