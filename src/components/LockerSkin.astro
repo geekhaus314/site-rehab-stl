@@ -1,0 +1,141 @@
+---
+const doors = [
+  { id: "emo", file: "locker-emo", word: "QUIET ROOM", scratch: "M16 120c20-10 34 8 52-2", accent: "#d9d3c4" },
+  { id: "punk", file: "locker-punk", word: "NO PERMIT", scratch: "M14 128c22 6 30-12 50 2", accent: "#e2c15a" },
+  { id: "bandgeek", file: "locker-bandgeek", word: "CHECK CABLE", scratch: "M18 124c16-8 28 10 46-2", accent: "#f0a15a" },
+  { id: "goth", file: "locker-goth", word: "LOW LIGHT", scratch: "M20 130c18 4 32-10 48 2", accent: "#e7d7f2" },
+  { id: "single", file: "locker-single", word: "UNCLAIMED", scratch: "M16 122c24-8 30 12 48-2", accent: "#d9d3c4" },
+  { id: "emo", file: "locker-emo", word: "STILL HERE", scratch: "M18 118c22-8 28 10 46-4", accent: "#d9d3c4", repeat: "mirror" },
+  { id: "punk", file: "locker-punk", word: "LOUD DOOR", scratch: "M14 132c18-12 34 6 52-4", accent: "#e2c15a", repeat: "hue" },
+  { id: "bandgeek", file: "locker-bandgeek", word: "SPARE PICK", scratch: "M22 126c14 6 30-8 44 2", accent: "#f0a15a", repeat: "mirror" },
+];
+---
+
+<!-- MEDIA_SOURCE: /themes/locker-emo.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<!-- MEDIA_SOURCE: /themes/locker-punk.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<!-- MEDIA_SOURCE: /themes/locker-bandgeek.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<!-- MEDIA_SOURCE: /themes/locker-goth.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<!-- MEDIA_SOURCE: /themes/locker-single.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<!-- MEDIA_SOURCE: /themes/locker-comic-texture.webp | LICENSE: owner-commissioned generated art | CREATOR: Web Rehab STL -->
+<div class="locker-bank" aria-hidden="true">
+  {
+    doors.map((door, index) => (
+      <figure class={`locker-unit locker-${door.id} ${door.repeat ? `repeat-${door.repeat}` : ""}`} data-slot={index + 1}>
+        <picture>
+          <source type="image/webp" srcset={`/themes/${door.file}.webp`} />
+          <img src={`/themes/${door.file}.jpg`} alt="" width="540" height="960" />
+        </picture>
+        <svg class="locker-carve" viewBox="0 0 120 200" focusable="false">
+          <path d={door.scratch} fill="none" stroke={door.accent} stroke-width="1.5" stroke-linecap="round"></path>
+          <path d={door.scratch} fill="none" stroke="#1a1410" stroke-width="0.6" transform="translate(0.7 0.8)"></path>
+          <text x="12" y="108" fill={door.accent} transform={`rotate(${index % 2 === 0 ? -6 : 5} 12 108)`}>{door.word}</text>
+        </svg>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .locker-bank { display: none; }
+
+  :global(html[data-theme="locker"]) .locker-bank {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    justify-content: center;
+    padding: 8px 8px 0;
+    background-color: #142422;
+    background-image: url("/themes/locker-comic-texture.webp");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .locker-unit {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border: 2px solid #101410;
+    background: #1b3331;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .locker-unit img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .locker-emo img { filter: brightness(0.98); }
+  .locker-punk img { filter: brightness(1.02); }
+  .locker-bandgeek img { filter: hue-rotate(-4deg); }
+  .locker-goth img { filter: brightness(0.96); }
+  .locker-single img { filter: brightness(1.03); }
+
+  .repeat-mirror img { transform: scaleX(-1); }
+  .repeat-hue img { filter: hue-rotate(14deg) brightness(0.94); }
+
+  .locker-carve {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .locker-carve text {
+    stroke: #1a1410;
+    stroke-width: 0.55;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 15px;
+    paint-order: stroke;
+    stroke-width: 2.2;
+    letter-spacing: 0.03em;
+  }
+
+  .locker-unit:hover { transform: translateX(1px) rotate(-0.35deg); }
+
+  .locker-unit:nth-child(n + 3) { display: none; }
+
+  @media (orientation: landscape) and (max-width: 1023px) {
+    :global(html[data-theme="locker"]) .locker-bank {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .locker-unit:nth-child(n + 3) { display: block; }
+    .locker-unit:nth-child(n + 5) { display: none; }
+  }
+
+  @media (orientation: portrait) and (min-width: 600px) and (max-width: 1023px) {
+    :global(html[data-theme="locker"]) .locker-bank {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .locker-unit:nth-child(n + 3) { display: block; }
+    .locker-unit:nth-child(n + 5) { display: none; }
+  }
+
+  @media (min-width: 1024px) {
+    :global(html[data-theme="locker"]) .locker-bank {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .locker-unit:nth-child(n + 3) { display: block; }
+    .locker-unit:nth-child(n + 7) { display: none; }
+  }
+
+  @media (min-width: 1280px) {
+    :global(html[data-theme="locker"]) .locker-bank {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .locker-unit:nth-child(n + 7) { display: block; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .locker-unit,
+    .locker-unit:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

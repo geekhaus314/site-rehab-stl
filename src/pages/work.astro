@@ -1,113 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { designConcepts, studio } from "../lib/studio-data";
+import WorkBoard from "../components/WorkBoard.svelte";
 ---
 
 <BaseLayout
   title="Work | Web Rehab STL"
   description="Live sites from Web Rehab STL. Family work is labeled as family work."
 >
-  <section class="wrap page-head spine">
-    <p class="page-kicker">Work</p>
+  <section class="wrap page-head spine" data-spy="Work">
+    <p class="page-kicker">Work / named as it is</p>
+    <p class="epigraph">If it is family work, I say so.</p>
     <h1>Live sites. Named as they are.</h1>
-    <p class="lede">
-      These are real projects. Two are work for family. I would rather say that than let you assume they are paying clients.
-    </p>
+    <p class="lede">These are real projects. Two are work for family. I would rather say that than let you assume they are paying clients.</p>
   </section>
-
-  <section class="wrap">
-    {
-      studio.projects.map((project) => (
-        <article class="work-row">
-          <div class="shots">
-            {project.shots.map((shot) => (
-              <picture>
-                <source type="image/avif" srcset={`/shots/${shot.name}.avif`} />
-                <img src={`/shots/${shot.name}.webp`} alt={shot.alt} width="1000" height="625" loading="lazy" decoding="async" />
-              </picture>
-            ))}
-          </div>
-          <div>
-            <h2>{project.title}</h2>
-            <p>{project.body}</p>
-            <a href={project.url} target="_blank" rel="noreferrer">{project.link}</a>
-          </div>
-        </article>
-      ))
-    }
-  </section>
-
-  <section class="wrap concepts-block">
-    <h2>Independent concepts</h2>
-    <p class="lede">
-      These are visual studies, not commissioned jobs and not client endorsements.
-    </p>
-    <div class="concepts">
-      {
-        designConcepts.map((concept) => (
-          <article>
-            <img src={`/mockups/${concept.image}`} alt={concept.alt} width="1280" height="978" loading="lazy" />
-            <h3>{concept.title}</h3>
-            <p>{concept.summary}</p>
-          </article>
-        ))
-      }
-    </div>
+  <section class="wrap" data-spy="Projects">
+    <WorkBoard client:load />
   </section>
 </BaseLayout>
 
 <style>
-  .page-head,
-  .concepts-block {
-    padding: 2.4rem 0 0.5rem;
-  }
-
-  .work-row {
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    padding: 1.4rem 0;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  .shots img,
-  .concepts img {
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--border-subtle);
-    border-radius: 0;
-  }
-
-  .work-row h2,
-  .concepts h3 {
-    margin: 0 0 0.45rem;
-    font-size: 1.15rem;
-  }
-
-  .work-row p,
-  .concepts p,
-  .lede {
-    color: var(--text-muted);
-  }
-
-  .concepts {
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 1.25rem;
-  }
-
-  @media (max-width: 820px) {
-    .work-row,
-    .concepts,
-    .shots {
-      grid-template-columns: 1fr;
-    }
-  }
+  .page-head { padding: 2.4rem 0 0.5rem; }
 </style>

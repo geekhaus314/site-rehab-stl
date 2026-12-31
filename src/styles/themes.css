@@ -1,16 +1,16 @@
 /* ==========================================================================
    Zero-dependency 5-theme engine. src/styles/themes.css
-   Themes: nocturne | matrix | cyan | paper | blueprint
+   Themes: nocturne | matrix | cyan | paper | blueprint | locker
    Flat surfaces, 1px rules, no glass, no gradient blobs, no card shadows.
    ========================================================================== */
 
 :root {
-  --transition-speed: 140ms;
-  --ease-out: ease-out;
+  --transition-speed: 180ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
-  --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Menlo, monospace;
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 
   --radius-panel: 0px;
   --radius-control: 2px;
@@ -68,9 +68,6 @@ html[data-theme="nocturne"] {
    -------------------------------------------------------------------------- */
 html[data-theme="matrix"] {
   color-scheme: dark;
-
-  --font-display: ui-monospace, "Cascadia Code", "Fira Code", Menlo, monospace;
-  --font-body: ui-monospace, "Cascadia Code", "Fira Code", Menlo, monospace;
 
   --paper: #041006;
   --ink: #d7f5df;
@@ -147,9 +144,6 @@ html[data-theme="cyan"] {
 html[data-theme="paper"] {
   color-scheme: light;
 
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
-  --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
-
   --paper: #f5f1e8;
   --ink: #11151c;
   --signal: #d93a1f;
@@ -189,8 +183,6 @@ html[data-theme="paper"] {
 html[data-theme="blueprint"] {
   color-scheme: dark;
 
-  --font-display: ui-monospace, "Cascadia Code", "Fira Code", Menlo, monospace;
-
   --paper: #08234a;
   --ink: #f0f6ff;
   --signal: #f0f6ff;
@@ -219,10 +211,45 @@ html[data-theme="blueprint"] {
   --radius-control: 0px;
   --border-style: solid;
 
-  --canvas-bg-image:
-    linear-gradient(to right, rgb(191 219 254 / 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(191 219 254 / 0.16) 1px, transparent 1px);
-  --canvas-bg-size: 32px 32px, 32px 32px;
+  --canvas-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%23bfd6f5' stroke-opacity='0.28' stroke-width='1'/%3E%3C/svg%3E");
+  --canvas-bg-size: 32px 32px;
+}
+
+/* --------------------------------------------------------------------------
+   6. LOCKER — inked comic panel, not a photo of steel
+   -------------------------------------------------------------------------- */
+html[data-theme="locker"] {
+  color-scheme: dark;
+
+  --paper: #1b3331;
+  --ink: #f4f1e8;
+  --signal: #e2c15a;
+  --signal-ink: #1a211c;
+  --signal-text: #f3dc96;
+
+  --bg-canvas: #1b3331;
+  --bg-surface: #1e3836;
+  --bg-glass: #1e3836;
+  --bg-elevated: #274744;
+
+  --border-subtle: #9bb8b2;
+  --border-strong: #f4f1e8;
+  --border-accent: #e2c15a;
+
+  --text-primary: #f4f1e8;
+  --text-secondary: #e6e1d4;
+  --text-muted: #d5d0c3;
+
+  --accent-primary: #e2c15a;
+  --accent-hover: #f3dc96;
+  --accent-soft: #274744;
+  --accent-contrast: #1a211c;
+
+  --radius-panel: 0px;
+  --radius-control: 2px;
+
+  --canvas-bg-image: none;
+  --canvas-bg-size: auto;
 }
 
 /* --------------------------------------------------------------------------
@@ -271,6 +298,23 @@ html[data-theme="nocturne"][data-theme-fx="on"] body::after {
 html[data-theme="paper"][data-theme-fx="on"] body::after {
   opacity: 1;
   background: linear-gradient(to right, transparent 0, transparent calc(100% - 1px), rgb(17 21 28 / 0.12) 0);
+}
+
+html[data-theme="locker"] .panel,
+html[data-theme="locker"] .card,
+html[data-theme="locker"] .ledger,
+html[data-theme="locker"] .audit-sheet,
+html[data-theme="locker"] .rate-row,
+html[data-theme="locker"] .site-header,
+html[data-theme="locker"] .site-footer {
+  border-width: 2px;
+  border-color: #121612;
+}
+
+html[data-theme="locker"][data-theme-fx="on"] body::after {
+  opacity: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='3' cy='3' r='1.15' fill='%23111613' fill-opacity='0.28'/%3E%3C/svg%3E");
+  background-size: 14px 14px;
 }
 
 html[data-theme="blueprint"][data-theme-fx="on"] body::after {
@@ -359,8 +403,26 @@ html[data-theme] .card {
   outline-offset: 2px;
 }
 
+@media (max-width: 1023px) {
+  .theme-dock {
+    position: static;
+    right: auto;
+    bottom: auto;
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    border-left: 0;
+    border-right: 0;
+    justify-content: flex-start;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  body::after {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
   }
 }

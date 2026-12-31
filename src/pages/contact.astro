@@ -1,6 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactForm from "../components/ContactForm.svelte";
+import SpecAccordion from "../components/SpecAccordion.svelte";
+
+const prep = [
+  { id: "url", title: "The address", body: "Send the site URL if it exists. If it does not, say that." },
+  { id: "broke", title: "What is broken", body: "Phone layout, speed, titles, forms, or a rebuild. Plain words are enough." },
+  { id: "rate", title: "A rate, if you already picked one", body: "The form keeps the tier from the link. You can change it before you send." },
+];
 ---
 
 <BaseLayout
@@ -8,21 +15,19 @@ import ContactForm from "../components/ContactForm.svelte";
   description="Send a work request or call (636) 448-3574. Website repair in St. Louis, St. Charles, and Florissant."
 >
   <section class="wrap contact-grid">
-    <div class="spine">
-      <p class="page-kicker">Contact</p>
+    <div class="spine" data-spy="Contact">
+      <p class="page-kicker">Contact / say the broken part</p>
+      <p class="epigraph">Say what is broken. I will say what it takes.</p>
       <h1>Send the job. Or call.</h1>
-      <p class="lede">
-        Tell me the address and what is broken. If you already picked a rate, the form keeps that choice.
-      </p>
-      <p>
-        Phone: <a class="phone" href="tel:+16364483574">(636) 448-3574</a>
-      </p>
-      <p>
-        Email: <a href="mailto:hello@webrehabstl.com">hello@webrehabstl.com</a>
-      </p>
+      <p class="lede">Tell me the address and what is broken. If you already picked a rate, the form keeps that choice.</p>
+      <p>Phone: <a class="phone" href="tel:+16364483574">(636) 448-3574</a></p>
+      <p>Email: <a href="mailto:hello@webrehabstl.com">hello@webrehabstl.com</a></p>
       <p class="muted">St. Louis · St. Charles · Florissant</p>
+      <SpecAccordion client:load items={prep} label="What to send" />
     </div>
-    <ContactForm client:load />
+    <div data-spy="Form">
+      <ContactForm client:load />
+    </div>
   </section>
 </BaseLayout>
 
@@ -34,10 +39,7 @@ import ContactForm from "../components/ContactForm.svelte";
     padding: 2.4rem 0 1rem;
     align-items: start;
   }
-
-  @media (max-width: 860px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-    }
+  @media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; }
   }
 </style>
