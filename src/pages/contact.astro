@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactForm from "../components/ContactForm.svelte";
+---
+
+<BaseLayout
+  title="Contact | Web Rehab STL"
+  description="Send a work request or call (636) 448-3574. Website repair in St. Louis, St. Charles, and Florissant."
+>
+  <section class="wrap contact-grid">
+    <div class="spine">
+      <p class="page-kicker">Contact</p>
+      <h1>Send the job. Or call.</h1>
+      <p class="lede">
+        Tell me the address and what is broken. If you already picked a rate, the form keeps that choice.
+      </p>
+      <p>
+        Phone: <a class="phone" href="tel:+16364483574">(636) 448-3574</a>
+      </p>
+      <p>
+        Email: <a href="mailto:hello@webrehabstl.com">hello@webrehabstl.com</a>
+      </p>
+      <p class="muted">St. Louis · St. Charles · Florissant</p>
+    </div>
+    <ContactForm client:load />
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2rem;
+    padding: 2.4rem 0 1rem;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -16,8 +16,23 @@ type Lead = {
   clientFindings?: { label: string; level: string }[];
 };
 
+type ContactLead = {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  website?: string;
+  tier?: string;
+  message: string;
+  status: string;
+  createdAt: string;
+};
+
+const TIER_IDS = new Set(["mobile-fix", "speed-seo", "booking-capture", "rebuild-lite"]);
+
 /** In-memory fallback until D1/KV is bound */
 const memoryLeads: Lead[] = [];
+const memoryContacts: ContactLead[] = [];
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -117,9 +132,53 @@ export default {
       });
     }
 
+    if (request.method === 'POST' && url.pathname === '/api/contact') {
+      const body = await request.json().catch(() => null) as {
+        name?: string;
+        email?: string;
+        phone?: string;
+        website?: string;
+        tier?: string;
+        message?: string;
+        company_website?: string;
+      } | null;
+
+      if (body?.company_website && body.company_website.trim()) {
+        return json({ ok: true });
+      }
+
+      if (!body?.name?.trim() || !body?.email?.trim() || !body?.message?.trim()) {
+        return json({ error: 'name, email, and message required' }, 400);
+      }
+
+      if (body.tier && !TIER_IDS.has(body.tier)) {
+        return json({ error: 'unknown tier' }, 400);
+      }
+
+      const contact: ContactLead = {
+        id: crypto.randomUUID(),
+        name: body.name.trim(),
+        email: body.email.trim(),
+        phone: body.phone?.trim() || undefined,
+        website: body.website?.trim() || undefined,
+        tier: body.tier,
+        message: body.message.trim(),
+        status: 'new',
+        createdAt: new Date().toISOString(),
+      };
+
+      memoryContacts.unshift(contact);
+
+      return json({
+        ok: true,
+        id: contact.id,
+        message: 'Contact stored in worker memory. D1 persistence and outbound email are not wired yet.',
+      });
+    }
+
     if (request.method === 'GET' && url.pathname === '/api/leads') {
       if (!checkAdmin(request, env)) return unauthorized();
-      return json({ leads: memoryLeads });
+      return json({ leads: memoryLeads, contacts: memoryContacts });
     }
 
     if (request.method === 'POST' && url.pathname === '/api/pitch') {

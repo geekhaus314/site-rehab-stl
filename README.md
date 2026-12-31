@@ -17,6 +17,17 @@ Astro + Svelte public site, separate **admin.webrehabstl.com** dashboard, Cloudf
 - **Edge:** Cloudflare Worker (leads, deeper audit, Workers AI pitch, send/follow-up)
 - **Storage:** D1 (recommended) or KV for leads
 
+## Public routes
+
+- `/` checkup, diagnostic ledger, `#pricing`
+- `/services` same `#pricing` rate table
+- `/trust` written guarantees
+- `/contact` work request form with `?tier=` preselection and `company_website` honeypot
+- `/work` live projects
+- `/privacy`
+
+The contact form posts to the Worker `POST /api/contact`. Until that Worker is deployed with D1 and outbound email, the form falls back to a mailto draft.
+
 ## Local
 
 ```bash

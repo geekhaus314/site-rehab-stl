@@ -1,135 +1,197 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroScene from '../components/HeroScene.svelte';
-import HybridAudit from '../components/HybridAudit.svelte';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HybridAudit from "../components/HybridAudit.svelte";
+import PricingTiers from "../components/PricingTiers.astro";
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <HeroScene client:load />
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="chip"><span class="dot" aria-hidden="true"></span> St. Louis · Free checkup</span>
-        <h1>We’ll tell you what’s wrong with your website — free.</h1>
-        <p class="lede">
-          Send the address. Get a plain report. Fix it with us, or keep the report and go.
-          No jargon, no sales drip.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#checkup">Get the free checkup</a>
-          <a class="btn btn-ghost" href="/work">See recent work</a>
-        </div>
-        <p class="sub">Built for owners who need the phone to ring — not a stack lecture.</p>
+  <section class="hero wrap">
+    <div class="hero-copy spine">
+      <p class="page-kicker">St. Louis · St. Charles · Florissant</p>
+      <h1>I fix broken websites for shops in St. Louis, St. Charles, and Florissant.</h1>
+      <p class="lede">
+        Phone layout, slow pages, missing titles, forms that do not send, and sites that need a small rebuild.
+        I write the scope, the days, and the price before I start.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#checkup">Start the 38-point checkup</a>
+        <a class="btn-text" href="#pricing">See the flat rates</a>
       </div>
-
-      <div class="hero-form">
-        <HybridAudit client:load />
-      </div>
+      <p class="sub">
+        Call <a class="phone" href="tel:+16364483574">(636) 448-3574</a>. I answer.
+      </p>
     </div>
+
+    <aside class="ledger" aria-label="Sample diagnostic ledger">
+      <header>
+        <p class="page-kicker">Diagnostic ledger</p>
+        <p class="ledger-id tabular">WR-38</p>
+      </header>
+      <dl>
+        <div>
+          <dt>01 Viewport</dt>
+          <dd>Phone width fails. Horizontal scroll on the home page.</dd>
+        </div>
+        <div>
+          <dt>02 Tap to call</dt>
+          <dd>Number is plain text. No tel: link.</dd>
+        </div>
+        <div>
+          <dt>03 Titles</dt>
+          <dd>Home and contact share one title tag.</dd>
+        </div>
+        <div>
+          <dt>04 Form</dt>
+          <dd>Submit button reloads the page. No inbox copy.</dd>
+        </div>
+        <div>
+          <dt>05 Speed</dt>
+          <dd>Hero image is 4.8 MB. First paint waits on it.</dd>
+        </div>
+      </dl>
+      <p class="ledger-foot">
+        This is the shape of the report. Your site gets its own lines after the checkup.
+      </p>
+      <a class="btn btn-ghost" href="#checkup">Run the checkup on your URL</a>
+    </aside>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li>
-          <strong>Send the address</strong>
-          <span>Your site URL. Light checks start as you type.</span>
-        </li>
-        <li>
-          <strong>We check it</strong>
-          <span>Same checklist every time. Facts, not opinions.</span>
-        </li>
-        <li>
-          <strong>You get the report</strong>
-          <span>Plain English. Yours to keep either way.</span>
-        </li>
-      </ol>
-    </div>
+  <section class="wrap checkup-block">
+    <HybridAudit client:load />
+  </section>
+
+  <PricingTiers />
+
+  <section class="wrap work-order">
+    <p class="page-kicker">How a job runs</p>
+    <h2>Work order, then the repair.</h2>
+    <ol class="rule-list">
+      <li>
+        <strong>You send the address.</strong>
+        <span>I run the 38-point checkup and send the report.</span>
+      </li>
+      <li>
+        <strong>I write the quote.</strong>
+        <span>Fixed price. Days on the ticket. What I will not touch.</span>
+      </li>
+      <li>
+        <strong>I do the repair.</strong>
+        <span>You review it. The files and accounts stay yours.</span>
+      </li>
+    </ol>
+    <p><a href="/trust">Read the written guarantees</a></p>
   </section>
 </BaseLayout>
 
 <style>
   .hero {
-    position: relative;
-    padding: 3.5rem 0 2rem;
-    min-height: min(78vh, 720px);
-    display: flex;
-    align-items: center;
-  }
-
-  .hero-grid {
-    position: relative;
-    z-index: 1;
     display: grid;
-    gap: 2rem;
-    grid-template-columns: 1.15fr 0.95fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+    gap: 2rem 2.5rem;
+    padding: 2.4rem 0 2rem;
     align-items: start;
   }
 
   .hero-copy h1 {
-    font-size: clamp(1.85rem, 4vw, 2.75rem);
-    line-height: 1.15;
-    margin: 0.75rem 0 1rem;
     max-width: 16ch;
   }
 
   .lede {
-    color: var(--text-muted);
-    max-width: 36ch;
-    margin: 0 0 1.35rem;
+    margin: 0 0 1.2rem;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    align-items: center;
+    gap: 0.85rem 1.2rem;
     margin-bottom: 0.85rem;
   }
 
   .sub {
     margin: 0;
-    font-size: 0.85rem;
     color: var(--text-muted);
   }
 
-  .section {
-    padding: 3rem 0;
+  .ledger {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    padding: 1rem 1rem 1.15rem;
   }
 
-  .section h2 {
-    margin: 0 0 1.25rem;
-    font-size: 1.4rem;
-  }
-
-  .steps {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
+  .ledger header {
+    display: flex;
+    justify-content: space-between;
     gap: 1rem;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.35rem;
   }
 
-  .steps li {
+  .ledger-id {
+    margin: 0;
+    color: var(--text);
+  }
+
+  .ledger dl {
+    margin: 0;
+  }
+
+  .ledger dl > div {
     display: grid;
     gap: 0.2rem;
-    padding: 1rem 1.1rem;
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    background: var(--bg-elevated);
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  .steps span {
+  .ledger dt {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .ledger dd {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .ledger-foot {
     color: var(--text-muted);
     font-size: 0.9rem;
   }
 
+  .checkup-block {
+    padding: 0.5rem 0 1rem;
+    max-width: 40rem;
+    margin-left: max(1rem, calc((100% - 1120px) / 2));
+    margin-right: auto;
+  }
+
+  .work-order {
+    padding: 2.5rem 0 1rem;
+  }
+
+  .work-order li {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .work-order span {
+    color: var(--text-muted);
+  }
+
   @media (max-width: 860px) {
-    .hero-grid {
+    .hero {
       grid-template-columns: 1fr;
     }
 
     .hero-copy h1 {
+      max-width: none;
+    }
+
+    .checkup-block {
+      margin-left: auto;
       max-width: none;
     }
   }

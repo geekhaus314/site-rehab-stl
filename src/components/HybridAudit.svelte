@@ -1,95 +1,95 @@
 <script lang="ts">
-  let url = $state('');
-  let name = $state('');
-  let email = $state('');
-  let notes = $state('');
-  let status = $state<'idle' | 'checking' | 'ready' | 'submitting' | 'done' | 'error'>('idle');
-  let findings = $state<{ label: string; level: 'ok' | 'warn' | 'bad' }[]>([]);
-  let message = $state('');
+  let url = $state("");
+  let name = $state("");
+  let email = $state("");
+  let notes = $state("");
+  let status = $state<"idle" | "checking" | "ready" | "submitting" | "done" | "error">("idle");
+  let findings = $state<{ label: string; level: "ok" | "warn" | "bad" }[]>([]);
+  let message = $state("");
   let debounce: ReturnType<typeof setTimeout> | null = null;
 
-  const API = import.meta.env.PUBLIC_API_URL || 'https://webrehabstl-api.geekhaus314.workers.dev';
+  const API = import.meta.env.PUBLIC_API_URL || "https://webrehabstl-api.geekhaus314.workers.dev";
 
   function normalize(input: string) {
     let u = input.trim();
-    if (!u) return '';
-    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    if (!u) return "";
+    if (!/^https?:\/\//i.test(u)) u = "https://" + u;
     try {
       return new URL(u).href;
     } catch {
-      return '';
+      return "";
     }
   }
 
   async function runLightAudit(target: string) {
-    status = 'checking';
+    status = "checking";
     findings = [];
     const results: typeof findings = [];
 
     results.push({
-      label: target.startsWith('https://') ? 'Uses HTTPS' : 'Not on HTTPS',
-      level: target.startsWith('https://') ? 'ok' : 'bad',
+      label: target.startsWith("https://") ? "Uses HTTPS" : "Not on HTTPS",
+      level: target.startsWith("https://") ? "ok" : "bad",
     });
 
     try {
       const controller = new AbortController();
       const t = setTimeout(() => controller.abort(), 4500);
       const res = await fetch(target, {
-        method: 'GET',
-        mode: 'cors',
+        method: "GET",
+        mode: "cors",
         signal: controller.signal,
-        redirect: 'follow',
+        redirect: "follow",
       }).catch(() => null);
       clearTimeout(t);
 
       if (res) {
         results.push({
           label: res.ok ? `Responds (${res.status})` : `Responded with ${res.status}`,
-          level: res.ok ? 'ok' : 'warn',
+          level: res.ok ? "ok" : "warn",
         });
-        const ct = res.headers.get('content-type') || '';
-        if (ct.includes('text/html')) {
+        const ct = res.headers.get("content-type") || "";
+        if (ct.includes("text/html")) {
           const html = await res.text();
           const titleMatch = html.match(/<title[^>]*>([^<]*)<\/title>/i);
-          const title = titleMatch?.[1]?.trim() || '';
+          const title = titleMatch?.[1]?.trim() || "";
           results.push({
             label: title
-              ? `Title present (${title.slice(0, 48)}${title.length > 48 ? '…' : ''})`
-              : 'No <title> found',
-            level: title ? 'ok' : 'bad',
+              ? `Title present (${title.slice(0, 48)}${title.length > 48 ? "..." : ""})`
+              : "No title found",
+            level: title ? "ok" : "bad",
           });
           const hasViewport = /name=["']viewport["']/i.test(html);
           results.push({
-            label: hasViewport ? 'Mobile viewport meta present' : 'Missing viewport meta',
-            level: hasViewport ? 'ok' : 'warn',
+            label: hasViewport ? "Mobile viewport meta present" : "Missing viewport meta",
+            level: hasViewport ? "ok" : "warn",
           });
           const hasH1 = /<h1[\s>]/i.test(html);
           results.push({
-            label: hasH1 ? 'Has an H1' : 'No H1 detected',
-            level: hasH1 ? 'ok' : 'warn',
+            label: hasH1 ? "Has an H1" : "No H1 detected",
+            level: hasH1 ? "ok" : "warn",
           });
         }
       } else {
         results.push({
-          label: 'Could not fetch page (CORS or offline) — full report still free on submit',
-          level: 'warn',
+          label: "Could not fetch the page from this browser. Submit for the full report.",
+          level: "warn",
         });
       }
     } catch {
       results.push({
-        label: 'Live fetch blocked — submit for the full free edge report',
-        level: 'warn',
+        label: "Live fetch blocked. Submit for the full report.",
+        level: "warn",
       });
     }
 
     findings = results;
-    status = 'ready';
+    status = "ready";
   }
 
   function onUrlInput(e: Event) {
     const value = (e.target as HTMLInputElement).value;
     url = value;
-    if (status === 'done') status = 'idle';
+    if (status === "done") status = "idle";
     findings = [];
     if (debounce) clearTimeout(debounce);
     const normalized = normalize(value);
@@ -101,16 +101,16 @@
     e.preventDefault();
     const normalized = normalize(url);
     if (!normalized || !email.trim()) {
-      status = 'error';
-      message = 'Website and email are required.';
+      status = "error";
+      message = "Website and email are required.";
       return;
     }
-    status = 'submitting';
-    message = '';
+    status = "submitting";
+    message = "";
     try {
       const res = await fetch(`${API}/api/checkup`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        method: "POST",
+        headers: { "content-type": "application/json" },
         body: JSON.stringify({
           website: normalized,
           name: name.trim() || undefined,
@@ -120,47 +120,46 @@
         }),
       });
       if (!res.ok) throw new Error(await res.text());
-      status = 'done';
-      message = 'Checkup requested. You will get the plain-English report by email.';
+      status = "done";
+      message = "Checkup requested. I send the plain report by email.";
     } catch {
-      // Fallback while Worker is not yet deployed
-      const subject = encodeURIComponent(`Free checkup — ${normalized}`);
+      const subject = encodeURIComponent(`Free checkup: ${normalized}`);
       const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nWebsite: ${normalized}\nNotes: ${notes}\n\nClient findings: ${JSON.stringify(findings)}`
+        `Name: ${name}\nEmail: ${email}\nWebsite: ${normalized}\nNotes: ${notes}\n\nClient findings: ${JSON.stringify(findings)}`,
       );
       window.location.href = `mailto:hello@webrehabstl.com?subject=${subject}&body=${body}`;
-      status = 'done';
-      message = 'Opened an email draft (API offline). Send it to complete the free checkup.';
+      status = "done";
+      message = "The checkup API did not answer. I opened an email draft. Send it to finish the request.";
     }
   }
 </script>
 
 <section class="audit" id="checkup">
-  <div class="audit-card">
-    <p class="eyebrow">Free website checkup</p>
-    <h2>Send your site</h2>
-    <p class="note">Type the URL for instant light checks. Submit for the full free report.</p>
+  <div class="audit-sheet">
+    <p class="kicker">38-point checkup</p>
+    <h2>Send the site address</h2>
+    <p class="note">Light checks run as you type. The full report is free. You keep it either way.</p>
 
     <form onsubmit={onSubmit}>
       <label class="field">
-        <span>Website address *</span>
+        <span>Website address</span>
         <input type="text" name="website" placeholder="yourbusiness.com" autocomplete="url" value={url} oninput={onUrlInput} required />
       </label>
       <label class="field">
         <span>Your name</span>
-        <input type="text" name="name" autocomplete="name" bind:value={name} placeholder="Who should we ask for?" />
+        <input type="text" name="name" autocomplete="name" bind:value={name} />
       </label>
       <label class="field">
-        <span>Email * <small>(for the report)</small></span>
-        <input type="email" name="email" autocomplete="email" bind:value={email} placeholder="you@yourbusiness.com" required />
+        <span>Email for the report</span>
+        <input type="email" name="email" autocomplete="email" bind:value={email} required />
       </label>
       <label class="field">
-        <span>Anything we should know?</span>
-        <textarea name="notes" rows="3" bind:value={notes} placeholder="Optional"></textarea>
+        <span>Anything I should know</span>
+        <textarea name="notes" rows="3" bind:value={notes}></textarea>
       </label>
 
-      {#if status === 'checking'}
-        <p class="status checking">Checking…</p>
+      {#if status === "checking"}
+        <p class="status checking">Checking the address.</p>
       {/if}
 
       {#if findings.length}
@@ -172,77 +171,112 @@
       {/if}
 
       {#if message}
-        <p class="status" class:done={status === 'done'}>{message}</p>
+        <p class="status" class:done={status === "done"} class:error={status === "error"}>{message}</p>
       {/if}
 
-      <button class="btn btn-primary" type="submit" disabled={status === 'submitting'}>
-        {status === 'submitting' ? 'Sending…' : 'Get the full free report'}
+      <button class="btn btn-primary" type="submit" disabled={status === "submitting"}>
+        {status === "submitting" ? "Sending" : "Request the free report"}
       </button>
-      <p class="fine">No cost. No drip. Report is yours either way.</p>
     </form>
   </div>
 </section>
 
 <style>
-  .audit { padding: 2rem 0 3rem; }
-  .audit-card {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    padding: 1.5rem 1.35rem 1.75rem;
-    max-width: 28rem;
+  .audit {
+    padding: 0;
   }
-  .eyebrow {
+
+  .audit-sheet {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    padding: 1.15rem 1.1rem 1.3rem;
+  }
+
+  .kicker {
     margin: 0 0 0.35rem;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    font-weight: 700;
-  }
-  h2 { margin: 0 0 0.4rem; font-size: 1.35rem; }
-  .note { margin: 0 0 1.1rem; color: var(--text-muted); font-size: 0.9rem; }
-  .field {
-    display: grid;
-    gap: 0.35rem;
-    margin-bottom: 0.85rem;
-    font-size: 0.85rem;
     color: var(--text-muted);
   }
-  input, textarea {
+
+  h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.35rem;
+  }
+
+  .note {
+    margin: 0 0 1rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.3rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  input,
+  textarea {
     width: 100%;
-    padding: 0.7rem 0.8rem;
-    border-radius: 0.45rem;
-    border: 1px solid var(--border);
+    min-height: 44px;
+    padding: 0.65rem 0.7rem;
+    border-radius: 2px;
+    border: 1px solid var(--border-strong);
     background: var(--bg);
     color: var(--text);
     font: inherit;
   }
-  input:focus, textarea:focus {
-    outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
-    border-color: var(--accent);
+
+  .status {
+    font-size: 0.9rem;
+    margin: 0 0 0.6rem;
   }
-  .status { font-size: 0.85rem; margin: 0 0 0.6rem; }
-  .checking { color: var(--text-muted); }
-  .done { color: var(--accent); }
+
+  .checking {
+    color: var(--text-muted);
+  }
+
+  .done {
+    color: var(--text);
+  }
+
+  .error {
+    color: var(--signal-text);
+  }
+
   .findings {
     list-style: none;
     padding: 0;
     margin: 0 0 1rem;
-    display: grid;
-    gap: 0.35rem;
+    border-top: 1px solid var(--border-subtle);
   }
+
   .findings li {
-    font-size: 0.85rem;
-    padding: 0.4rem 0.55rem;
-    border-radius: 0.35rem;
-    background: color-mix(in srgb, var(--bg) 80%, transparent);
-    border-left: 3px solid var(--border);
+    font-size: 0.88rem;
+    font-family: var(--font-mono);
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border-subtle);
   }
-  .findings li.ok { border-left-color: var(--accent); }
-  .findings li.warn { border-left-color: var(--warning); }
-  .findings li.bad { border-left-color: var(--danger); }
-  .fine { margin: 0.65rem 0 0; font-size: 0.78rem; color: var(--text-muted); }
-  .btn { width: 100%; }
-  .btn:disabled { opacity: 0.7; cursor: wait; }
+
+  .findings li.ok {
+    color: var(--text);
+  }
+
+  .findings li.warn,
+  .findings li.bad {
+    color: var(--signal-text);
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
 </style>

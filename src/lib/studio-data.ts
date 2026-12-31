@@ -6,7 +6,7 @@ export const studio = {
   site: "https://webrehabstl.com",
   price: 1200,
   description:
-    "Software development and custom web systems for owner-run St. Louis businesses. One direct contact, clear scope and project pricing, and a process built around your schedule — so the site and the systems behind it actually work for you.",
+    "Software development and custom web systems for owner-run St. Louis businesses. One direct contact, clear scope and project pricing, and a process built around your schedule so the site and the systems behind it actually work for you.",
   areas: [
     {
       name: "St. Louis County",
@@ -69,15 +69,15 @@ export const studio = {
       label: "Yours",
       title: "Yours, with room to grow into it",
       body:
-        "Your domain, content, code and accounts stay in your name. Start with what you need now and add more when the business is ready — without being locked into a platform or an agency account.",
+        "Your domain, content, code and accounts stay in your name. Start with what you need now and add more when the business is ready, without being locked into a platform or an agency account.",
       outcome: "Keep control of the site, the systems, and the next steps.",
     },
   ],
   projects: [
     {
-      title: "Hair and extensions clinic — live on its own domain",
+      title: "Hair and extensions clinic, live on its own domain",
       body:
-        "A full clinic site with service pages, a shop section and admin tooling on myhairloss.com (www and admin subdomains live). Built it, and I still look after it — because a site that needs an outsider to babysit it is not really fixed.",
+        "A full clinic site with service pages, a shop section and admin tooling on myhairloss.com (www and admin subdomains live). Built it, and I still look after it, because a site that needs an outsider to babysit it is not really fixed.",
       url: "https://myhairloss.com",
       link: "myhairloss.com",
       shots: [
@@ -88,17 +88,17 @@ export const studio = {
       ],
     },
     {
-      title: "Wildlife photographer — rebuilt so the work comes first",
+      title: "Wildlife photographer, rebuilt so the work comes first",
       body:
-        "My mother photographs wildlife. This is her site — rebuilt for speed and rearranged so the photographs land before the words. Editorial type, dark gallery, full-screen lightbox. Performance and presentation treated as product decisions.",
+        "My mother photographs wildlife. This is her site, rebuilt for speed and rearranged so the photographs land before the words. Editorial type, dark gallery, full-screen lightbox. Performance and presentation treated as product decisions.",
       url: "https://angie-viefhaus.pages.dev",
       link: "angie-viefhaus.pages.dev",
       shots: [{ name: "angie-pages", alt: "Angie Viefhaus photography portfolio" }],
     },
     {
-      title: "Wholesale distributor — store, accounts and checkout",
+      title: "Wholesale distributor, store, accounts and checkout",
       body:
-        "A real store rather than a brochure: product catalogue, brand browse, customer accounts, card payments and email notifications for a distributor in Florissant. The parts that usually break are accounts, money and notifications — this one handles all three.",
+        "A real store rather than a brochure: product catalogue, brand browse, customer accounts, card payments and email notifications for a distributor in Florissant. The parts that usually break are accounts, money and notifications. This one handles all three.",
       url: "https://kananenterprises.vercel.app/united",
       link: "kananenterprises.vercel.app/united",
       shots: [
@@ -169,10 +169,10 @@ export const estimatorQuestions = [
     id: "taking-work",
     line: "systems",
     ask: "Do you want the site to be taking work for you?",
-    help: "Bookings, quotes, or card payments — while you are busy, not after.",
+    help: "Bookings, quotes, or card payments while you are busy, not after.",
     options: [
-      { label: "Yes — bookings and quotes", weight: { systems: 3 } },
-      { label: "Yes — taking card payments", weight: { systems: 3 } },
+      { label: "Yes, bookings and quotes", weight: { systems: 3 } },
+      { label: "Yes, taking card payments", weight: { systems: 3 } },
       { label: "No, it just needs to look right", weight: {} },
     ],
   },

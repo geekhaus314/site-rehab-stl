@@ -1,13 +1,17 @@
 ---
+import BrandMark from "../components/BrandMark.astro";
+
 interface Props {
   title?: string;
   description?: string;
 }
 
 const {
-  title = 'Web Rehab STL — Website checkup & repair in St. Louis',
-  description = 'Free website checkup for St. Louis small businesses. Plain report, fixed quotes, and a phone number that reaches a person.',
+  title = "Web Rehab STL. Website repair in St. Louis, St. Charles, and Florissant",
+  description = "I fix small-business websites in St. Louis, St. Charles, and Florissant. Flat rates, written quotes, and a phone that reaches me.",
 } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <!doctype html>
@@ -16,61 +20,60 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0b0c10" />
+    <meta name="theme-color" content="#12151c" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <title>{title}</title>
 
-    <!-- Pre-paint theme restore (pwnhaus pattern). Prevents default-theme flash. -->
     <script is:inline>
       (function () {
         var THEMES = {
-          nocturne: '#0b0c10',
-          matrix: '#020603',
-          cyan: '#030a12',
-          paper: '#f0e8d2',
-          blueprint: '#08234a'
+          nocturne: "#12151c",
+          matrix: "#041006",
+          cyan: "#07141f",
+          paper: "#f5f1e8",
+          blueprint: "#08234a",
         };
         try {
-          var saved = localStorage.getItem('site_theme');
+          var saved = localStorage.getItem("site_theme");
           if (saved && Object.prototype.hasOwnProperty.call(THEMES, saved)) {
-            document.documentElement.setAttribute('data-theme', saved);
+            document.documentElement.setAttribute("data-theme", saved);
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', THEMES[saved]);
+            if (meta) meta.setAttribute("content", THEMES[saved]);
           }
-          var fx = localStorage.getItem('site_theme_fx');
-          if (fx === 'off' || fx === 'on') {
-            document.documentElement.setAttribute('data-theme-fx', fx);
+          var fx = localStorage.getItem("site_theme_fx");
+          if (fx === "off" || fx === "on") {
+            document.documentElement.setAttribute("data-theme-fx", fx);
           }
         } catch (e) {}
       })();
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <slot name="head" />
     <script src="/theme-engine.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="/">
-          <span class="brand-mark">WR</span>
-          <span class="brand-text">Web Rehab STL</span>
+          <BrandMark />
+          <span class="brand-text">
+            <span class="brand-name">Web Rehab STL</span>
+            <span class="brand-place">St. Louis shop</span>
+          </span>
         </a>
-        <nav class="nav">
-          <a href="/services">Services</a>
-          <a href="/work">Work</a>
-          <a href="/#checkup">Free checkup</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/services" aria-current={path === "/services" ? "page" : undefined}>Services</a>
+          <a href="/work" aria-current={path === "/work" ? "page" : undefined}>Work</a>
+          <a href="/trust" aria-current={path === "/trust" ? "page" : undefined}>Trust</a>
+          <a href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Contact</a>
+          <a href="/#checkup">Checkup</a>
           <a class="phone" href="tel:+16364483574">(636) 448-3574</a>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <slot />
     </main>
 
@@ -78,12 +81,13 @@ const {
       <div class="wrap footer-inner">
         <div>
           <strong>Web Rehab STL</strong>
-          <p>Website audits, repairs, rebuilds, and local-search setup for St. Louis small businesses.</p>
+          <p>I repair and rebuild small-business websites in St. Louis, St. Charles, and Florissant.</p>
         </div>
         <div>
-          <p><a href="tel:+16364483574">(636) 448-3574</a></p>
+          <p><a class="phone" href="tel:+16364483574">(636) 448-3574</a></p>
           <p><a href="mailto:hello@webrehabstl.com">hello@webrehabstl.com</a></p>
-          <p class="muted">Florissant · St. Louis metro</p>
+          <p>St. Louis · St. Charles · Florissant</p>
+          <p><a href="/trust">Written guarantees</a></p>
         </div>
       </div>
       <div class="wrap footer-bottom">
@@ -94,103 +98,6 @@ const {
   </body>
 </html>
 
-<style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: color-mix(in srgb, var(--page) 92%, transparent);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.85rem 0;
-    gap: 1rem;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--text);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: var(--radius-sm);
-    background: var(--accent);
-    color: var(--accent-contrast, #04120e);
-    font-size: 0.75rem;
-    font-weight: 800;
-  }
-
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    font-size: 0.9rem;
-  }
-
-  .nav a {
-    color: var(--text-muted);
-    text-decoration: none;
-  }
-
-  .nav a:hover {
-    color: var(--text);
-  }
-
-  .nav .phone {
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  .site-footer {
-    border-top: 1px solid var(--border);
-    margin-top: 4rem;
-    padding: 2.5rem 0 1.5rem;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-  }
-
-  .footer-inner {
-    display: grid;
-    gap: 1.5rem;
-    grid-template-columns: 1.4fr 1fr;
-    margin-bottom: 1.5rem;
-  }
-
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.8rem;
-  }
-
-  .muted {
-    color: var(--text-muted);
-  }
-
-  @media (max-width: 720px) {
-    .nav a:not(.phone) {
-      display: none;
-    }
-    .footer-inner {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
-
 <style is:global>
-  @import '../styles/global.css';
+  @import "../styles/global.css";
 </style>

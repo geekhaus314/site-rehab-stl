@@ -1,0 +1,121 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const guarantees = [
+  {
+    n: "01",
+    title: "Written fixed-price quote",
+    body: "You get the scope, the day count, and the price in writing before I start. The number does not move unless you add work.",
+  },
+  {
+    n: "02",
+    title: "100% client ownership",
+    body: "Domain, content, code, and accounts stay in your name. If you hire someone else later, they can take the files.",
+  },
+  {
+    n: "03",
+    title: "30-day warranty",
+    body: "If something I changed breaks in the first 30 days, I repair that work at no extra charge.",
+  },
+  {
+    n: "04",
+    title: "Free 38-point checkup",
+    body: "Send the address. I send a plain report. You can keep the report and hire someone else.",
+  },
+  {
+    n: "05",
+    title: "Repair before rebuild",
+    body: "If the current site can be fixed, I quote the repair. I do not push a rebuild to make a larger ticket.",
+  },
+  {
+    n: "06",
+    title: "SEO-safe migrations",
+    body: "When a URL has to move, I map the old address to the new one and put a 301 in place before launch.",
+  },
+];
+---
+
+<BaseLayout
+  title="Written guarantees | Web Rehab STL"
+  description="Fixed-price quotes, client ownership, a 30-day warranty, a free 38-point checkup, repair before rebuild, and SEO-safe migrations."
+>
+  <section class="wrap page-head spine">
+    <p class="page-kicker">Trust</p>
+    <h1>Six guarantees, written down.</h1>
+    <p class="lede">
+      These are the rules I work under in St. Louis, St. Charles, and Florissant.
+      If a line here is wrong, call <a class="phone" href="tel:+16364483574">(636) 448-3574</a> and tell me.
+    </p>
+  </section>
+
+  <section class="wrap">
+    <ol class="guarantee-list">
+      {
+        guarantees.map((item) => (
+          <li>
+            <p class="num">{item.n}</p>
+            <div>
+              <h2>{item.title}</h2>
+              <p>{item.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="cta">
+      <a class="btn btn-primary" href="/#checkup">Start the free checkup</a>
+      <a class="btn-text" href="/contact">Send a work request</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding: 2.4rem 0 1rem;
+  }
+
+  .guarantee-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .guarantee-list li {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .guarantee-list h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.25rem;
+  }
+
+  .guarantee-list p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .num {
+    margin: 0.2rem 0 0;
+    color: var(--signal-text);
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.5rem 0 0.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .guarantee-list li {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+  }
+</style>
