@@ -5,5 +5,13 @@
     "paths": {
       "@/*": ["src/*"]
     }
-  }
+  },
+  "exclude": [
+    "src/app",
+    "src/components/*.tsx",
+    "workers",
+    "astro-tmp",
+    "next.config.ts",
+    "dist"
+  ]
 }

@@ -43,8 +43,7 @@
 </script>
 
 <section class="pricing wrap" id="pricing" aria-labelledby="pricing-heading">
-  <p class="page-kicker">Rate sheet / four jobs only</p>
-  <h2 id="pricing-heading">Flat rates. Days on the ticket.</h2>
+  <h2 id="pricing-heading">Flat rates, with the days on each job.</h2>
   <p class="lede">
     Four jobs I take as written work orders. The price is the price unless the site needs a different scope, and I say that before I start.
   </p>

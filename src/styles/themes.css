@@ -8,7 +8,8 @@
   --transition-speed: 180ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --font-display: "Fraunces", "Iowan Old Style", Palatino, serif;
+  --font-display: "Inter", "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", Palatino, serif;
   --font-body: "Source Sans 3", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 
@@ -35,29 +36,29 @@
 html[data-theme="nocturne"] {
   color-scheme: dark;
 
-  --paper: #12151c;
-  --ink: #f3f0e8;
-  --signal: #ff6a4d;
-  --signal-ink: #11151c;
-  --signal-text: #ff6a4d;
+  --paper: #050608;
+  --ink: #ece7e0;
+  --signal: #a51d37;
+  --signal-ink: #fff7f4;
+  --signal-text: #e33d5c;
 
-  --bg-canvas: #12151c;
-  --bg-surface: #181c25;
-  --bg-glass: #181c25;
-  --bg-elevated: #1d222c;
+  --bg-canvas: #050608;
+  --bg-surface: #0b0d10;
+  --bg-glass: #0b0d10;
+  --bg-elevated: #12151a;
 
-  --border-subtle: #3a4150;
-  --border-strong: #c8c2b4;
-  --border-accent: #ff6a4d;
+  --border-subtle: #2a2d33;
+  --border-strong: #cfc8be;
+  --border-accent: #e33d5c;
 
-  --text-primary: #f3f0e8;
-  --text-secondary: #d2cdc2;
-  --text-muted: #b7b1a4;
+  --text-primary: #ece7e0;
+  --text-secondary: #d2cdc6;
+  --text-muted: #b0aaa3;
 
-  --accent-primary: #ff6a4d;
-  --accent-hover: #ff866e;
-  --accent-soft: #2a1c1a;
-  --accent-contrast: #11151c;
+  --accent-primary: #a51d37;
+  --accent-hover: #c42848;
+  --accent-soft: #2a1016;
+  --accent-contrast: #fff7f4;
 
   --canvas-bg-image: none;
   --canvas-bg-size: auto;
@@ -350,19 +351,21 @@ html[data-theme] .card {
    Theme switcher dock
    -------------------------------------------------------------------------- */
 .theme-dock {
-  position: fixed;
-  right: 12px;
-  bottom: 12px;
-  z-index: 10000;
+  position: static;
+  z-index: 2;
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-start;
   gap: 6px;
-  max-width: calc(100vw - 16px);
-  overflow-x: auto;
-  padding: 6px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 8px 12px;
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
+  border-left: 0;
+  border-right: 0;
   border-radius: 0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -401,20 +404,6 @@ html[data-theme] .card {
 .theme-dock button:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
-}
-
-@media (max-width: 1023px) {
-  .theme-dock {
-    position: static;
-    right: auto;
-    bottom: auto;
-    max-width: none;
-    width: 100%;
-    margin: 0;
-    border-left: 0;
-    border-right: 0;
-    justify-content: flex-start;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

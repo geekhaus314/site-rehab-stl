@@ -2,28 +2,29 @@
 @import "./themes.css";
 
 html {
-  --bg-canvas: #12151c;
-  --bg-surface: #181c25;
-  --bg-glass: #181c25;
-  --bg-elevated: #1d222c;
-  --border-subtle: #3a4150;
-  --border-strong: #c8c2b4;
-  --border-accent: #ff6a4d;
-  --text-primary: #f3f0e8;
-  --text-secondary: #d2cdc2;
-  --text-muted: #b7b1a4;
-  --accent-primary: #ff6a4d;
-  --accent-hover: #ff866e;
-  --accent-soft: #2a1c1a;
-  --accent-contrast: #11151c;
+  --bg-canvas: #050608;
+  --bg-surface: #0b0d10;
+  --bg-glass: #0b0d10;
+  --bg-elevated: #12151a;
+  --border-subtle: #2a2d33;
+  --border-strong: #cfc8be;
+  --border-accent: #e33d5c;
+  --text-primary: #ece7e0;
+  --text-secondary: #d2cdc6;
+  --text-muted: #b0aaa3;
+  --accent-primary: #a51d37;
+  --accent-hover: #c42848;
+  --accent-soft: #2a1016;
+  --accent-contrast: #fff7f4;
   --font-body: "Source Sans 3", "Segoe UI", sans-serif;
-  --font-display: "Fraunces", "Iowan Old Style", Palatino, serif;
+  --font-display: "Inter", "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", Palatino, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --paper: #12151c;
-  --ink: #f3f0e8;
-  --signal: #ff6a4d;
-  --signal-ink: #11151c;
-  --signal-text: #ff6a4d;
+  --paper: #050608;
+  --ink: #ece7e0;
+  --signal: #a51d37;
+  --signal-ink: #fff7f4;
+  --signal-text: #e33d5c;
   --bg: var(--bg-canvas);
   --text: var(--text-primary);
   --accent: var(--accent-primary);
@@ -53,7 +54,6 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  padding-bottom: 5.5rem;
   font-size: 1.0625rem;
 }
 
@@ -96,14 +96,22 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
   font-weight: 700;
   color: var(--text);
 }
 
+h1 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--signal-text);
+}
+
 h1 {
-  font-size: clamp(2.35rem, 5vw, 3.6rem);
+  font-size: clamp(2.5rem, 6vw, 4.4rem);
   margin: 0 0 1rem;
 }
 
@@ -188,11 +196,81 @@ p,
 
 .page-kicker {
   margin: 0 0 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--text-muted);
+}
+
+.ticker {
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--signal);
+  color: var(--signal-ink);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.65rem 0;
+}
+
+.ticker-track {
+  display: inline-flex;
+  width: max-content;
+  animation: ticker-scroll 28s linear infinite;
+}
+
+.ticker-track span {
+  font: 600 0.95rem var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  padding-right: 2.5rem;
+}
+
+@keyframes ticker-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  margin: 0 0 1.5rem;
+}
+
+.stat-row div {
+  padding: 1rem 0.9rem;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.stat-row div:last-child { border-right: 0; }
+
+.stat-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--signal-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .stat-row div:nth-child(2) { border-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
 }
 
 .rule-list {
@@ -221,6 +299,10 @@ p,
   justify-content: space-between;
   gap: 1rem;
   padding: 0.7rem 0;
+}
+
+.chip-row {
+  padding: 0 0 0.7rem;
 }
 
 .brand {
@@ -405,7 +487,6 @@ html[data-theme="locker"] .rate-row {
 }
 
 @media (max-width: 768px) {
-  body { padding-bottom: 0; }
   .nav { display: none; }
   .header-inner { align-items: center; }
   .footer-inner,

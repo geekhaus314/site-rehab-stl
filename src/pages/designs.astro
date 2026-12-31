@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SpecAccordion from "../components/SpecAccordion.svelte";
+import { designConcepts } from "../lib/studio-data";
+
+const notes = [
+  { id: "look", title: "The look follows the business", body: "A clinic, a trade, and a shop do not need the same first screen. The direction changes the layout, not the job of the site." },
+  { id: "rate", title: "The rate still comes from the sheet", body: "These snapshots are directions, not a second price list. The posted rates stay on the services page." },
+  { id: "own", title: "You keep the files", body: "Domain, content, and accounts stay in your name after the job." },
+];
+---
+
+<BaseLayout
+  title="Design directions | Web Rehab STL"
+  description="Starting design directions for St. Louis repair and rebuild work. The posted rates stay on the services page."
+>
+  <section class="wrap page-head spine" data-spy="Designs">
+    <h1>Concept snapshots, not a second price list.</h1>
+    <p class="lede">
+      These are concept snapshots, not live client sites. The live work is on the work page.
+      The package is still one of the four posted rates unless the checkup says otherwise.
+    </p>
+  </section>
+
+  <section class="wrap concepts" data-spy="Snapshots">
+    {designConcepts.map((concept) => (
+      <article>
+        <!-- MEDIA_SOURCE: /mockups/{concept.image} | LICENSE: owner project capture | CREATOR: Web Rehab STL -->
+        <img src={`/mockups/${concept.image}`} alt={concept.alt} width="1200" height="750" loading="lazy" />
+        <h2>{concept.title}</h2>
+        <p>{concept.summary}</p>
+      </article>
+    ))}
+  </section>
+
+  <section class="wrap" data-spy="Notes">
+    <h2>How a direction becomes a job</h2>
+    <SpecAccordion client:load items={notes} label="Design notes" />
+    <p class="cta">
+      <a class="btn btn-primary" href="/services">See the flat rates</a>
+      <a class="btn-text" href="/contact">Send a work request</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head, .concepts, .cta { padding: 2.4rem 0 1rem; }
+  .concepts { display: grid; gap: 1.5rem; }
+  .concepts article { border-top: 1px solid var(--border-strong); padding-top: 1rem; }
+  .concepts img { width: 100%; height: auto; border: 1px solid var(--border-subtle); }
+  .concepts p { color: var(--text-muted); }
+  .cta { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  @media (min-width: 768px) {
+    .concepts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .concepts h2 { font-size: 1.7rem; }
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SpecAccordion from "../components/SpecAccordion.svelte";
+import { studio } from "../lib/studio-data";
+
+const notes = [
+  { id: "direct", title: "You talk to the person doing the work", body: "No account manager and no handoff. If something breaks, you know who answers the phone." },
+  { id: "plain", title: "Plain English on the decisions", body: "I handle the design and the repair. I bring you in when a decision is yours to make." },
+  { id: "visit", title: "In person when that helps", body: "If you are local I will come out and talk it through before you spend anything." },
+];
+---
+
+<BaseLayout
+  title="About Jake Viefhaus | Web Rehab STL"
+  description="Jake Viefhaus repairs and rebuilds small-business websites from Florissant, Missouri."
+>
+  <section class="wrap about-grid" data-spy="About">
+    <figure class="portrait">
+      <!-- MEDIA_SOURCE: /about/jake-viefhaus.webp | LICENSE: owner-supplied | CREATOR: Jake Viefhaus -->
+      <img
+        src="/about/jake-viefhaus.webp"
+        alt="Jake Viefhaus in his St. Louis beanie, looking to the side."
+        width="576"
+        height="720"
+      />
+      <figcaption>
+        <strong>Jake Viefhaus</strong>
+        <span>Florissant, Missouri</span>
+      </figcaption>
+    </figure>
+    <div class="spine">
+      <h1>Jake Viefhaus, Florissant.</h1>
+      <p class="lede">
+        I am a full-stack developer in Florissant, Missouri.
+        I am enrolled at Colorado Technical University in the B.S. Computer Science / Cybersecurity Engineering program, and I am transferring to Webster University.
+        I check a site, write the quote, and do the repair myself.
+      </p>
+      <p>
+        We agree on what matters first. I keep the technical details in plain English.
+        There is no account-manager handoff and no new platform for you to babysit.
+      </p>
+      <p>
+        <a class="phone" href="tel:+16364483574">(636) 448-3574</a>
+        or
+        <a href="mailto:hello@webrehabstl.com">hello@webrehabstl.com</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap" data-spy="How I work">
+    <h2>How the work runs</h2>
+    <SpecAccordion client:load items={notes} label="How the work runs" />
+  </section>
+
+  <section class="wrap areas" data-spy="Areas">
+    <h2>Based in Florissant. Working both sides of the river.</h2>
+    <p class="lede">The counties around St. Louis, out past Warrenton, and over into Illinois.</p>
+    <div class="area-grid">
+      {studio.areas.map((area) => (
+        <article>
+          <h3>{area.name}</h3>
+          <p>{area.places.join(", ")}</p>
+        </article>
+      ))}
+    </div>
+    <p><a class="btn btn-primary" href="/contact">Send a work request</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
+    gap: 2rem;
+    padding: 2.4rem 0 1.5rem;
+    align-items: start;
+  }
+  .portrait { margin: 0; border: 1px solid var(--border-strong); background: var(--bg-surface); }
+  .portrait img { display: block; width: 100%; height: auto; }
+  .portrait figcaption { display: grid; gap: 0.2rem; padding: 0.8rem 0.9rem 1rem; }
+  .portrait span { color: var(--text-muted); font-size: 0.95rem; }
+  .areas { padding: 1rem 0 1.5rem; }
+  .area-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .area-grid article { border-top: 1px solid var(--border-strong); padding-top: 0.7rem; }
+  .area-grid p { color: var(--text-muted); }
+  @media (max-width: 768px) {
+    .about-grid, .area-grid { grid-template-columns: 1fr; }
+  }
+</style>

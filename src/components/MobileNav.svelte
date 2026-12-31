@@ -55,9 +55,11 @@
     <nav class="drawer" id="site-drawer" bind:this={panel} aria-label="Site">
       <a href="/services" onclick={close}>Services</a>
       <a href="/work" onclick={close}>Work</a>
+      <a href="/about" onclick={close}>About</a>
       <a href="/trust" onclick={close}>Trust</a>
       <a href="/contact" onclick={close}>Contact</a>
       <a href="/#checkup" onclick={close}>Checkup</a>
+      <a href="/hive/hunt" onclick={close}>Hidden messages</a>
       <a class="phone" href="tel:+16364483574">(636) 448-3574</a>
     </nav>
   {/if}

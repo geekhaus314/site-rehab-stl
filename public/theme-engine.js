@@ -6,10 +6,10 @@
   const DEFAULT_THEME = "nocturne";
 
   const THEMES = Object.freeze({
-    nocturne: { label: "Nocturne", color: "#0b0c10" },
-    matrix: { label: "Matrix", color: "#020603" },
-    cyan: { label: "Cyan", color: "#030a12" },
-    paper: { label: "Paper", color: "#f0e8d2" },
+    nocturne: { label: "Nocturne", color: "#050608" },
+    matrix: { label: "Matrix", color: "#041006" },
+    cyan: { label: "Cyan Field", color: "#07141f" },
+    paper: { label: "Paper", color: "#f5f1e8" },
     blueprint: { label: "Blueprint", color: "#08234a" },
     locker: { label: "Locker", color: "#243028" },
   });
@@ -73,7 +73,7 @@
       document.body.appendChild(doodles);
     }
 
-    if (!document.querySelector(".theme-dock")) {
+    if (!document.querySelector(".theme-dock") && !document.querySelector(".theme-chips")) {
       const dock = document.createElement("nav");
       dock.className = "theme-dock";
       dock.setAttribute("aria-label", "Theme switcher");
@@ -93,7 +93,9 @@
       fxBtn.addEventListener("click", () => setFx(activeFx === "on" ? "off" : "on"));
       dock.appendChild(fxBtn);
 
-      document.body.appendChild(dock);
+      const footer = document.querySelector(".site-footer");
+      if (footer) footer.before(dock);
+      else document.body.appendChild(dock);
     }
 
     syncUI();

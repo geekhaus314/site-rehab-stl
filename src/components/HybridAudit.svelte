@@ -1,201 +1,293 @@
 <script lang="ts">
-  let url = $state("");
+  type Status = "idle" | "scanning" | "scanned" | "submitting" | "success" | "error";
+
+  interface ScanFinding {
+    code: string;
+    label: string;
+    detail: string;
+    quote: string;
+  }
+
+  interface ScanResult {
+    url: string;
+    title: string;
+    reachable: boolean;
+    health: number | null;
+    summary: string;
+    findings: ScanFinding[];
+    note: string;
+  }
+
+  let status = $state<Status>("idle");
+  let message = $state("");
+  let consent = $state(false);
   let name = $state("");
   let email = $state("");
+  let website = $state("");
   let notes = $state("");
-  let status = $state<"idle" | "checking" | "ready" | "submitting" | "done" | "error">("idle");
-  let findings = $state<{ label: string; level: "ok" | "warn" | "bad" }[]>([]);
-  let message = $state("");
-  let fieldError = $state("");
-  let debounce: ReturnType<typeof setTimeout> | null = null;
+  let companyWebsite = $state("");
+  let scan = $state<ScanResult | null>(null);
+  let followUpOpen = $state(false);
+  let errors = $state<{ website?: string; name?: string; email?: string; consent?: string }>({});
 
-  const API = import.meta.env.PUBLIC_API_URL || "https://webrehabstl-api.geekhaus314.workers.dev";
+  const isBusy = $derived(status === "submitting" || status === "scanning");
+  const showFollowUp = $derived(followUpOpen || scan !== null || status === "error");
 
-  function normalize(input: string) {
-    let u = input.trim();
-    if (!u) return "";
-    if (!/^https?:\/\//i.test(u)) u = "https://" + u;
-    try {
-      return new URL(u).href;
-    } catch {
-      return "";
-    }
+  function reset() {
+    status = "idle";
+    message = "";
+    consent = false;
+    name = "";
+    email = "";
+    website = "";
+    notes = "";
+    scan = null;
+    followUpOpen = false;
+    errors = {};
   }
 
-  async function runLightAudit(target: string) {
-    status = "checking";
-    findings = [];
-    const results: typeof findings = [];
-
-    results.push({
-      label: target.startsWith("https://") ? "Uses HTTPS" : "Not on HTTPS",
-      level: target.startsWith("https://") ? "ok" : "bad",
-    });
-
-    try {
-      const controller = new AbortController();
-      const t = setTimeout(() => controller.abort(), 4500);
-      const res = await fetch(target, {
-        method: "GET",
-        mode: "cors",
-        signal: controller.signal,
-        redirect: "follow",
-      }).catch(() => null);
-      clearTimeout(t);
-
-      if (res) {
-        results.push({
-          label: res.ok ? `Responds (${res.status})` : `Responded with ${res.status}`,
-          level: res.ok ? "ok" : "warn",
-        });
-        const ct = res.headers.get("content-type") || "";
-        if (ct.includes("text/html")) {
-          const html = await res.text();
-          const titleMatch = html.match(/<title[^>]*>([^<]*)<\/title>/i);
-          const title = titleMatch?.[1]?.trim() || "";
-          results.push({
-            label: title
-              ? `Title present (${title.slice(0, 48)}${title.length > 48 ? "..." : ""})`
-              : "No title found",
-            level: title ? "ok" : "bad",
-          });
-          const hasViewport = /name=["']viewport["']/i.test(html);
-          results.push({
-            label: hasViewport ? "Mobile viewport meta present" : "Missing viewport meta",
-            level: hasViewport ? "ok" : "warn",
-          });
-          const hasH1 = /<h1[\s>]/i.test(html);
-          results.push({
-            label: hasH1 ? "Has an H1" : "No H1 detected",
-            level: hasH1 ? "ok" : "warn",
-          });
-        }
-      } else {
-        results.push({
-          label: "Could not fetch the page from this browser. Submit for the full report.",
-          level: "warn",
-        });
-      }
-    } catch {
-      results.push({
-        label: "Live fetch blocked. Submit for the full report.",
-        level: "warn",
-      });
-    }
-
-    findings = results;
-    status = "ready";
+  function validateScan() {
+    const next: typeof errors = {};
+    if (!website.trim()) next.website = "Enter the website address to check.";
+    errors = next;
+    return Object.keys(next).length === 0;
   }
 
-  function onUrlInput(e: Event) {
-    const value = (e.target as HTMLInputElement).value;
-    url = value;
-    if (status === "done") status = "idle";
-    findings = [];
-    if (debounce) clearTimeout(debounce);
-    const normalized = normalize(value);
-    if (!normalized) return;
-    debounce = setTimeout(() => runLightAudit(normalized), 550);
+  function validateFollowUp() {
+    const next: typeof errors = {};
+    if (!website.trim()) next.website = "Enter the website address to check.";
+    if (!name.trim()) next.name = "Enter the name I should use.";
+    if (!email.trim()) next.email = "Enter an email for the report.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = "Enter an email with an @ and a domain.";
+    if (!consent) next.consent = "Confirm that the report may be emailed to you.";
+    errors = next;
+    return Object.keys(next).length === 0;
   }
 
-  async function onSubmit(e: Event) {
-    e.preventDefault();
-    const normalized = normalize(url);
-    if (!normalized || !email.trim()) {
+  $effect(() => {
+    if (typeof window === "undefined") return;
+    const onCheckup = (event: Event) => {
+      const detail = (event as CustomEvent<{ url?: string }>).detail;
+      if (!detail?.url) return;
+      website = detail.url;
+      void runScan();
+    };
+    window.addEventListener("webrehab:checkup", onCheckup);
+    return () => window.removeEventListener("webrehab:checkup", onCheckup);
+  });
+
+  async function runScan() {
+    if (!validateScan()) {
       status = "error";
-      fieldError = !normalized ? "Enter a website address." : "Enter an email for the report.";
-      message = "Fix the marked fields, then send again.";
+      message = "Fix the marked fields, then run the report again.";
       return;
     }
-    fieldError = "";
+
+    status = "scanning";
+    message = "";
+    scan = null;
+
+    try {
+      const response = await fetch("/api/checkup/scan", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ website, company_website: companyWebsite }),
+      });
+      const body = (await response.json().catch(() => null)) as (ScanResult & { error?: string }) | null;
+      if (!response.ok) {
+        status = "error";
+        message = body?.error || "The instant check could not finish. Try again, or skip to the hand review.";
+        followUpOpen = true;
+        return;
+      }
+      scan = body as ScanResult;
+      status = "scanned";
+      followUpOpen = true;
+    } catch {
+      status = "error";
+      message = "The instant check could not finish. Try again, or skip to the hand review.";
+      followUpOpen = true;
+    }
+  }
+
+  function skipToHandReview() {
+    followUpOpen = true;
+    if (status === "idle") status = "scanned";
+  }
+
+  async function handleSubmit(event: Event) {
+    event.preventDefault();
+    if (status === "submitting") return;
+    if (!validateFollowUp()) {
+      status = "error";
+      message = "Fix the marked fields, then send again.";
+      followUpOpen = true;
+      return;
+    }
+
     status = "submitting";
     message = "";
+
     try {
-      const res = await fetch(`${API}/api/checkup`, {
+      const response = await fetch("/api/checkup", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          website: normalized,
-          name: name.trim() || undefined,
+          name: name.trim(),
           email: email.trim(),
-          notes: notes.trim() || undefined,
-          clientFindings: findings,
+          website: website.trim(),
+          message: notes.trim(),
+          company_website: companyWebsite.trim(),
+          consent,
+          findings: scan?.findings ?? [],
+          source: typeof window === "undefined" ? "" : new URLSearchParams(window.location.search).get("utm_source") ?? "",
+          page: typeof window === "undefined" ? "" : window.location.href,
         }),
       });
-      if (!res.ok) throw new Error(await res.text());
-      status = "done";
-      message = "Checkup requested. I send the plain report by email.";
+      const body = (await response.json().catch(() => null)) as { message?: string; error?: string } | null;
+      if (!response.ok && response.status !== 202) {
+        status = "error";
+        message = body?.error || "The request did not save. Try again, or call (636) 448-3574.";
+        return;
+      }
+      status = "success";
+      message = body?.message || "Checkup request received. The report goes to your email.";
     } catch {
-      const subject = encodeURIComponent(`Free checkup: ${normalized}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nWebsite: ${normalized}\nNotes: ${notes}\n\nClient findings: ${JSON.stringify(findings)}`,
-      );
-      window.location.href = `mailto:hello@webrehabstl.com?subject=${subject}&body=${body}`;
-      status = "done";
-      message = "The checkup API did not answer. I opened an email draft. Send it to finish the request.";
+      status = "error";
+      message = "The request did not save. Try again, or call (636) 448-3574.";
     }
   }
 </script>
 
 <section class="audit" id="checkup">
   <div class="audit-sheet">
-    <p class="kicker">38-point checkup</p>
     <h2>Send the site address</h2>
-    <p class="note">Light checks run as you type. The full report is free. You keep it either way.</p>
+    <p class="note">The instant report needs only the address. The hand review is optional after that.</p>
 
-    <form onsubmit={onSubmit}>
-      <label class="field">
-        <span>Website address</span>
-        <input type="text" name="website" placeholder="yourbusiness.com" autocomplete="url" value={url} oninput={onUrlInput} required />
-      </label>
-      <label class="field">
-        <span>Your name</span>
-        <input type="text" name="name" autocomplete="name" bind:value={name} />
-      </label>
-      <label class="field">
-        <span>Email for the report</span>
-        <input type="email" name="email" autocomplete="email" bind:value={email} required />
-      </label>
-      <label class="field">
-        <span>Anything I should know</span>
-        <textarea name="notes" rows="3" bind:value={notes}></textarea>
-      </label>
+    {#if status === "success"}
+      <div class="success" role="status" aria-live="polite">
+        <h3>Follow-up requested</h3>
+        <p>{message}</p>
+        <p>
+          Need a reply quickly? Email
+          <a href="mailto:hello@webrehabstl.com">hello@webrehabstl.com</a>
+          or call
+          <a class="phone" href="tel:+16364483574">(636) 448-3574</a>.
+        </p>
+        <button class="btn btn-ghost" type="button" onclick={reset}>Request another checkup</button>
+      </div>
+    {:else}
+      <form onsubmit={handleSubmit} novalidate>
+        <label class="field">
+          <span>Website address</span>
+          <input
+            type="text"
+            name="website"
+            placeholder="yourbusiness.com"
+            autocomplete="url"
+            bind:value={website}
+            aria-invalid={errors.website ? "true" : "false"}
+            aria-describedby={errors.website ? "err-website" : undefined}
+          />
+          {#if errors.website}<span class="field-error" id="err-website">{errors.website}</span>{/if}
+        </label>
 
-      {#if status === "checking"}
-        <p class="status checking">Checking the address.</p>
-      {/if}
+        <div class="scan-row">
+          <button class="btn btn-primary" type="button" onclick={runScan} disabled={isBusy}>
+            {status === "scanning" ? "Checking the homepage" : "Run the instant report"}
+          </button>
+          <p class="scan-note">Automated first look. No email required.</p>
+          {#if !showFollowUp}
+            <button class="btn-text" type="button" onclick={skipToHandReview}>Skip to the hand review</button>
+          {/if}
+        </div>
 
-      {#if findings.length}
-        <ul class="findings">
-          {#each findings as f}
-            <li class={f.level}>{f.label}</li>
-          {/each}
-        </ul>
-      {/if}
+        {#if scan}
+          <section class="report" aria-live="polite">
+            <h3>{scan.title || scan.url}</h3>
+            <p>{scan.summary}</p>
+            {#if scan.findings.length}
+              <ol class="findings">
+                {#each scan.findings as finding (finding.code + finding.label)}
+                  <li>
+                    <strong>{finding.label}</strong>
+                    <span>{finding.quote || finding.detail}</span>
+                  </li>
+                {/each}
+              </ol>
+            {:else}
+              <p>No automated homepage findings were recorded.</p>
+            {/if}
+            <p class="scan-note">{scan.note}</p>
+          </section>
+        {/if}
 
-      {#if fieldError}
-        <p class="status error" id="checkup-error">{fieldError}</p>
-      {/if}
-      <p class="status" class:done={status === "done"} class:error={status === "error"} aria-live="polite">{message}</p>
+        <label class="hp" aria-hidden="true">
+          Company website
+          <input type="text" name="company_website" tabindex="-1" autocomplete="off" bind:value={companyWebsite} />
+        </label>
 
-      <button class="btn btn-primary" type="submit" disabled={status === "submitting"}>
-        {status === "submitting" ? "Sending" : "Request the free report"}
-      </button>
-    </form>
+        {#if showFollowUp}
+          <p class="follow">Want a hand review? Leave a name and email.</p>
+
+          <label class="field">
+            <span>Your name</span>
+            <input
+              type="text"
+              name="name"
+              autocomplete="name"
+              bind:value={name}
+              aria-invalid={errors.name ? "true" : "false"}
+              aria-describedby={errors.name ? "err-name" : undefined}
+            />
+            {#if errors.name}<span class="field-error" id="err-name">{errors.name}</span>{/if}
+          </label>
+
+          <label class="field">
+            <span>Email for the report</span>
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              bind:value={email}
+              aria-invalid={errors.email ? "true" : "false"}
+              aria-describedby={errors.email ? "err-email" : undefined}
+            />
+            {#if errors.email}<span class="field-error" id="err-email">{errors.email}</span>{/if}
+          </label>
+
+          <label class="field">
+            <span>Anything I should know</span>
+            <textarea name="notes" rows="3" bind:value={notes}></textarea>
+          </label>
+
+          <label class="consent">
+            <input type="checkbox" bind:checked={consent} />
+            <span>Web Rehab STL may email the checkup report to me. No newsletter.</span>
+          </label>
+          {#if errors.consent}<span class="field-error">{errors.consent}</span>{/if}
+
+          <p class="status" class:error={status === "error"} aria-live="polite">{message}</p>
+
+          <button class="btn btn-primary" type="submit" disabled={isBusy}>
+            {status === "submitting" ? "Sending" : "Request the follow-up review"}
+          </button>
+          <p class="privacy">By sending this, you agree to the <a href="/privacy">privacy notice</a>.</p>
+        {:else if message}
+          <p class="status" class:error={status === "error"} aria-live="polite">{message}</p>
+        {/if}
+      </form>
+    {/if}
   </div>
 </section>
 
 <style>
-  .audit {
-    padding: 0;
-  }
-
+  .audit { padding: 0; }
   .audit-sheet {
     border: 1px solid var(--border-strong);
     background: var(--bg-surface);
     padding: 1.15rem 1.1rem 1.3rem;
   }
-
   .kicker {
     margin: 0 0 0.35rem;
     font-family: var(--font-mono);
@@ -204,27 +296,12 @@
     text-transform: uppercase;
     color: var(--text-muted);
   }
-
-  h2 {
-    margin: 0 0 0.4rem;
-    font-size: 1.35rem;
-  }
-
-  .note {
-    margin: 0 0 1rem;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-  }
-
-  .field {
-    display: grid;
-    gap: 0.3rem;
-    margin-bottom: 0.8rem;
-    font-size: 0.9rem;
-  }
-
-  input,
-  textarea {
+  h2 { margin: 0 0 0.4rem; font-size: 1.7rem; }
+  h3 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+  .note, .scan-note, .privacy, .follow { margin: 0 0 1rem; color: var(--text-muted); font-size: 0.95rem; }
+  .field, .consent { display: grid; gap: 0.3rem; margin-bottom: 0.8rem; font-size: 0.95rem; }
+  .consent { grid-template-columns: auto 1fr; align-items: start; }
+  input, textarea {
     width: 100%;
     min-height: 44px;
     padding: 0.65rem 0.7rem;
@@ -234,53 +311,15 @@
     color: var(--text);
     font: inherit;
   }
-
-  .status {
-    font-size: 0.9rem;
-    margin: 0 0 0.6rem;
-  }
-
-  .checking {
-    color: var(--text-muted);
-  }
-
-  .done {
-    color: var(--text);
-  }
-
-  .error {
-    color: var(--signal-text);
-  }
-
-  .findings {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1rem;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .findings li {
-    font-size: 0.88rem;
-    font-family: var(--font-mono);
-    padding: 0.45rem 0;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .findings li.ok {
-    color: var(--text);
-  }
-
-  .findings li.warn,
-  .findings li.bad {
-    color: var(--signal-text);
-  }
-
-  .btn {
-    width: 100%;
-  }
-
-  .btn:disabled {
-    opacity: 0.7;
-    cursor: wait;
-  }
+  .scan-row { display: grid; gap: 0.55rem; margin-bottom: 1rem; }
+  .status, .field-error { font-size: 0.95rem; margin: 0 0 0.6rem; }
+  .error, .field-error { color: var(--signal-text); }
+  .findings { list-style: none; padding: 0; margin: 0 0 1rem; border-top: 1px solid var(--border-subtle); }
+  .findings li { display: grid; gap: 0.2rem; padding: 0.55rem 0; border-bottom: 1px solid var(--border-subtle); }
+  .findings span { color: var(--text-muted); }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .btn { width: 100%; }
+  .btn:disabled { opacity: 0.7; cursor: wait; }
+  .success { display: grid; gap: 0.7rem; }
+  .report { margin: 0 0 1rem; padding-top: 0.4rem; border-top: 1px solid var(--border-strong); }
 </style>

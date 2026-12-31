@@ -1,0 +1,5 @@
+Contact: mailto:hello@webrehabstl.com
+Expires: 2027-10-31T00:00:00Z
+Preferred-Languages: en
+Canonical: https://webrehabstl.com/.well-known/security.txt
+Policy: https://webrehabstl.com/privacy
