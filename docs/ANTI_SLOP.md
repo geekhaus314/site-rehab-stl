@@ -89,7 +89,7 @@ Judged harshly. The last passes still read as AI-made.
 ### Wave 1 still present
 
 - Leftover Next files under `src/app/` still contain glow shadows, hover scale, status dots, and pulse. They are not in the Astro build, but they are still in the repo and the scanners flag them.
-- Theme FX still draws scanlines, a cyan grid, and a blueprint grid with repeating gradients. kill-ai-slop flags those as atmosphere.
+- Theme FX still draws scanlines, a cyan grid, and a blueprint grid with repeating gradients. kill-ai-slop flags those as atmosphere. Blueprint was later retired; a stored `blueprint` choice now maps to the BIOS theme.
 - Paper theme still uses a dotted paper texture. That is a material choice, but it sits next to the workshop look.
 
 ### Wave 2, including PRs #13 and #14

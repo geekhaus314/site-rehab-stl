@@ -1,5 +1,9 @@
 <script lang="ts">
   import { formatPrice, tiers } from "../lib/tiers";
+  import { THEME_ALIASES, THEME_IDS, resolveThemeId } from "../lib/themes";
+
+  const themeList = THEME_IDS.join(" ");
+  const themeUsage = THEME_IDS.join("|");
 
   type Line = { text: string; kind: "out" | "ok" | "err" | "in" };
 
@@ -33,7 +37,7 @@
         { text: "checkup <url> run the instant homepage report", kind: "out" },
         { text: "rates         posted repair rates", kind: "out" },
         { text: "call          phone and email", kind: "out" },
-        { text: "theme <name>  nocturne matrix cyan paper blueprint locker", kind: "out" },
+        { text: `theme <name>  ${themeList}`, kind: "out" },
         { text: "hint          there are hidden messages", kind: "out" },
         { text: "clear         reset the console", kind: "out" },
       ]);
@@ -58,11 +62,12 @@
       return;
     }
     if (name === "theme") {
-      const next = (args[0] || "").toLowerCase();
-      const allowed = ["nocturne", "matrix", "cyan", "paper", "blueprint", "locker"];
+      const requested = (args[0] || "").toLowerCase();
+      const next = resolveThemeId(requested);
+      const known = THEME_IDS.includes(requested as (typeof THEME_IDS)[number]) || requested in THEME_ALIASES;
       const engine = (window as Window & { ThemeEngine?: { setTheme: (theme: string) => string } }).ThemeEngine;
-      if (!allowed.includes(next) || !engine) {
-        emit([{ text: "Usage: theme <nocturne|matrix|cyan|paper|blueprint|locker>", kind: "err" }]);
+      if (!known || !engine) {
+        emit([{ text: `Usage: theme <${themeUsage}>`, kind: "err" }]);
         return;
       }
       engine.setTheme(next);

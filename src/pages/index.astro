@@ -5,10 +5,12 @@ import PricingTiers from "../components/PricingTiers.astro";
 import ScopeEstimator from "../components/ScopeEstimator.svelte";
 import FaqBoard from "../components/FaqBoard.svelte";
 import ShopTerminal from "../components/ShopTerminal.svelte";
+import BiosBackdrop from "../components/BiosBackdrop.svelte";
 ---
 
 <BaseLayout>
   <section class="hero wrap" data-spy="Hero" id="hero">
+    <BiosBackdrop client:load />
     <div class="hero-copy">
       <h1>Jake Viefhaus checks the site, then <em>fixes</em> what the check finds.</h1>
       <p class="lede">
@@ -80,11 +82,18 @@ import ShopTerminal from "../components/ShopTerminal.svelte";
 
 <style>
   .hero {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
     gap: 2rem 2.5rem;
     padding: 2.4rem 0 2rem;
     align-items: start;
+    overflow: hidden;
+  }
+  .hero-copy,
+  .hero :global(.terminal) {
+    position: relative;
+    z-index: 1;
   }
   .hero-copy h1 { max-width: 16ch; }
   .lede { margin: 0 0 1.2rem; }
