@@ -3,6 +3,7 @@ import BrandMark from "../components/BrandMark.astro";
 import MobileNav from "../components/MobileNav.svelte";
 import Scrollspy from "../components/Scrollspy.svelte";
 import LockerSkin from "../components/LockerSkin.astro";
+import ThemeChips from "../components/ThemeChips.svelte";
 
 interface Props {
   title?: string;
@@ -23,16 +24,17 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#12151c" />
+    <meta name="theme-color" content="#050608" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <link rel="preload" href="/fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cormorant-600-italic.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
 
     <script is:inline>
       (function () {
         var THEMES = {
-          nocturne: "#12151c",
+          nocturne: "#050608",
           matrix: "#041006",
           cyan: "#07141f",
           paper: "#f5f1e8",
@@ -69,18 +71,22 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
           <BrandMark />
           <span class="brand-text">
             <span class="brand-name">Web Rehab STL</span>
-            <span class="brand-place">night shift / day job</span>
+            <span class="brand-place">Florissant, Missouri</span>
           </span>
         </a>
         <nav class="nav" aria-label="Primary">
           <a href="/services" aria-current={path === "/services" ? "page" : undefined}>Services</a>
           <a href="/work" aria-current={path === "/work" ? "page" : undefined}>Work</a>
+          <a href="/about" aria-current={path === "/about" ? "page" : undefined}>About</a>
           <a href="/trust" aria-current={path === "/trust" ? "page" : undefined}>Trust</a>
           <a href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Contact</a>
           <a href="/#checkup">Checkup</a>
           <a class="phone" href="tel:+16364483574">(636) 448-3574</a>
         </nav>
         <MobileNav client:load />
+      </div>
+      <div class="wrap chip-row">
+        <ThemeChips client:load />
       </div>
     </header>
 
@@ -101,8 +107,11 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
         <div>
           <p><a class="phone" href="tel:+16364483574">(636) 448-3574</a></p>
           <p><a href="mailto:hello@webrehabstl.com">hello@webrehabstl.com</a></p>
-          <p>St. Louis · St. Charles · Florissant</p>
+          <p>St. Louis, St. Charles, and Florissant</p>
+          <p><a href="/about">About Jake</a></p>
+          <p><a href="/designs">Design directions</a></p>
           <p><a href="/trust">Written guarantees</a></p>
+          <p><a href="/hive/hunt">Hidden messages</a></p>
         </div>
       </div>
       <div class="wrap footer-bottom">

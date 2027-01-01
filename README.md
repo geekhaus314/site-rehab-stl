@@ -1,61 +1,65 @@
 # Web Rehab STL
 
-Astro + Svelte public site, separate **admin.webrehabstl.com** dashboard, Cloudflare Workers API.
+Astro + Svelte public site for webrehabstl.com. This branch is not on the production domains yet. The design rules and the audit of the earlier workshop look are in `docs/ANTI_SLOP.md`.
 
-## Apps
+## What this site does
 
-| App | URL | Path |
-|-----|-----|------|
-| Public site | webrehabstl.com | `/` (this package root) |
-| Admin dashboard | **admin.webrehabstl.com** | `/admin-app` |
-| API | api.webrehabstl.com (or `*.workers.dev`) | `/workers` |
-
-## Stack
-
-- **Public:** Astro 5 + Svelte 5 islands + Three.js hero
-- **Admin:** Astro + Svelte on subdomain `admin.webrehabstl.com`
-- **Edge:** Cloudflare Worker (leads, deeper audit, Workers AI pitch, send/follow-up)
-- **Storage:** D1 (recommended) or KV for leads
-
-## Public routes
-
-- `/` checkup, diagnostic ledger, `#pricing`
-- `/services` same `#pricing` rate table
-- `/trust` written guarantees
-- `/contact` work request form with `?tier=` preselection and `company_website` honeypot
+- `/` instant homepage checkup, a terminal that runs that checkup, four-question estimator, posted rates, FAQ
+- `/hive/hunt` hidden notes, linked from the footer
+- `/services` rate sheet and estimator
 - `/work` live projects
+- `/about` Jake Viefhaus, with the owner-supplied headshot
+- `/designs` concept snapshots, not a second price list
+- `/trust` written guarantees
+- `/contact` work request form with `?tier=` preselection and a `company_website` honeypot
 - `/privacy`
+- `POST /api/checkup/scan` instant homepage report
+- `POST /api/checkup` follow-up checkup request
+- `POST /api/contact` work request
 
-The contact form posts to the Worker `POST /api/contact`. Until that Worker is deployed with D1 and outbound email, the form falls back to a mailto draft.
+Public forms post to the same Worker that serves the site. The old `webrehabstl-api.geekhaus314.workers.dev` URL is not used.
+
+## Storage and email
+
+Leads go to the existing D1 database `webrehabstl-leads` (`a38546ef-3b32-4458-a58f-bf433255eee8`). That database already belongs to this site, is empty, and already has `leads` and `rate_limits`. Reusing `local-outreach` would mix this site with the outreach CRM, so it is not used.
+
+Worker previews use a separate database, `webrehabstl-leads-preview` (`a1505637-636b-465c-a8e2-99c876b1f91a`), so a preview form post does not write into the production leads database.
+
+A notification email goes to `geekhaus314@proton.me` through Resend when `RESEND_API_KEY` and `LEAD_FROM_EMAIL` are set. If email fails, the lead is still saved and the form returns a saved-but-not-emailed message.
 
 ## Local
 
+Use Node 24. The lockfile records every Rollup optional platform package so `npm ci` works on npm 10 and npm 11.
+
 ```bash
-# public site
-npm install
-npm run dev
-
-# admin app
-cd admin-app && npm install && npm run dev
-
-# worker
-cd workers && npm install && npx wrangler dev
+npm ci
+cp .dev.vars.example .dev.vars
+npx wrangler d1 migrations apply webrehabstl-leads --local
+npm run build
+npx wrangler dev
 ```
+
+`EMAIL_MOCK=1` in `.dev.vars` records the notification in the Worker log instead of calling Resend.
 
 ## Deploy
 
-1. Pages project `webrehabstl` → root build → custom domain webrehabstl.com
-2. Pages project `webrehabstl-admin` → `admin-app` build → custom domain **admin.webrehabstl.com**
-3. Worker `webrehabstl-api` → routes for audit/leads/pitch (bind D1 + AI)
+Workers Builds should use:
 
-DNS: CNAME `admin` → Pages admin project.
+- Build command: `npm ci && npm run build`
+- Deploy command: `npx wrangler deploy`
 
-## Roadmap
+Custom domains are documented in `wrangler.jsonc` and left inactive. Do not attach webrehabstl.com, www, or webrehabstl.info until the cutover is approved.
 
-- [x] Astro public shell + hybrid audit (client light checks)
-- [x] admin.webrehabstl.com app scaffold
-- [x] Worker API skeleton (leads, audit, pitch)
-- [ ] D1 schema + real persistence
-- [ ] Admin auth (password or Cloudflare Access)
-- [ ] Workers AI pitch + Resend/email send + follow-up
-- [ ] Port services/work pages; cut over production
+Remote setup, after review:
+
+```bash
+npx wrangler d1 migrations apply webrehabstl-leads --remote
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put LEAD_FROM_EMAIL
+```
+
+`LEAD_FROM_EMAIL` must be a Resend-verified sender on webrehabstl.com.
+
+## Admin
+
+`/admin` still redirects to `admin.webrehabstl.com`. That dashboard is not part of this cutover.

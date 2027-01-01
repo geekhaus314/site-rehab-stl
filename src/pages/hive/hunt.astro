@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SpecAccordion from "../../components/SpecAccordion.svelte";
+
+const clues = [
+  { id: "one", title: "01 Look between the characters", body: "The first message is not in the visible sentence. Open /hive/spiders and read what sits after the period." },
+  { id: "two", title: "02 Follow the thread", body: "The spiders page points at the next door. That door answers with a short status line and a header named X-Rehab-Hint." },
+  { id: "three", title: "03 Read the source", body: "The last note is in the page source of this hunt, marked REFLECTION. The shop still answers the phone either way." },
+];
+---
+
+<BaseLayout
+  title="Hidden messages | Web Rehab STL"
+  description="A short hunt for hidden messages on the Web Rehab STL site."
+>
+  <!-- REFLECTION: You found the last note. Call (636) 448-3574 if a real site is the problem. -->
+  <section class="wrap hunt spine" data-spy="Hunt">
+    <h1>There are notes under the page.</h1>
+    <p class="lede">This is a short hunt in the same spirit as the portfolio terminal. It does not change a quote, a rate, or a checkup.</p>
+    <SpecAccordion client:load items={clues} label="Hunt clues" />
+    <p><a href="/hive/spiders">Open the first door</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hunt { padding: 2.4rem 0 1.5rem; }
+</style>

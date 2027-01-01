@@ -3,22 +3,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SpecAccordion from "../components/SpecAccordion.svelte";
 
 const items = [
-  { id: "use", title: "What I keep a submission for", body: "Checkup and contact submissions are used to send your report and to reply about repair work." },
-  { id: "sell", title: "What I do not do", body: "I do not sell the information." },
-  { id: "reach", title: "How to reach me", body: "Write hello@webrehabstl.com or call (636) 448-3574." },
+  { id: "collect", title: "What I keep", body: "The checkup follow-up and the contact form collect your name, email, the website address if you send one, and anything you write in the message field. The instant homepage report asks only for the website address. That address is fetched so the audit can run. The request is rate-limited with a hashed network address. The instant report itself is not stored as a lead." },
+  { id: "why", title: "Why I keep it", body: "The information is used to run the checkup, prepare the report, and reply to you. It is not sold, and it is not used for a newsletter." },
+  { id: "store", title: "Where it lives", body: "Requests are stored in a private Cloudflare D1 database and a notification is sent to the shop inbox through Resend when email is configured. Access is limited to the person responding to you." },
+  { id: "keep", title: "How long I keep it", body: "Requests are kept only as long as needed to respond and keep a record of the work discussed. You can ask for your request to be deleted." },
+  { id: "choice", title: "Your choices", body: "You can ask to see, correct, or delete the information you submitted. Email hello@webrehabstl.com or call (636) 448-3574." },
+  { id: "theme", title: "Theme choice", body: "The site stores your visual theme choice in browser local storage. That choice is used only to remember the theme you selected." },
 ];
 ---
 
-<BaseLayout title="Privacy | Web Rehab STL">
+<BaseLayout title="Privacy | Web Rehab STL" description="What happens to checkup and contact details sent to Web Rehab STL.">
   <section class="wrap privacy spine" data-spy="Privacy">
-    <p class="page-kicker">Privacy / short sheet</p>
     <h1>Privacy notice</h1>
     <SpecAccordion client:load items={items} label="Privacy notice" />
     <p>
       Contact: <a href="mailto:hello@webrehabstl.com">hello@webrehabstl.com</a>
-      ·
+      or
       <a class="phone" href="tel:+16364483574">(636) 448-3574</a>
     </p>
+    <p class="muted">Last updated: December 31, 2026.</p>
   </section>
 </BaseLayout>
 

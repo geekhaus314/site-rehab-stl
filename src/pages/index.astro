@@ -3,65 +3,43 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import HybridAudit from "../components/HybridAudit.svelte";
 import PricingTiers from "../components/PricingTiers.astro";
 import ScopeEstimator from "../components/ScopeEstimator.svelte";
+import FaqBoard from "../components/FaqBoard.svelte";
+import ShopTerminal from "../components/ShopTerminal.svelte";
 ---
 
 <BaseLayout>
   <section class="hero wrap" data-spy="Hero" id="hero">
-    <div class="hero-copy spine">
-      <p class="page-kicker">St. Louis · St. Charles · Florissant</p>
-      <p class="epigraph">A locked door is still a door. I open the ones that should let a customer in.</p>
-      <h1>I fix broken websites for shops in St. Louis, St. Charles, and Florissant.</h1>
+    <div class="hero-copy">
+      <h1>Jake Viefhaus checks the site, then <em>fixes</em> what the check finds.</h1>
       <p class="lede">
-        Phone layout, slow pages, missing titles, forms that do not send, and sites that need a small rebuild.
-        I write the scope, the days, and the price before I start.
+        I am a computer science student and full-stack developer in Florissant.
+        Send a public homepage. The checkup reads that page and lists what is broken.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#checkup">Start the 38-point checkup</a>
-        <a class="btn-text" href="#pricing">See the flat rates</a>
+        <a class="btn btn-primary" href="#checkup">Run the checkup</a>
+        <a class="btn-text" href="tel:+16364483574">(636) 448-3574</a>
       </div>
-      <p class="sub">
-        Call <a class="phone" href="tel:+16364483574">(636) 448-3574</a>. I answer.
-      </p>
     </div>
+    <ShopTerminal client:load />
+  </section>
 
-    <aside class="ledger" aria-label="Sample diagnostic ledger">
-      <header>
-        <p class="page-kicker">Intake slip / not your report</p>
-        <p class="ledger-id tabular">WR-38</p>
-      </header>
-      <dl>
-        <div>
-          <dt>01 Viewport</dt>
-          <dd>Phone width fails. Horizontal scroll on the home page.</dd>
-        </div>
-        <div>
-          <dt>02 Tap to call</dt>
-          <dd>Number is plain text. No tel link.</dd>
-        </div>
-        <div>
-          <dt>03 Titles</dt>
-          <dd>Home and contact share one title tag.</dd>
-        </div>
-        <div>
-          <dt>04 Form</dt>
-          <dd>Submit reloads the page. No inbox copy.</dd>
-        </div>
-        <div>
-          <dt>05 Speed</dt>
-          <dd>Hero image is heavy. First paint waits on it.</dd>
-        </div>
-      </dl>
-      <p class="ledger-foot">This is the shape of the report. Your site gets its own lines after the checkup.</p>
-      <a class="btn btn-ghost" href="#checkup">Run the checkup on your URL</a>
-    </aside>
+  <div class="ticker" data-ticker>
+    <div class="ticker-track">
+      <span>Mobile fix $249. Speed and SEO $549. Booking capture $895. Rebuild lite $1,295. </span>
+      <span>Mobile fix $249. Speed and SEO $549. Booking capture $895. Rebuild lite $1,295. </span>
+    </div>
+    <button class="ticker-pause" type="button" data-ticker-pause aria-pressed="false">Pause the rates</button>
+  </div>
+
+  <section class="wrap checkup-block" data-spy="Checkup" id="checkup-section">
+    <h2>The checkup reads the homepage you send.</h2>
+    <p class="lede">Type a URL in the terminal, or use the form. The report lists title, phone layout, contact links, and the other checks the scanner actually runs.</p>
+    <HybridAudit client:load />
   </section>
 
   <section class="wrap" data-spy="Scope" id="scope">
+    <h2>Four questions point at one posted rate.</h2>
     <ScopeEstimator client:load />
-  </section>
-
-  <section class="wrap checkup-block" data-spy="Checkup">
-    <HybridAudit client:load />
   </section>
 
   <div data-spy="Rates">
@@ -69,30 +47,41 @@ import ScopeEstimator from "../components/ScopeEstimator.svelte";
   </div>
 
   <section class="wrap work-order" data-spy="Work order" id="order">
-    <p class="page-kicker">How a job runs</p>
-    <h2>Work order, then the repair.</h2>
+    <h2>A job moves in this order.</h2>
     <ol class="rule-list">
       <li>
-        <strong>You send the address.</strong>
-        <span>I run the 38-point checkup and send the report.</span>
+        <strong>1. You send the address.</strong>
+        <span>I run the checkup and send the report.</span>
       </li>
       <li>
-        <strong>I write the quote.</strong>
+        <strong>2. I write the quote.</strong>
         <span>Fixed price. Days on the ticket. What I will not touch.</span>
       </li>
       <li>
-        <strong>I do the repair.</strong>
+        <strong>3. I do the repair.</strong>
         <span>You review it. The files and accounts stay yours.</span>
       </li>
     </ol>
     <p><a href="/trust">Read the written guarantees</a></p>
   </section>
+
+  <FaqBoard client:load />
 </BaseLayout>
+
+<script>
+  const root = document.querySelector("[data-ticker]");
+  const button = document.querySelector("[data-ticker-pause]");
+  button?.addEventListener("click", () => {
+    const paused = root?.classList.toggle("is-paused");
+    button.setAttribute("aria-pressed", paused ? "true" : "false");
+    button.textContent = paused ? "Play the rates" : "Pause the rates";
+  });
+</script>
 
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
     gap: 2rem 2.5rem;
     padding: 2.4rem 0 2rem;
     align-items: start;
@@ -106,45 +95,36 @@ import ScopeEstimator from "../components/ScopeEstimator.svelte";
     gap: 0.85rem 1.2rem;
     margin-bottom: 0.85rem;
   }
-  .sub { margin: 0; color: var(--text-muted); }
-  .ledger {
-    border: 2px solid var(--border-strong);
-    background: var(--bg-surface);
-    padding: 1rem 1rem 1.15rem;
-  }
-  .ledger header {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    border-bottom: 1px solid var(--border-strong);
-    padding-bottom: 0.55rem;
-    margin-bottom: 0.35rem;
-  }
-  .ledger-id { margin: 0; }
-  .ledger dl { margin: 0; }
-  .ledger dl > div {
-    display: grid;
-    gap: 0.2rem;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  .ledger dt {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .ledger dd { margin: 0; color: var(--text-muted); }
-  .ledger-foot { color: var(--text-muted); }
-  .checkup-block { padding: 0.5rem 0 1rem; max-width: 40rem; }
-  .work-order { padding: 2.5rem 0 1rem; }
+  .checkup-block, .work-order { padding: 2rem 0 1rem; }
   .work-order li { display: grid; gap: 0.25rem; }
   .work-order span { color: var(--text-muted); }
+  .ticker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.6rem;
+    padding-right: 0.6rem;
+  }
+  .ticker-pause {
+    min-height: 36px;
+    border: 1px solid var(--signal-ink);
+    background: var(--bg-canvas);
+    color: var(--text);
+    font: inherit;
+    padding: 0.2rem 0.55rem;
+    cursor: pointer;
+  }
+  .ticker.is-paused .ticker-track,
+  .ticker:hover .ticker-track,
+  .ticker:focus-within .ticker-track {
+    animation-play-state: paused;
+  }
   @media (max-width: 768px) {
     .hero { grid-template-columns: 1fr; }
     .hero-copy h1 { max-width: none; }
+    .ticker { grid-template-columns: 1fr; padding: 0.55rem 0.6rem; }
   }
-  @media (min-width: 1024px) {
-    .hero { gap: 2.5rem 3rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
   }
 </style>

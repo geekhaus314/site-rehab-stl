@@ -1,8 +1,6 @@
 <script lang="ts">
   import { isTierId, tiers, type TierId } from "../lib/tiers";
 
-  const API = import.meta.env.PUBLIC_API_URL || "https://webrehabstl-api.geekhaus314.workers.dev";
-
   let name = $state("");
   let email = $state("");
   let phone = $state("");
@@ -24,6 +22,17 @@
     return Object.keys(next).length === 0;
   }
 
+  function reset() {
+    name = "";
+    email = "";
+    phone = "";
+    website = "";
+    message = "";
+    status = "idle";
+    notice = "";
+    errors = {};
+  }
+
   $effect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
@@ -33,6 +42,7 @@
 
   async function onSubmit(event: Event) {
     event.preventDefault();
+    if (status === "submitting") return;
     if (companyWebsite.trim()) {
       status = "done";
       notice = "Request received. I will reply from hello@webrehabstl.com.";
@@ -47,106 +57,110 @@
     status = "submitting";
     notice = "";
 
-    const payload = {
-      name: name.trim(),
-      email: email.trim(),
-      phone: phone.trim() || undefined,
-      website: website.trim() || undefined,
-      tier: tier || undefined,
-      message: message.trim(),
-      company_website: companyWebsite.trim(),
-    };
-
     try {
-      const res = await fetch(`${API}/api/contact`, {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim() || undefined,
+          website: website.trim() || undefined,
+          tier: tier || undefined,
+          message: message.trim(),
+          company_website: companyWebsite.trim(),
+          page: window.location.href,
+        }),
       });
-      if (!res.ok) throw new Error(await res.text());
+      const body = (await res.json().catch(() => null)) as { message?: string; error?: string } | null;
+      if (!res.ok && res.status !== 202) {
+        status = "error";
+        notice = body?.error || "The request did not save. Try again, or call (636) 448-3574.";
+        return;
+      }
       status = "done";
-      notice = "Request received. I will reply from hello@webrehabstl.com.";
+      notice = body?.message || "Request received. I will reply from hello@webrehabstl.com.";
     } catch {
-      const subject = encodeURIComponent(
-        tier ? `Work request: ${tier}` : "Work request from webrehabstl.com",
-      );
-      const body = encodeURIComponent(
-        `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || ""}\nWebsite: ${payload.website || ""}\nTier: ${payload.tier || ""}\n\n${payload.message}`,
-      );
-      window.location.href = `mailto:hello@webrehabstl.com?subject=${subject}&body=${body}`;
-      status = "done";
-      notice = "The shop inbox did not answer. I opened an email draft. Send it to finish the request.";
+      status = "error";
+      notice = "The request did not save. Try again, or call (636) 448-3574.";
     }
   }
 </script>
 
-<form class="contact-form" onsubmit={onSubmit} novalidate>
-  <label class="hp" aria-hidden="true">
-    Company website
-    <input type="text" name="company_website" tabindex="-1" autocomplete="off" bind:value={companyWebsite} />
-  </label>
+{#if status === "done"}
+  <div class="success" role="status" aria-live="polite">
+    <h2>Request received</h2>
+    <p>{notice}</p>
+    <p>
+      Need a reply quickly? Call
+      <a class="phone" href="tel:+16364483574">(636) 448-3574</a>
+      or email
+      <a href="mailto:hello@webrehabstl.com">hello@webrehabstl.com</a>.
+    </p>
+    <button class="btn btn-ghost" type="button" onclick={reset}>Send another request</button>
+  </div>
+{:else}
+  <form class="contact-form" onsubmit={onSubmit} novalidate>
+    <label class="hp" aria-hidden="true">
+      Company website
+      <input type="text" name="company_website" tabindex="-1" autocomplete="off" bind:value={companyWebsite} />
+    </label>
 
-  <label>
-    <span>Name</span>
-    <input type="text" name="name" autocomplete="name" bind:value={name} required aria-invalid={errors.name ? "true" : "false"} aria-describedby={errors.name ? "err-name" : undefined} />
-    {#if errors.name}<span class="field-error" id="err-name">{errors.name}</span>{/if}
-  </label>
+    <label>
+      <span>Name</span>
+      <input type="text" name="name" autocomplete="name" bind:value={name} required aria-invalid={errors.name ? "true" : "false"} aria-describedby={errors.name ? "err-name" : undefined} />
+      {#if errors.name}<span class="field-error" id="err-name">{errors.name}</span>{/if}
+    </label>
 
-  <label>
-    <span>Email</span>
-    <input type="email" name="email" autocomplete="email" bind:value={email} required aria-invalid={errors.email ? "true" : "false"} aria-describedby={errors.email ? "err-email" : undefined} />
-    {#if errors.email}<span class="field-error" id="err-email">{errors.email}</span>{/if}
-  </label>
+    <label>
+      <span>Email</span>
+      <input type="email" name="email" autocomplete="email" bind:value={email} required aria-invalid={errors.email ? "true" : "false"} aria-describedby={errors.email ? "err-email" : undefined} />
+      {#if errors.email}<span class="field-error" id="err-email">{errors.email}</span>{/if}
+    </label>
 
-  <label>
-    <span>Phone</span>
-    <input type="tel" name="phone" autocomplete="tel" bind:value={phone} />
-  </label>
+    <label>
+      <span>Phone</span>
+      <input type="tel" name="phone" autocomplete="tel" bind:value={phone} />
+    </label>
 
-  <label>
-    <span>Website address</span>
-    <input type="text" name="website" autocomplete="url" bind:value={website} placeholder="yourbusiness.com" />
-  </label>
+    <label>
+      <span>Website address</span>
+      <input type="text" name="website" autocomplete="url" bind:value={website} placeholder="yourbusiness.com" />
+    </label>
 
-  <label>
-    <span>Job</span>
-    <select name="tier" bind:value={tier}>
-      <option value="">Not sure yet</option>
-      {#each tiers as item}
-        <option value={item.id}>{item.name} · {item.turnaround}</option>
-      {/each}
-    </select>
-  </label>
+    <label>
+      <span>Job</span>
+      <select name="tier" bind:value={tier}>
+        <option value="">Not sure yet</option>
+        {#each tiers as item}
+          <option value={item.id}>{item.name}, {item.turnaround}</option>
+        {/each}
+      </select>
+    </label>
 
-  <label>
-    <span>What is broken, or what do you need built</span>
-    <textarea name="message" rows="6" bind:value={message} required aria-invalid={errors.message ? "true" : "false"} aria-describedby={errors.message ? "err-message" : undefined}></textarea>
-    {#if errors.message}<span class="field-error" id="err-message">{errors.message}</span>{/if}
-  </label>
+    <label>
+      <span>What is broken, or what do you need built</span>
+      <textarea name="message" rows="6" bind:value={message} required aria-invalid={errors.message ? "true" : "false"} aria-describedby={errors.message ? "err-message" : undefined}></textarea>
+      {#if errors.message}<span class="field-error" id="err-message">{errors.message}</span>{/if}
+    </label>
 
-  <p class="notice" class:error={status === "error"} aria-live="polite">{notice}</p>
+    <p class="notice" class:error={status === "error"} aria-live="polite">{notice}</p>
 
-  <button class="btn btn-primary" type="submit" disabled={status === "submitting"}>
-    {status === "submitting" ? "Sending" : "Send the work request"}
-  </button>
-</form>
+    <button class="btn btn-primary" type="submit" disabled={status === "submitting"}>
+      {status === "submitting" ? "Sending" : "Send the work request"}
+    </button>
+  </form>
+{/if}
 
 <style>
-  .contact-form {
+  .contact-form, .success {
     display: grid;
     gap: 0.9rem;
     max-width: 38rem;
   }
-
-  label {
-    display: grid;
-    gap: 0.3rem;
-    font-size: 0.92rem;
-  }
-
-  input,
-  textarea,
-  select {
+  .success h2 { margin: 0; font-size: 1.7rem; }
+  label { display: grid; gap: 0.3rem; font-size: 0.95rem; }
+  input, textarea, select {
     width: 100%;
     min-height: 44px;
     padding: 0.65rem 0.7rem;
@@ -156,36 +170,10 @@
     color: var(--text);
     font: inherit;
   }
-
-  textarea {
-    min-height: 8rem;
-    resize: vertical;
-  }
-
-  .hp {
-    position: absolute;
-    left: -10000px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-
-  .notice {
-    margin: 0;
-    color: var(--text);
-  }
-
-  .notice.error,
-  .field-error {
-    color: var(--signal-text);
-  }
-
-  .field-error {
-    font-size: 0.92rem;
-  }
-
-  .btn:disabled {
-    opacity: 0.7;
-    cursor: wait;
-  }
+  textarea { min-height: 8rem; resize: vertical; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .notice { margin: 0; color: var(--text); }
+  .notice.error, .field-error { color: var(--signal-text); }
+  .field-error { font-size: 0.95rem; }
+  .btn:disabled { opacity: 0.7; cursor: wait; }
 </style>
