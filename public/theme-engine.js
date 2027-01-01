@@ -9,9 +9,13 @@
     nocturne: { label: "Nocturne", color: "#050608" },
     matrix: { label: "Matrix", color: "#041006" },
     cyan: { label: "Cyan Field", color: "#07141f" },
-    paper: { label: "Paper", color: "#f5f1e8" },
-    blueprint: { label: "Blueprint", color: "#08234a" },
+    paper: { label: "Paper", color: "#d2c7b6" },
+    bios: { label: "BIOS", color: "#05070c" },
     locker: { label: "Locker", color: "#243028" },
+  });
+
+  const ALIASES = Object.freeze({
+    blueprint: "bios",
   });
 
   const KEYS = Object.keys(THEMES);
@@ -24,8 +28,16 @@
     try { localStorage.setItem(k, v); } catch {}
   };
 
-  let activeTheme = THEMES[safeGet(THEME_KEY)] ? safeGet(THEME_KEY) : DEFAULT_THEME;
+  function resolveTheme(name) {
+    if (name && THEMES[name]) return name;
+    if (name && ALIASES[name] && THEMES[ALIASES[name]]) return ALIASES[name];
+    return DEFAULT_THEME;
+  }
+
+  const storedTheme = safeGet(THEME_KEY);
+  let activeTheme = resolveTheme(storedTheme);
   let activeFx = safeGet(FX_KEY) === "off" ? "off" : "on";
+  if (storedTheme && storedTheme !== activeTheme) safeSet(THEME_KEY, activeTheme);
 
   function syncMeta(hex) {
     let meta = document.querySelector('meta[name="theme-color"]');
@@ -48,13 +60,14 @@
   }
 
   function setTheme(name, persist = true) {
-    if (!THEMES[name]) return activeTheme;
-    activeTheme = name;
-    root.setAttribute("data-theme", name);
-    syncMeta(THEMES[name].color);
-    if (persist) safeSet(THEME_KEY, name);
+    const next = resolveTheme(name);
+    if (!THEMES[next]) return activeTheme;
+    activeTheme = next;
+    root.setAttribute("data-theme", next);
+    syncMeta(THEMES[next].color);
+    if (persist) safeSet(THEME_KEY, next);
     syncUI();
-    return name;
+    return next;
   }
 
   function setFx(state, persist = true) {
@@ -112,6 +125,7 @@
 
   window.ThemeEngine = Object.freeze({
     themes: THEMES,
+    aliases: ALIASES,
     getTheme: () => activeTheme,
     getFx: () => activeFx,
     setTheme,

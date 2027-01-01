@@ -1,5 +1,6 @@
 @import "./fonts.css";
 @import "./themes.css";
+@import "./notebook.css";
 
 html {
   --bg-canvas: #050608;
@@ -425,16 +426,31 @@ p,
 .print-marks .bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
 .print-marks .br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
 
-html[data-theme="paper"] body {
-  background-color: var(--paper);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='1' cy='1' r='0.7' fill='%2311151c' fill-opacity='0.08'/%3E%3C/svg%3E");
-  background-size: 8px 8px;
+html[data-theme="bios"] .hero-copy {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 1.1rem 1.2rem;
 }
 
-html[data-theme="paper"] .site-header,
-html[data-theme="paper"] .ledger,
-html[data-theme="paper"] .audit-sheet {
-  background: #f7f3ea;
+html[data-theme="bios"] .site-header,
+html[data-theme="bios"] .site-footer,
+html[data-theme="bios"] .terminal,
+html[data-theme="bios"] .audit-sheet,
+html[data-theme="bios"] .estimator,
+html[data-theme="bios"] .rate-row,
+html[data-theme="bios"] .contact-form,
+html[data-theme="bios"] .acc,
+html[data-theme="bios"] .faq .item {
+  background: var(--bg-surface);
+}
+
+.brand-mark .mark-reg,
+.brand-mark .mark-bios {
+  opacity: 0;
+}
+
+html[data-theme="bios"] .brand-mark .mark-bios {
+  opacity: 1;
 }
 
 html[data-theme="locker"] body {

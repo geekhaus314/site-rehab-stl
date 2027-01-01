@@ -3,7 +3,11 @@ import BrandMark from "../components/BrandMark.astro";
 import MobileNav from "../components/MobileNav.svelte";
 import Scrollspy from "../components/Scrollspy.svelte";
 import LockerSkin from "../components/LockerSkin.astro";
+import NotebookSkin from "../components/NotebookSkin.astro";
 import ThemeChips from "../components/ThemeChips.svelte";
+import { THEME_BOOT } from "../lib/themes";
+
+const themeBootJson = JSON.stringify(THEME_BOOT);
 
 interface Props {
   title?: string;
@@ -31,24 +35,20 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     <link rel="preload" href="/fonts/cormorant-600-italic.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
 
-    <script is:inline>
+    <script is:inline define:vars={{ themeBootJson }}>
       (function () {
-        var THEMES = {
-          nocturne: "#050608",
-          matrix: "#041006",
-          cyan: "#07141f",
-          paper: "#f5f1e8",
-          blueprint: "#08234a",
-          locker: "#243028",
-        };
+        var boot = JSON.parse(themeBootJson);
+        var THEMES = boot.themes;
         try {
-          var saved = localStorage.getItem("site_theme");
+          var saved = localStorage.getItem(boot.storageKey);
+          if (saved && boot.aliases[saved]) saved = boot.aliases[saved];
           if (saved && Object.prototype.hasOwnProperty.call(THEMES, saved)) {
             document.documentElement.setAttribute("data-theme", saved);
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute("content", THEMES[saved]);
+            if (meta) meta.setAttribute("content", THEMES[saved].color);
+            localStorage.setItem(boot.storageKey, saved);
           }
-          var fx = localStorage.getItem("site_theme_fx");
+          var fx = localStorage.getItem(boot.fxKey);
           if (fx === "off" || fx === "on") {
             document.documentElement.setAttribute("data-theme-fx", fx);
           }
@@ -62,6 +62,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <LockerSkin />
+    <NotebookSkin />
     <div class="print-marks" aria-hidden="true">
       <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
     </div>

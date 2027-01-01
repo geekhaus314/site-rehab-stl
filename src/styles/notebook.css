@@ -1,0 +1,269 @@
+/* Paper theme: spiral notebook frame. Rules are CSS so they tile to any height. */
+
+.notebook-skin {
+  display: none;
+}
+
+html[data-theme="paper"] {
+  --rule-gap: 28px;
+  --spiral-w: 54px;
+  --margin-x: 78px;
+  --rule-ink: rgb(86 118 156 / 0.42);
+  --margin-ink: #b4332a;
+}
+
+html[data-theme="paper"] .notebook-skin {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+html[data-theme="paper"] body {
+  position: relative;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient( /* deslop-ignore 06 -- requested notebook rules tiled in CSS */
+    to bottom,
+    transparent 0,
+    transparent calc(var(--rule-gap) - 1px),
+    var(--rule-ink) calc(var(--rule-gap) - 1px),
+    var(--rule-ink) var(--rule-gap)
+  );
+  background-size: 100% var(--rule-gap);
+  background-position: 0 0;
+  font-size: 17px;
+  line-height: var(--rule-gap);
+}
+
+html[data-theme="paper"] body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--margin-x);
+  width: 1px;
+  background: var(--margin-ink);
+  pointer-events: none;
+  z-index: 1;
+}
+
+html[data-theme="paper"] .notebook-sheet {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+html[data-theme="paper"] .notebook-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+html[data-theme="paper"] .notebook-spiral {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--spiral-w);
+  background-image: image-set(
+    url("/themes/notebook-spiral.webp") type("image/webp"),
+    url("/themes/notebook-spiral.jpg") type("image/jpeg")
+  );
+  background-repeat: repeat-y;
+  background-size: var(--spiral-w) auto;
+  background-position: left top;
+}
+
+html[data-theme="paper"] .notebook-spiral img,
+html[data-theme="paper"] .notebook-doodle,
+html[data-theme="paper"] .notebook-ring {
+  display: none;
+}
+
+html[data-theme="paper"] .site-header,
+html[data-theme="paper"] main,
+html[data-theme="paper"] .site-footer,
+html[data-theme="paper"] .theme-dock {
+  position: relative;
+  z-index: 2;
+}
+
+html[data-theme="paper"] .wrap {
+  padding-left: calc(var(--margin-x) - 0.15rem);
+  padding-right: 1.1rem;
+}
+
+html[data-theme="paper"] .site-header,
+html[data-theme="paper"] .site-footer,
+html[data-theme="paper"] .hero-copy,
+html[data-theme="paper"] .terminal,
+html[data-theme="paper"] .audit-sheet,
+html[data-theme="paper"] .estimator,
+html[data-theme="paper"] .rate-row,
+html[data-theme="paper"] .contact-form,
+html[data-theme="paper"] .acc,
+html[data-theme="paper"] .faq .item,
+html[data-theme="paper"] .ledger,
+html[data-theme="paper"] .page-head,
+html[data-theme="paper"] .checkup-block,
+html[data-theme="paper"] .work-order,
+html[data-theme="paper"] .faq,
+html[data-theme="paper"] #scope,
+html[data-theme="paper"] .about-grid,
+html[data-theme="paper"] .contact-grid,
+html[data-theme="paper"] .privacy,
+html[data-theme="paper"] .hunt,
+html[data-theme="paper"] .concepts,
+html[data-theme="paper"] .notes {
+  background: #d2c7b6;
+}
+
+html[data-theme="paper"] .hero-copy,
+html[data-theme="paper"] .page-head,
+html[data-theme="paper"] .checkup-block,
+html[data-theme="paper"] .work-order,
+html[data-theme="paper"] .faq,
+html[data-theme="paper"] #scope,
+html[data-theme="paper"] .about-grid,
+html[data-theme="paper"] .contact-grid,
+html[data-theme="paper"] .privacy,
+html[data-theme="paper"] .hunt,
+html[data-theme="paper"] .concepts,
+html[data-theme="paper"] .notes {
+  padding: 1rem 1.05rem;
+}
+
+html[data-theme="paper"] h1,
+html[data-theme="paper"] h2,
+html[data-theme="paper"] h3 {
+  font-family: "Permanent Marker", "Caveat", cursive;
+  letter-spacing: 0;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+html[data-theme="paper"] h1 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+}
+
+html[data-theme="paper"] h2 {
+  font-size: clamp(1.55rem, 2.4vw, 1.95rem);
+}
+
+html[data-theme="paper"] h3 {
+  font-size: 1.3rem;
+}
+
+html[data-theme="paper"] p,
+html[data-theme="paper"] li,
+html[data-theme="paper"] .lede {
+  line-height: var(--rule-gap);
+}
+
+html[data-theme="paper"] .print-marks {
+  display: none;
+}
+
+html[data-theme="paper"][data-theme-fx="on"] body::after {
+  opacity: 0;
+}
+
+@media (max-width: 767px) {
+  html[data-theme="paper"] {
+    --spiral-w: 40px;
+    --margin-x: 56px;
+  }
+
+  html[data-theme="paper"] .notebook-sheet,
+  html[data-theme="paper"] .notebook-doodle {
+    display: none;
+  }
+
+  html[data-theme="paper"] .notebook-ring {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 28rem;
+    width: min(58vw, 220px);
+    transform: translateX(-42%);
+    opacity: 0.9;
+  }
+
+  html[data-theme="paper"] .notebook-ring img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  html[data-theme="paper"] .wrap {
+    padding-left: calc(var(--margin-x) - 0.1rem);
+    padding-right: 0.7rem;
+  }
+}
+
+@media (min-width: 768px) {
+  html[data-theme="paper"] .notebook-spiral {
+    top: calc(100vw * 1152 / 864);
+  }
+
+  html[data-theme="paper"] .notebook-doodle-tl,
+  html[data-theme="paper"] .notebook-doodle-tr {
+    display: none;
+  }
+
+  html[data-theme="paper"] .notebook-ring {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 46rem;
+    width: 240px;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  html[data-theme="paper"] .notebook-ring img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  html[data-theme="paper"] .checkup-block {
+    margin-top: 12rem;
+  }
+
+  html[data-theme="paper"] .notebook-doodle-bl,
+  html[data-theme="paper"] .notebook-doodle-br {
+    display: block;
+    position: absolute;
+  }
+
+  html[data-theme="paper"] .notebook-doodle img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  html[data-theme="paper"] .notebook-doodle-bl {
+    top: calc(100vw * 1152 / 864 + 4rem);
+    left: calc(var(--spiral-w) + 0.2rem);
+    width: min(24vw, 260px);
+  }
+
+  html[data-theme="paper"] .notebook-doodle-br {
+    top: calc(100vw * 1152 / 864 + 6rem);
+    right: 0;
+    width: min(26vw, 280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="paper"] .notebook-skin,
+  html[data-theme="paper"] .notebook-skin * {
+    animation: none;
+    transition: none;
+  }
+}

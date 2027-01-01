@@ -1,6 +1,6 @@
 /* ==========================================================================
    Zero-dependency 5-theme engine. src/styles/themes.css
-   Themes: nocturne | matrix | cyan | paper | blueprint | locker
+   Themes: nocturne | matrix | cyan | paper | bios | locker
    Flat surfaces, 1px rules, no glass, no gradient blobs, no card shadows.
    ========================================================================== */
 
@@ -145,28 +145,28 @@ html[data-theme="cyan"] {
 html[data-theme="paper"] {
   color-scheme: light;
 
-  --paper: #f5f1e8;
-  --ink: #11151c;
-  --signal: #d93a1f;
+  --paper: #d2c7b6;
+  --ink: #1c1814;
+  --signal: #9e2914;
   --signal-ink: #ffffff;
-  --signal-text: #9e2914;
+  --signal-text: #8a2210;
 
-  --bg-canvas: #f5f1e8;
-  --bg-surface: #f5f1e8;
-  --bg-glass: #f5f1e8;
-  --bg-elevated: #efe9dc;
+  --bg-canvas: #d2c7b6;
+  --bg-surface: #d2c7b6;
+  --bg-glass: #d2c7b6;
+  --bg-elevated: #c8bba8;
 
-  --border-subtle: #11151c;
-  --border-strong: #11151c;
-  --border-accent: #d93a1f;
+  --border-subtle: #5c5348;
+  --border-strong: #1c1814;
+  --border-accent: #9e2914;
 
-  --text-primary: #11151c;
-  --text-secondary: #2a3038;
-  --text-muted: #3d4450;
+  --text-primary: #1c1814;
+  --text-secondary: #2a241e;
+  --text-muted: #3a322a;
 
   --accent-primary: #9e2914;
-  --accent-hover: #8f2412;
-  --accent-soft: #f0ddd6;
+  --accent-hover: #8a2210;
+  --accent-soft: #e4d2c4;
   --accent-contrast: #ffffff;
 
   --radius-panel: 0px;
@@ -179,41 +179,40 @@ html[data-theme="paper"] {
 }
 
 /* --------------------------------------------------------------------------
-   5. BLUEPRINT
+   5. BIOS — late-night blue-black, cold glow, bone type, crimson signal
    -------------------------------------------------------------------------- */
-html[data-theme="blueprint"] {
+html[data-theme="bios"] {
   color-scheme: dark;
 
-  --paper: #08234a;
-  --ink: #f0f6ff;
-  --signal: #f0f6ff;
-  --signal-ink: #08234a;
-  --signal-text: #f0f6ff;
+  --paper: #05070c;
+  --ink: #e6e0d4;
+  --signal: #a51d37;
+  --signal-ink: #fff7f4;
+  --signal-text: #e33d5c;
 
-  --bg-canvas: #08234a;
-  --bg-surface: #0b2c58;
-  --bg-glass: #0b2c58;
-  --bg-elevated: #0e3466;
+  --bg-canvas: #05070c;
+  --bg-surface: #0b121b;
+  --bg-glass: #0b121b;
+  --bg-elevated: #121a26;
 
-  --border-subtle: #8fb4dc;
-  --border-strong: #f0f6ff;
-  --border-accent: #f0f6ff;
+  --border-subtle: #2c4258;
+  --border-strong: #c9c2b4;
+  --border-accent: #8eb6d4;
 
-  --text-primary: #f0f6ff;
-  --text-secondary: #d3e4f8;
-  --text-muted: #c5d8f0;
+  --text-primary: #e6e0d4;
+  --text-secondary: #cfc8ba;
+  --text-muted: #b3ada2;
 
-  --accent-primary: #f0f6ff;
-  --accent-hover: #d3e4f8;
-  --accent-soft: #0e3466;
-  --accent-contrast: #08234a;
+  --accent-primary: #a51d37;
+  --accent-hover: #c42848;
+  --accent-soft: #2a1016;
+  --accent-contrast: #fff7f4;
 
   --radius-panel: 0px;
-  --radius-control: 0px;
-  --border-style: solid;
+  --radius-control: 2px;
 
-  --canvas-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0V32' fill='none' stroke='%23bfd6f5' stroke-opacity='0.28' stroke-width='1'/%3E%3C/svg%3E");
-  --canvas-bg-size: 32px 32px;
+  --canvas-bg-image: none;
+  --canvas-bg-size: auto;
 }
 
 /* --------------------------------------------------------------------------
@@ -297,8 +296,7 @@ html[data-theme="nocturne"][data-theme-fx="on"] body::after {
 }
 
 html[data-theme="paper"][data-theme-fx="on"] body::after {
-  opacity: 1;
-  background: linear-gradient(to right, transparent 0, transparent calc(100% - 1px), rgb(17 21 28 / 0.12) 0);
+  opacity: 0;
 }
 
 html[data-theme="locker"] .panel,
@@ -318,12 +316,8 @@ html[data-theme="locker"][data-theme-fx="on"] body::after {
   background-size: 14px 14px;
 }
 
-html[data-theme="blueprint"][data-theme-fx="on"] body::after {
-  opacity: 1;
-  background:
-    linear-gradient(to right, rgb(240 246 255 / 0.18) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(240 246 255 / 0.18) 1px, transparent 1px);
-  background-size: 96px 96px;
+html[data-theme="bios"][data-theme-fx="on"] body::after {
+  opacity: 0;
 }
 
 .doodle-layer,

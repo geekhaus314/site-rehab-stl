@@ -1,6 +1,8 @@
 # Web Rehab STL
 
-Astro + Svelte public site for webrehabstl.com. This branch is not on the production domains yet. The design rules and the audit of the earlier workshop look are in `docs/ANTI_SLOP.md`.
+Astro + Svelte public site for webrehabstl.com. Merges to `feat/astro-svelte-engine` deploy live. The design rules and the audit of the earlier workshop look are in `docs/ANTI_SLOP.md`.
+
+The public site has six themes: Nocturne, Matrix, Cyan Field, Paper, BIOS, and Locker. Paper is a spiral notebook. BIOS is a late-night blue-black theme with a decorative cube field when FX is on. A stored `blueprint` choice maps to BIOS.
 
 ## What this site does
 
@@ -48,7 +50,7 @@ Workers Builds should use:
 - Build command: `npm ci && npm run build`
 - Deploy command: `npx wrangler deploy`
 
-Custom domains are documented in `wrangler.jsonc` and left inactive. Do not attach webrehabstl.com, www, or webrehabstl.info until the cutover is approved.
+`wrangler.jsonc` sets `workers_dev` and `preview_urls` to false so deploys do not re-enable the public workers.dev URL. Custom domain routes stay as they are in that file.
 
 Remote setup, after review:
 

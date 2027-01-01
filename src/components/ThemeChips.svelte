@@ -1,33 +1,47 @@
 <script lang="ts">
-  const themes = [
-    { id: "nocturne", label: "Nocturne" },
-    { id: "matrix", label: "Matrix" },
-    { id: "cyan", label: "Cyan Field" },
-    { id: "paper", label: "Paper" },
-    { id: "blueprint", label: "Blueprint" },
-    { id: "locker", label: "Locker" },
-  ];
+  import { DEFAULT_THEME, THEME_LIST } from "../lib/themes";
 
-  let current = $state("nocturne");
+  let current = $state(DEFAULT_THEME);
+  let fx = $state("on");
+
+  function engine() {
+    return (window as Window & {
+      ThemeEngine?: {
+        setTheme: (name: string) => void;
+        setFx: (state: string) => void;
+        getFx: () => string;
+      };
+    }).ThemeEngine;
+  }
 
   function apply(id: string) {
-    const engine = (window as Window & { ThemeEngine?: { setTheme: (name: string) => void } }).ThemeEngine;
-    engine?.setTheme(id);
+    engine()?.setTheme(id);
     current = id;
   }
 
+  function toggleFx() {
+    const next = fx === "on" ? "off" : "on";
+    engine()?.setFx(next);
+    fx = next;
+  }
+
   $effect(() => {
-    current = document.documentElement.getAttribute("data-theme") || "nocturne";
+    current = document.documentElement.getAttribute("data-theme") || DEFAULT_THEME;
+    fx = document.documentElement.getAttribute("data-theme-fx") === "off" ? "off" : "on";
     const observer = new MutationObserver(() => {
-      current = document.documentElement.getAttribute("data-theme") || "nocturne";
+      current = document.documentElement.getAttribute("data-theme") || DEFAULT_THEME;
+      fx = document.documentElement.getAttribute("data-theme-fx") === "off" ? "off" : "on";
     });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "data-theme-fx"],
+    });
     return () => observer.disconnect();
   });
 </script>
 
 <div class="theme-chips" role="group" aria-label="Visual theme">
-  {#each themes as theme}
+  {#each THEME_LIST as theme}
     <button
       type="button"
       data-theme-set={theme.id}
@@ -37,6 +51,14 @@
       {theme.label}
     </button>
   {/each}
+  <button
+    type="button"
+    data-theme-fx-toggle
+    aria-pressed={fx === "on"}
+    onclick={toggleFx}
+  >
+    {fx === "on" ? "FX: On" : "FX: Off"}
+  </button>
 </div>
 
 <style>
